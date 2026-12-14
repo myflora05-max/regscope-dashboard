@@ -1,0 +1,338 @@
+{
+ "updatedAt": "2026-12-15",
+ "issues": [
+  {
+   "id": "s1",
+   "products": [
+    "전 제품군"
+   ],
+   "region": "EU",
+   "impact": "높음",
+   "owner": "RA실",
+   "date": "2026-12-16",
+   "dateKind": "표결",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-15",
+   "done": false,
+   "needCheck": true,
+   "link": "https://www.europarl.europa.eu/news/en/press-room/20261125IPR49094/medical-devices-meps-push-for-streamlined-procedures-and-more-innovation",
+   "linkLabel": "European Parliament 보도자료",
+   "title": "EU MDR/IVDR 간소화, 유럽의회 본회의 표결",
+   "desc": "European Parliament 주간 의제에서 2026-12-15 19:15–20:00 본회의 토론, 2026-12-16 12:00–13:00(Strasbourg) 본회의 표결 일정이 확인됐습니다(확인일 2026-12-15). Council general approach(12/8) 이후 본회의 표결이 방향을 정합니다. 핵심은 정기 재인증 삭제 방향이며, Class D·companion diagnostic·Class C 자가검사 기기는 최대 5년 유효기간을 유지하는 안이 거론됩니다. 표결 결과가 나오면 확정 문안 기준으로 인증 유지 전략과 Technical Documentation 영향 분석을 시작해야 합니다.",
+   "checklist": [
+    {
+     "text": "12/15 본회의 토론 쟁점 확인",
+     "done": false
+    },
+    {
+     "text": "표결 결과 확인",
+     "done": false
+    },
+    {
+     "text": "확정 문안 확보",
+     "done": false
+    },
+    {
+     "text": "Class D·companion diagnostic·Class C 자가검사 예외 경계 확인",
+     "done": false
+    },
+    {
+     "text": "보유 인증서·심사 중 제품 전환 규정 대조",
+     "done": false
+    },
+    {
+     "text": "영향 분석 메모 작성",
+     "done": false
+    },
+    {
+     "text": "주간보고 반영",
+     "done": false
+    }
+   ],
+   "_status": "갱신"
+  },
+  {
+   "id": "s2",
+   "products": [
+    "감염병 RDT",
+    "임신 RDT"
+   ],
+   "region": "MFDS",
+   "impact": "중간",
+   "owner": "RA실",
+   "date": "2026-12-10",
+   "dateKind": "시행",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "개정고시 원문",
+   "linkCheckedAt": "2026-12-15",
+   "done": false,
+   "needCheck": false,
+   "link": "https://www.khidi.or.kr/board/view?pageNum=1&rowCnt=20&menuId=MENU01516&maxIndex=00489578599998&minIndex=00489530879998&schType=0&schText=&categoryId=&continent=&country=&upDown=0&boardStyle=&no1=1171&linkId=48957853",
+   "linkLabel": "식품의약품안전처고시 제2026-83호",
+   "title": "MFDS 체외진단 허가·심사 규정 개정·시행, 제2026-83호 (WHO-PQ 임상자료)",
+   "desc": "식품의약품안전처고시 제2026-83호로 2026-12-10 공포·시행됐습니다. 제27조는 WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가 심사 자료로 인정하고, 제62조의2는 반려 후 2년 내 재신청 시 보완자료만 검토하도록 했습니다. 제9조는 1등급 장비의 원재료 기재를 생략할 수 있게 하고, 제54조는 판매업 신고 면제를 확대했습니다. 부칙에 따라 시행 전 접수건은 종전 규정을 적용합니다. 감염병 RDT 등 WHO-PQ 대상 제품의 허가 전략과 제출 자료 범위를 원문 기준으로 점검하세요.",
+   "checklist": [
+    {
+     "text": "제2026-83호 원문 대조",
+     "done": false
+    },
+    {
+     "text": "WHO-PQ 인정 자료 보유 제품 목록화",
+     "done": false
+    },
+    {
+     "text": "허가 신청 예정 제품 적용 여부 검토",
+     "done": false
+    },
+    {
+     "text": "반려 이력 제품 재신청 가능성 확인",
+     "done": false
+    },
+    {
+     "text": "1등급 체외진단장비 신고서 서식 개정 여부 확인(원재료 기재 생략 반영)",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "s3",
+   "products": [
+    "전 제품군"
+   ],
+   "region": "FDA",
+   "impact": "높음",
+   "owner": "QA/QC실",
+   "date": "2026-02-02",
+   "dateKind": "시행",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-14",
+   "done": false,
+   "needCheck": false,
+   "link": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
+   "linkLabel": "FDA QMSR 공식 페이지",
+   "title": "FDA QMSR 시행",
+   "desc": "FDA 품질경영시스템 규정이 ISO 13485 기반으로 전환·시행됐습니다. QSR 대비 변경된 요건이 QMS 문서·절차, DHF, CAPA 운영에 반영됐는지 내부 점검 결과를 확인하세요.",
+   "checklist": [
+    {
+     "text": "ISO 13485 문서와 Part 820 추가 요구사항 갭 점검",
+     "done": false
+    },
+    {
+     "text": "경영검토·품질감사 기록 준비",
+     "done": false
+    },
+    {
+     "text": "공급업체 감사 보고서 접근 대비",
+     "done": false
+    },
+    {
+     "text": "검사 프로그램 7382.850 숙지",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "s4",
+   "products": [
+    "전 제품군"
+   ],
+   "region": "EU",
+   "impact": "중간",
+   "owner": "RA실",
+   "date": "2026-12-08",
+   "dateKind": "시행",
+   "milestoneDate": "2027-03-27",
+   "milestoneLabel": "SS(C)P 업로드 완료",
+   "linkType": "해설",
+   "linkCheckedAt": "2026-12-14",
+   "done": false,
+   "needCheck": false,
+   "link": "https://mdssco.com/en/new-sscp-requirements-for-manufacturers/",
+   "linkLabel": "MDSS 해설, Release 2.36.2",
+   "title": "EUDAMED SS(C)P 등록·관리, 제조사 이관",
+   "desc": "EUDAMED 안전성·임상성능 요약(SS(C)P) 등록과 관리 주체가 제조사로 이관되는 변화입니다. 대상 제품의 SS(C)P 작성·업로드 담당과 갱신 주기를 정리해 두세요.",
+   "checklist": [
+    {
+     "text": "SS(C)P 현황·상태 점검",
+     "done": false
+    },
+    {
+     "text": "Draft 상태 재등록",
+     "done": false
+    },
+    {
+     "text": "번역본 준비",
+     "done": false
+    },
+    {
+     "text": "2027-03-27까지 업로드 계획",
+     "done": false
+    },
+    {
+     "text": "인증기관과 일정 조율",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "s5",
+   "products": [
+    "감염병 RDT"
+   ],
+   "region": "FDA",
+   "impact": "높음",
+   "owner": "RA실",
+   "date": "2026-12-26",
+   "dateKind": "마감",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-14",
+   "done": false,
+   "needCheck": false,
+   "link": "https://www.cdc.gov/locs/php/messages/10-14-2026-laboratory-advisory-covid-emergency-declaration-ended-and-impact-to-emergency-use.html",
+   "linkLabel": "CDC Laboratory Advisory 원문",
+   "title": "코로나19 검사 EUA 종료, 510(k) 접수 마감",
+   "desc": "EUA로 유통 중인 코로나19 검사는 종료 일정에 맞춰 510(k) 접수가 필요합니다. 대상 제품의 접수 상태와 FDA 피드백 대응 일정을 마감 전에 확정하세요.",
+   "checklist": [
+    {
+     "text": "EUA 제품 목록 확인",
+     "done": false
+    },
+    {
+     "text": "510(k) 접수 여부 확인",
+     "done": false
+    },
+    {
+     "text": "접수 증빙 보관",
+     "done": false
+    },
+    {
+     "text": "유통 중단 시 재고·고객 안내 계획",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "s6",
+   "products": [
+    "전 제품군"
+   ],
+   "region": "WHO/MDSAP",
+   "impact": "중간",
+   "owner": "QA/QC실",
+   "date": "2026-08-03",
+   "dateKind": "시행",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "해설",
+   "linkCheckedAt": "2026-12-14",
+   "done": false,
+   "needCheck": false,
+   "link": "https://qualityworks.pro/blog/mdsap-revision-11-is-out-what-now",
+   "linkLabel": "MDSAP 개정 11 해설",
+   "title": "MDSAP 감사 모델 개정, AU P0002.011",
+   "desc": "MDSAP Audit Approach 문서(AU P0002.011) 개정판이 적용됩니다. 다음 MDSAP 감사 전에 개정된 감사 항목이 내부감사 체크리스트와 QMS 절차에 반영됐는지 확인하세요.",
+   "checklist": [
+    {
+     "text": "개정 010→011 갭 분석",
+     "done": false
+    },
+    {
+     "text": "역량 증빙 방식 점검",
+     "done": false
+    },
+    {
+     "text": "사이버보안·UDI 요구사항 반영",
+     "done": false
+    },
+    {
+     "text": "심사기관과 적용 버전 확인",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "anvisa-nt2-2026",
+   "products": [
+    "감염병 RDT"
+   ],
+   "region": "ANVISA",
+   "impact": "중간",
+   "owner": "RA실",
+   "date": "2027-01-06",
+   "dateKind": "마감",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-15",
+   "done": false,
+   "needCheck": true,
+   "link": "https://www.gov.br/anvisa/pt-br/setorregulado/regularizacao/produtos-para-saude/notas-tecnicas/nota-tecnica-no-2-2026-sei-gevit-ggtps-dire3-anvisa/@@display-file/file",
+   "linkLabel": "ANVISA Nota Técnica nº 2/2026 원문",
+   "title": "ANVISA 카바페넴 내성 표현형 IVD, Class III 재분류 신청 마감",
+   "desc": "ANVISA Nota Técnica nº 2/2026/SEI/GEVIT/GGTPS/DIRE3(2026-02-05 서명)는 카바페넴(meropenem, ertapenem, imipenem, doripenem, tebipenem) 내성 평가용 IVD를 RDC nº 830/2023 Rule 3(e)·3(j)에 따라 Class III로 분류했습니다. Class I·II 기술명으로 신고(notificação) 상태인 표현형 검사 제품은 RDC nº 830/2023 Art. 65에 따라 2027-01-06까지 재분류(reenquadramento sanitário)를 신청해야 합니다. 해당 제품 보유 여부부터 확인하세요.",
+   "checklist": [
+    {
+     "text": "카바페넴 내성 평가 제품 보유·브라질 공급 여부 확인",
+     "done": false
+    },
+    {
+     "text": "브라질 신고·등록 현황과 기술명·등급 대조",
+     "done": false
+    },
+    {
+     "text": "Class I·II 신고 제품이면 Art. 65 재분류 신청 일정 확인",
+     "done": false
+    },
+    {
+     "text": "현지 등록 보유자(BRH)와 신청 일정 조율",
+     "done": false
+    }
+   ],
+   "_status": "신규"
+  },
+  {
+   "id": "who-eul-ebola-20261214",
+   "products": [
+    "감염병 RDT"
+   ],
+   "region": "WHO/MDSAP",
+   "impact": "낮음",
+   "owner": "RA실",
+   "date": "2026-12-14",
+   "dateKind": "시행",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-15",
+   "done": false,
+   "needCheck": false,
+   "link": "https://extranet.who.int/prequal/news/new-ivd-eul-listing",
+   "linkLabel": "WHO Prequalification 공지 원문",
+   "title": "WHO Ebola IVD Emergency Use Listing 신규 등재",
+   "desc": "WHO Prequalification 공지(2026-12-14, 확인일 2026-12-15)에 따르면 Shanghai BioGerm Medical Technology Co., Ltd.의 Ebola Virus Nucleic Acid Detection Kit (Real-Time RT-PCR)가 Emergency Use Listing(EUL)에 등재됐습니다. 날짜는 등재 발표일입니다. 에볼라·Bundibugyo virus disease 관련 제품이나 WHO EUL 신청 계획이 있을 때만 영향이 있는 참고 소식입니다.",
+   "checklist": [
+    {
+     "text": "에볼라 관련 제품·EUL 신청 계획 해당 여부 확인",
+     "done": false
+    },
+    {
+     "text": "해당 없으면 참고 소식으로 종료",
+     "done": false
+    }
+   ],
+   "_status": "신규"
+  }
+ ]
+}
