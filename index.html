@@ -688,6 +688,7 @@
         <label for="fLinkType">근거 종류</label>
         <select id="fLinkType">
           <option value="공식 원문" selected>공식 원문</option>
+          <option value="개정고시 원문">개정고시 원문</option>
           <option value="해설">해설</option>
           <option value="행정예고">행정예고</option>
         </select>
@@ -801,12 +802,12 @@
       title:"EU MDR/IVDR 간소화, 유럽의회 본회의 표결",
       desc:"Council general approach(12/8) 이후 본회의 표결이 방향을 정합니다. 핵심은 정기 재인증 삭제 방향이며, Class D·companion diagnostic·Class C 자가검사 기기는 최대 5년 유효기간을 유지하는 안이 거론됩니다. 표결 결과가 나오면 확정 문안 기준으로 인증 유지 전략과 Technical Documentation 영향 분석을 시작해야 합니다.",
       checklist:[{text:"표결 결과 확인",done:false}, {text:"확정 문안 확보",done:false}, {text:"Class D·companion diagnostic·Class C 자가검사 예외 경계 확인",done:false}, {text:"보유 인증서·심사 중 제품 전환 규정 대조",done:false}, {text:"영향 분석 메모 작성",done:false}, {text:"주간보고 반영",done:false}] },
-    { id:"s2", products:["감염병 RDT", "임신 RDT"], region:"MFDS", impact:"중간", owner:"RA실", date:"2026-12-10", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"행정예고", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
-      link:"https://www.mfds.go.kr/brd/m_209/view.do?seq=44308",
-      linkLabel:"MFDS 행정예고 원문",
-      title:"MFDS 체외진단 허가·심사 규정 개정·시행 (WHO-PQ 임상자료)",
-      desc:"공고 제2026-508호로 행정예고됐던 체외진단 허가·심사 규정 개정안이 2026-12-10 개정·시행됐습니다. WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가에 활용하는 내용으로, 감염병 RDT 등 WHO-PQ 대상 제품의 국내 허가 전략과 제출 자료 범위를 원문 기준으로 점검하세요.",
-      checklist:[{text:"개정 고시 원문 확인",done:false}, {text:"WHO-PQ 인정 자료 보유 제품 목록화",done:false}, {text:"허가 신청 예정 제품 적용 여부 검토",done:false}, {text:"반려 이력 제품 재신청 가능성 확인",done:false}] },
+    { id:"s2", products:["감염병 RDT", "임신 RDT"], region:"MFDS", impact:"중간", owner:"RA실", date:"2026-12-10", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"개정고시 원문", linkCheckedAt:"2026-12-15", done:false, needCheck:false,
+      link:"https://www.khidi.or.kr/board/view?pageNum=1&rowCnt=20&menuId=MENU01516&maxIndex=00489578599998&minIndex=00489530879998&schType=0&schText=&categoryId=&continent=&country=&upDown=0&boardStyle=&no1=1171&linkId=48957853",
+      linkLabel:"식품의약품안전처고시 제2026-83호",
+      title:"MFDS 체외진단 허가·심사 규정 개정·시행, 제2026-83호 (WHO-PQ 임상자료)",
+      desc:"식품의약품안전처고시 제2026-83호로 2026-12-10 공포·시행됐습니다. 제27조는 WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가 심사 자료로 인정하고, 제62조의2는 반려 후 2년 내 재신청 시 보완자료만 검토하도록 했습니다. 제9조는 1등급 장비의 원재료 기재를 생략할 수 있게 하고, 제54조는 판매업 신고 면제를 확대했습니다. 부칙에 따라 시행 전 접수건은 종전 규정을 적용합니다. 감염병 RDT 등 WHO-PQ 대상 제품의 허가 전략과 제출 자료 범위를 원문 기준으로 점검하세요.",
+      checklist:[{text:"제2026-83호 원문 대조",done:false}, {text:"WHO-PQ 인정 자료 보유 제품 목록화",done:false}, {text:"허가 신청 예정 제품 적용 여부 검토",done:false}, {text:"반려 이력 제품 재신청 가능성 확인",done:false}] },
     { id:"s3", products:["전 제품군"], region:"FDA", impact:"높음", owner:"QA/QC실", date:"2026-02-02", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
       link:"https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
       linkLabel:"FDA QMSR 공식 페이지",
@@ -853,7 +854,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var prevNums = [0, 0, 0, 0, 0];
   var DATE_KINDS = ["표결", "시행", "마감", "확인 필요"];
-  var LINK_TYPES = ["공식 원문", "해설", "행정예고"];
+  var LINK_TYPES = ["공식 원문", "개정고시 원문", "해설", "행정예고"];
 
   function load(){
     try {
@@ -864,12 +865,12 @@
           /* 기존 저장 데이터 호환: 새 필드(link·linkLabel·needCheck)가 없으면
              샘플 이슈는 기본값을 채우고, 사용자 이슈는 빈 값으로 둔다.
              아울러 제목이 샘플 이슈와 일치하는 저장 카드는 원문 링크를
-             주입하고(사용자가 넣은 링크는 덮어쓰지 않음), MFDS 카드는
-             정정된 제목·설명으로 교체한다. */
+             주입하고(사용자가 넣은 링크는 덮어쓰지 않음), MFDS 샘플 카드는
+             실제 개정고시(식품의약품안전처고시 제2026-83호) 내용으로 교체한다. */
           var LEGACY_TITLES = {
-            "MFDS 고시 제2026-508호, WHO-PQ 임상자료 활용": "s2"
+            "MFDS 고시 제2026-508호, WHO-PQ 임상자료 활용": "s2",
+            "MFDS 체외진단 허가·심사 규정 개정·시행 (WHO-PQ 임상자료)": "s2"
           };
-          var LEGACY_MFDS_DESC = "WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가에 활용하는 고시입니다. 감염병 RDT 등 WHO-PQ 대상 제품의 국내 허가 전략과 제출 자료 범위를 고시 원문 기준으로 점검하세요.";
           var migrated = false;
           parsed.forEach(function(i){
             var seed = SEED.filter(function(s){ return s.id === i.id; })[0];
@@ -880,12 +881,28 @@
             var titleSeed = SEED.filter(function(s){ return s.title === i.title; })[0] ||
               (legacyId ? SEED.filter(function(s){ return s.id === legacyId; })[0] : null);
             if (titleSeed && titleSeed.link) {
-              if (!i.link) { i.link = titleSeed.link; migrated = true; }
-              if (i.link === titleSeed.link && i.linkLabel !== titleSeed.linkLabel) {
-                i.linkLabel = titleSeed.linkLabel; migrated = true;
+              if (titleSeed.id === "s2") {
+                /* MFDS 샘플 카드(제목 매칭): 행정예고 기준이던 저장본을
+                   제2026-83호 개정고시 제목·설명·링크·배지·확인일로 갱신 */
+                ["title", "desc", "link", "linkLabel", "linkType",
+                 "linkCheckedAt", "date", "dateKind"].forEach(function(k){
+                  if (i[k] !== titleSeed[k]) { i[k] = titleSeed[k]; migrated = true; }
+                });
+                if (i.needCheck) { i.needCheck = false; migrated = true; }
+                if (Array.isArray(i.checklist)) {
+                  i.checklist.forEach(function(c){
+                    if (c && c.text === "개정 고시 원문 확인") {
+                      c.text = "제2026-83호 원문 대조"; migrated = true;
+                    }
+                  });
+                }
+              } else {
+                if (!i.link) { i.link = titleSeed.link; migrated = true; }
+                if (i.link === titleSeed.link && i.linkLabel !== titleSeed.linkLabel) {
+                  i.linkLabel = titleSeed.linkLabel; migrated = true;
+                }
+                if (legacyId && i.title !== titleSeed.title) { i.title = titleSeed.title; migrated = true; }
               }
-              if (legacyId && i.title !== titleSeed.title) { i.title = titleSeed.title; migrated = true; }
-              if (legacyId && i.desc === LEGACY_MFDS_DESC) { i.desc = titleSeed.desc; migrated = true; }
             }
             var metaSeed = seed || titleSeed;
             if (DATE_KINDS.indexOf(i.dateKind) === -1) {
@@ -900,6 +917,7 @@
             }
             if (LINK_TYPES.indexOf(i.linkType) === -1) {
               i.linkType = metaSeed ? metaSeed.linkType
+                : /개정고시/.test(i.linkLabel || "") ? "개정고시 원문"
                 : /해설/.test(i.linkLabel || "") ? "해설"
                 : /행정예고/.test(i.linkLabel || "") ? "행정예고" : "공식 원문";
               migrated = true;
@@ -1721,6 +1739,7 @@
         link: link,
         linkLabel: String(i.linkLabel || ""),
         linkType: LINK_TYPES.indexOf(i.linkType) !== -1 ? i.linkType
+          : /개정고시/.test(i.linkLabel || "") ? "개정고시 원문"
           : /해설/.test(i.linkLabel || "") ? "해설"
           : /행정예고/.test(i.linkLabel || "") ? "행정예고" : "공식 원문",
         linkCheckedAt: /^\d{4}-\d{2}-\d{2}$/.test(String(i.linkCheckedAt || ""))
