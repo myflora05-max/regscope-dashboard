@@ -795,6 +795,7 @@
 (function(){
   "use strict";
   var KEY = "gyuje-monitoring-dashboard-v1";
+  var MFDS83_CLASS1_ITEM = "1등급 체외진단장비 신고서 서식 개정 여부 확인(원재료 기재 생략 반영)";
   var SEED = [
     { id:"s1", products:["전 제품군"], region:"EU", impact:"높음", owner:"RA실", date:"2026-12-16", dateKind:"표결", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:true,
       link:"https://www.europarl.europa.eu/news/en/press-room/20261125IPR49094/medical-devices-meps-push-for-streamlined-procedures-and-more-innovation",
@@ -807,7 +808,7 @@
       linkLabel:"식품의약품안전처고시 제2026-83호",
       title:"MFDS 체외진단 허가·심사 규정 개정·시행, 제2026-83호 (WHO-PQ 임상자료)",
       desc:"식품의약품안전처고시 제2026-83호로 2026-12-10 공포·시행됐습니다. 제27조는 WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가 심사 자료로 인정하고, 제62조의2는 반려 후 2년 내 재신청 시 보완자료만 검토하도록 했습니다. 제9조는 1등급 장비의 원재료 기재를 생략할 수 있게 하고, 제54조는 판매업 신고 면제를 확대했습니다. 부칙에 따라 시행 전 접수건은 종전 규정을 적용합니다. 감염병 RDT 등 WHO-PQ 대상 제품의 허가 전략과 제출 자료 범위를 원문 기준으로 점검하세요.",
-      checklist:[{text:"제2026-83호 원문 대조",done:false}, {text:"WHO-PQ 인정 자료 보유 제품 목록화",done:false}, {text:"허가 신청 예정 제품 적용 여부 검토",done:false}, {text:"반려 이력 제품 재신청 가능성 확인",done:false}] },
+      checklist:[{text:"제2026-83호 원문 대조",done:false}, {text:"WHO-PQ 인정 자료 보유 제품 목록화",done:false}, {text:"허가 신청 예정 제품 적용 여부 검토",done:false}, {text:"반려 이력 제품 재신청 가능성 확인",done:false}, {text:MFDS83_CLASS1_ITEM,done:false}] },
     { id:"s3", products:["전 제품군"], region:"FDA", impact:"높음", owner:"QA/QC실", date:"2026-02-02", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
       link:"https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
       linkLabel:"FDA QMSR 공식 페이지",
@@ -846,6 +847,22 @@
   ];
 
   function cloneSeed(){ return JSON.parse(JSON.stringify(SEED)); }
+  /* MFDS 제2026-83호 카드에 1등급 장비 신고서 서식 확인 항목을 보장한다.
+     이미 있으면 그대로 두어 중복과 체크 상태 초기화를 막는다. */
+  function ensureMfds83Class1Item(card){
+    if (!card || !Array.isArray(card.checklist)) return false;
+    var isMfds83 = card.id === "s2" ||
+      card.title === "MFDS 체외진단 허가·심사 규정 개정·시행, 제2026-83호 (WHO-PQ 임상자료)" ||
+      card.title === "MFDS 고시 제2026-508호, WHO-PQ 임상자료 활용" ||
+      card.title === "MFDS 체외진단 허가·심사 규정 개정·시행 (WHO-PQ 임상자료)";
+    if (!isMfds83) return false;
+    var exists = card.checklist.some(function(c){
+      return c && c.text === MFDS83_CLASS1_ITEM;
+    });
+    if (exists) return false;
+    card.checklist.push({ text: MFDS83_CLASS1_ITEM, done: false });
+    return true;
+  }
   var issues = load();
   var expanded = {}; /* 카드별 체크리스트 펼침 상태 (기본: 펼침) */
   var filter = "ALL", productFilter = "ALL", query = "", sortMode = "date";
@@ -942,6 +959,7 @@
               i.checklist = i.checklist.filter(function(c){ return c && c.text; })
                 .map(function(c){ return { text:String(c.text), done:!!c.done }; });
             }
+            if (ensureMfds83Class1Item(i)) migrated = true;
           });
           if (migrated) {
             try { localStorage.setItem(KEY, JSON.stringify(parsed)); } catch(e2){}
@@ -1722,7 +1740,7 @@
         .filter(function(x){ return PRODUCTS.indexOf(x) !== -1; });
       var link = String(i.link || "").trim();
       if (link && !/^https?:\/\//i.test(link)) link = "";
-      out.push({
+      var importedItem = {
         id: id,
         products: prods.length ? prods : ["전 제품군"],
         title: String(i.title).trim(),
@@ -1749,7 +1767,9 @@
           .filter(function(c){ return c && c.text; })
           .map(function(c){ return { text:String(c.text), done:!!c.done }; }),
         done: !!i.done
-      });
+      };
+      ensureMfds83Class1Item(importedItem);
+      out.push(importedItem);
     });
     return out.length ? out : null;
   }
