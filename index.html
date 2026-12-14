@@ -441,85 +441,89 @@
     font-size:13.5px;font-weight:700;color:var(--muted)}
   .doc-check input{width:18px;height:18px;min-height:0;accent-color:#34d399;flex:none;cursor:pointer;margin:0}
   .doc-sheet-wrap{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .doc-sheet{background:#fff;color:#111;border-radius:3px;box-shadow:0 18px 44px rgba(0,0,0,.45);
-    padding:30px 32px 16px;font-size:13.5px;line-height:1.55;
-    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  /* 원본 GQP-401-F11_R00 치수 기준: A4 여백 좌우 20mm, 제목 18pt, 항목명 11pt(맑은 고딕),
+     라벨 열 12.1%, 결재 열 4.3%, 작성·검토·승인 각 1칸 동일 너비, 테두리 1px 검정, 음영 없음 */
+  .doc-sheet{background:#fff;color:#000;border-radius:3px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+    padding:28px 30px 14px;font-size:10.5pt;line-height:1.5;
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
   .doc-page{width:100%;border-collapse:collapse;table-layout:fixed}
   .doc-page>tbody>tr>td,.doc-page>tfoot>tr>td{padding:0;border:0}
-  .doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
-  .doc-brand{display:flex;align-items:center;gap:16px;min-width:0;padding-bottom:6px}
-  .doc-logo{flex:none;width:58px;height:52px;border:3.5px solid #d40000;border-radius:12px;
-    display:grid;place-items:center;font-size:24px;font-weight:900;letter-spacing:-.04em;color:#111;background:#fff}
-  .doc-logo b{color:#d40000;font-weight:900}
-  .doc-title{font-size:30px;font-weight:800;letter-spacing:.13em;white-space:nowrap;color:#111}
-  .doc-approve{border-collapse:collapse;table-layout:fixed;flex:none;width:47%}
-  .doc-approve th,.doc-approve td{border:1px solid #222;text-align:center;padding:4px;font-size:13px}
-  .doc-approve th{font-weight:700;letter-spacing:.35em;text-indent:.35em}
-  .doc-approve .approve-label{width:30px;line-height:2;font-weight:600}
-  .doc-approve .sign{height:54px}
-  .doc-approve .sign-date{height:24px}
   .doc-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
-  .doc-tbl th,.doc-tbl td{border:1px solid #222;padding:6px 8px;vertical-align:middle;word-break:keep-all;overflow-wrap:break-word}
-  .doc-tbl th{background:#e9e9e9;font-weight:700;text-align:center}
-  .doc-main>tbody>tr>td{height:30px}
-  .doc-main .m-label{text-align:center;font-weight:600;letter-spacing:.1em}
-  .doc-main td.doc-content{padding:14px 14px 16px;vertical-align:top;height:auto}
-  .doc-side-label{text-align:center;font-weight:600;vertical-align:middle;line-height:1.6}
-  .doc-sec{font-size:15.5px;font-weight:800;margin:0 0 10px;color:#111}
-  .doc-sec.second{margin-top:24px}
+  .doc-tbl th,.doc-tbl td{border:1px solid #000;padding:4px 7px;vertical-align:middle;word-break:keep-all;overflow-wrap:break-word}
+  .doc-tbl th{background:#fff;font-weight:700;text-align:center}
+  /* 머리글: 로고 | 기안 및 보고서 | 결재 | 작성 | 검토 | 승인 (각 1칸) */
+  .doc-head-tbl{margin-bottom:0}
+  .doc-head-tbl td.doc-logo-cell,.doc-head-tbl td.doc-title-cell{border:0;border-bottom:1px solid #000;
+    text-align:center;vertical-align:middle;padding:2px 4px 6px}
+  .doc-logo-img{display:block;margin:0 auto;width:62px;max-width:92%;height:auto}
+  .doc-title{font-size:18pt;font-weight:400;letter-spacing:.02em;white-space:nowrap;color:#000;text-align:center}
+  .doc-head-tbl th,.doc-head-tbl td.approve-label,.doc-head-tbl td.sign,.doc-head-tbl td.sign-date{
+    text-align:center;font-size:11pt;font-weight:400;padding:2px}
+  .doc-head-tbl th{height:20pt;letter-spacing:.45em;text-indent:.45em}
+  .doc-head-tbl td.approve-label{line-height:1.55;letter-spacing:0}
+  .doc-head-tbl td.sign{height:36pt}
+  .doc-head-tbl td.sign-date{height:13pt}
+  .doc-main>tbody>tr>td{height:18pt;padding:2px 8px;font-size:11pt}
+  .doc-main .m-label,.doc-main .doc-side-label{text-align:center;font-weight:400;letter-spacing:.04em}
+  .doc-main td.doc-content{padding:10px 12px 12px;vertical-align:top;height:auto;font-size:10.5pt}
+  .doc-side-label{line-height:1.55}
+  .doc-sec{font-size:11pt;font-weight:700;margin:0 0 7px;color:#000}
+  .doc-sec.second{margin-top:20px}
+  .doc-sum th,.doc-sum td,.doc-eval th,.doc-eval td{font-size:10pt;padding:4px 6px}
   .doc-sum th,.doc-sum td{text-align:center}
-  .doc-sum td.cat{font-weight:600}
+  .doc-sum td.cat{font-weight:400}
   .doc-sum td.note{text-align:left}
-  .doc-sum tr.total td{font-weight:800;background:#f4f4f4}
+  .doc-sum tr.total td{font-weight:700}
   .doc-eval td{vertical-align:top}
   .doc-eval td.cat,.doc-eval td.mgmt,.doc-eval td.spec,.doc-eval td.evaluator{text-align:center;vertical-align:middle}
   .doc-eval td.spec{word-break:break-word}
   .doc-eval .impact-text{white-space:pre-wrap;word-break:keep-all}
-  .doc-eval .remain{margin-top:7px;font-weight:700;white-space:pre-wrap}
-  .doc-eval .meta-line{margin-top:7px;color:#333;font-size:12.5px;white-space:pre-wrap}
-  .doc-free{min-height:54px;white-space:pre-wrap;word-break:keep-all;padding:2px 0}
-  .doc-free.attach{min-height:42px;font-size:12.5px;word-break:break-all;line-height:1.65}
+  .doc-eval .remain{margin-top:6px;font-weight:700;white-space:pre-wrap}
+  .doc-eval .meta-line{margin-top:6px;color:#222;font-size:9.5pt;white-space:pre-wrap}
+  .doc-free{min-height:40pt;white-space:pre-wrap;word-break:keep-all;padding:2px 0}
+  .doc-free.attach{min-height:36pt;font-size:9.5pt;word-break:break-all;line-height:1.6}
   .doc-sheet [contenteditable="true"]{background:#fff8db;outline:1px dashed #d9b23c;outline-offset:-1px;cursor:text}
   .doc-sheet [contenteditable="true"]:focus{background:#fff3bf;outline:1.5px solid #e0a800}
-  .doc-footer{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:12.5px;color:#111}
+  .doc-footer{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:10pt;color:#000}
   .doc-hint{margin:14px 0 0}
   .doc-actions{position:sticky;bottom:0;z-index:2;background:#0d1533;border-top:1px solid var(--line);
     margin:16px -26px -26px;padding:14px 26px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #printDoc{display:none}
   @media (max-width:640px){
     .doc-sheet-wrap{padding:8px}
-    .doc-sheet{padding:16px 12px 10px;font-size:11.5px}
-    .doc-head{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:10px}
-    .doc-brand{gap:10px;padding-bottom:0}
-    .doc-logo{width:42px;height:38px;font-size:17px;border-width:3px;border-radius:9px}
-    .doc-title{font-size:21px;letter-spacing:.1em}
-    .doc-approve{width:100%}
-    .doc-approve th,.doc-approve td{font-size:11.5px;padding:3px 2px}
-    .doc-approve th{letter-spacing:.2em;text-indent:.2em}
+    .doc-sheet{padding:14px 10px 10px;font-size:9pt}
+    .doc-logo-img{width:36px}
+    .doc-title{font-size:12.5pt;letter-spacing:0;white-space:normal;line-height:1.3}
+    .doc-head-tbl th,.doc-head-tbl td.approve-label,.doc-head-tbl td.sign,.doc-head-tbl td.sign-date{font-size:9pt}
+    .doc-head-tbl th{height:16pt;letter-spacing:.18em;text-indent:.18em}
+    .doc-head-tbl td.sign{height:28pt}
+    .doc-head-tbl td.sign-date{height:11pt}
     .doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .doc-actions .btn-primary{min-width:0;grid-column:1/-1}
     .doc-actions button{padding:12px 8px;font-size:13.5px;white-space:nowrap}
-    .doc-approve .approve-label{width:22px}
-    .doc-approve .sign{height:40px}
-    .doc-approve .sign-date{height:20px}
-    .doc-tbl th,.doc-tbl td{padding:4px}
-    .doc-main td.doc-content{padding:10px 8px 12px}
-    .doc-sec{font-size:13.5px}
-    .doc-eval .meta-line,.doc-free.attach{font-size:11px}
+    .doc-tbl th,.doc-tbl td{padding:3px}
+    .doc-main>tbody>tr>td{height:16pt;padding:2px 4px;font-size:9pt}
+    .doc-main td.doc-content{padding:8px 6px 10px;font-size:9pt}
+    .doc-sec{font-size:9.5pt}
+    .doc-sum th,.doc-sum td,.doc-eval th,.doc-eval td{font-size:8.5pt;padding:3px}
+    .doc-eval .meta-line,.doc-free.attach{font-size:8pt}
+    .doc-free{min-height:30pt}
+    .doc-footer{font-size:8.5pt}
     .doc-actions{margin:14px -16px -20px;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
   @media print{
-    @page{size:A4;margin:13mm 12mm 14mm}
+    /* 원본 양식 여백: 좌우·상단 20mm, 하단 10mm */
+    @page{size:A4;margin:20mm 20mm 10mm}
     html,body{background:#fff!important}
     body::before{display:none!important}
     body>*:not(#printDoc){display:none!important}
-    #printDoc{display:block!important;color:#111;font-size:12.5px;line-height:1.55;
-      font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-    #printDoc .doc-sheet{box-shadow:none;border-radius:0;padding:0;font-size:12.5px}
+    #printDoc{display:block!important;color:#000;font-size:10.5pt;line-height:1.5;
+      font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+    #printDoc .doc-sheet{box-shadow:none;border-radius:0;padding:0;font-size:10.5pt}
     #printDoc [contenteditable]{background:transparent!important;outline:none!important}
     #printDoc thead{display:table-header-group}
     #printDoc tfoot{display:table-footer-group}
-    #printDoc .doc-eval tr,#printDoc .doc-sum tr,#printDoc .doc-head{page-break-inside:avoid}
+    #printDoc .doc-eval tr,#printDoc .doc-sum tr,#printDoc .doc-head-tbl{page-break-inside:avoid}
     #printDoc .doc-sec{page-break-after:avoid}
     #printDoc .doc-footer{padding-top:10px}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -721,7 +725,7 @@
     <div class="modal-head">
       <div>
         <h2 id="docModalTitle">기안 및 보고서 출력</h2>
-        <p class="hint">젠바디 기안 및 보고서 양식(GQP-401-F11)으로 현재 대시보드 이슈를 정리했어요. 아래 값을 바꾸면 문서에 바로 반영되고, 표 안 노란 칸은 눌러서 직접 고칠 수 있습니다. 제정·개정·철회는 이슈 제목 키워드로 자동 분류했으니 출력 전에 한 번 확인하세요.</p>
+        <p class="hint">회사 양식 GQP-401-F11_R00(기안 및 보고서, 결재란 작성·검토·승인 각 1칸) 기준으로 현재 대시보드 이슈를 정리했어요. 아래 값을 바꾸면 문서에 바로 반영되고, 표 안 노란 칸은 눌러서 직접 고칠 수 있습니다. 제정·개정·철회는 이슈 제목 키워드로 자동 분류했으니 출력 전에 한 번 확인하세요.</p>
       </div>
       <button class="modal-close" type="button" id="closeDocBtn" aria-label="닫기">✕</button>
     </div>
@@ -2049,17 +2053,20 @@
     var p = docMonthParts();
     document.getElementById("docSheetHost").innerHTML =
       '<div class="doc-sheet" id="docSheet"><table class="doc-page"><tbody><tr><td>' +
-      '<div class="doc-head"><div class="doc-brand">' +
-      '<div class="doc-logo"><span><b>G</b>B</span></div>' +
-      '<div class="doc-title">기안 및 보고서</div></div>' +
-      '<table class="doc-approve"><tr>' +
+      /* 머리글: 원본 비율(로고 12.1% · 제목 34% · 결재 4.3%)에 작성·검토·승인 각 1칸 동일 너비 */
+      '<table class="doc-tbl doc-head-tbl">' +
+      '<colgroup><col style="width:12.1%"><col style="width:34%"><col style="width:4.3%">' +
+      '<col style="width:16.53%"><col style="width:16.53%"><col style="width:16.54%"></colgroup>' +
+      '<tr><td class="doc-logo-cell" rowspan="3">' +
+      '<img class="doc-logo-img" src="data:image/png;base64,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" alt="젠바디" /></td>' +
+      '<td class="doc-title-cell" rowspan="3"><div class="doc-title">기안 및 보고서</div></td>' +
       '<td class="approve-label" rowspan="3">결<br>재</td>' +
-      "<th>작성</th><th colspan=\"2\">검토</th><th>승인</th></tr>" +
-      '<tr><td class="sign"></td><td class="sign"></td><td class="sign"></td><td class="sign"></td></tr>' +
-      '<tr><td class="sign-date"></td><td class="sign-date"></td><td class="sign-date"></td><td class="sign-date"></td></tr>' +
-      "</table></div>" +
+      "<th>작성</th><th>검토</th><th>승인</th></tr>" +
+      '<tr><td class="sign"></td><td class="sign"></td><td class="sign"></td></tr>' +
+      '<tr><td class="sign-date"></td><td class="sign-date"></td><td class="sign-date"></td></tr>' +
+      "</table>" +
       '<table class="doc-tbl doc-main">' +
-      '<colgroup><col style="width:11%"><col style="width:39%"><col style="width:11%"><col style="width:39%"></colgroup>' +
+      '<colgroup><col style="width:12.1%"><col style="width:38.5%"><col style="width:11.6%"><col style="width:37.8%"></colgroup>' +
       '<tr><td class="m-label">문서번호</td><td colspan="3" id="docCellNumber"></td></tr>' +
       '<tr><td class="m-label">작성일자</td><td colspan="3" id="docCellDate"></td></tr>' +
       '<tr><td class="m-label">작성부서</td><td id="docCellDept"></td>' +
@@ -2087,7 +2094,7 @@
       esc(attachLines.join("\n")) + "</div></td></tr>" +
       "</table>" +
       "</td></tr></tbody>" +
-      '<tfoot><tr><td><div class="doc-footer"><span>GQP-401-F11(\'18.08.29)REV.00</span>' +
+      '<tfoot><tr><td><div class="doc-footer"><span>GQP-401-F11(’18.08.29)REV.00</span>' +
       "<span>㈜젠바디</span></div></td></tr></tfoot></table></div>";
     syncDocHeader(false);
   }
@@ -2155,13 +2162,25 @@
   /* 앱 안에서는 인쇄 창이 안 열릴 수 있어, 문서만 담은 .html 파일로도 저장 */
   document.getElementById("downloadDocBtn").addEventListener("click", function(){
     syncPrintDoc();
+    /* 저장 파일 하나만 열어도 로고가 보이도록 복사본에만 이미지를 담는다 */
+    try {
+      var logoImg = document.querySelector("#printDoc .doc-logo-img");
+      var srcImg = document.querySelector("#docSheetHost .doc-logo-img");
+      if (logoImg && srcImg && srcImg.complete && srcImg.naturalWidth) {
+        var canvas = document.createElement("canvas");
+        canvas.width = srcImg.naturalWidth;
+        canvas.height = srcImg.naturalHeight;
+        canvas.getContext("2d").drawImage(srcImg, 0, 0);
+        logoImg.src = canvas.toDataURL("image/png");
+      }
+    } catch(e) { /* 실패하면 상대 경로 그대로 둔다 */ }
     var css = "body{margin:24px;background:#fff}" +
-      "@page{size:A4;margin:13mm 12mm 14mm}" +
+      "@page{size:A4;margin:20mm 20mm 10mm}" +
       "@media print{body{margin:0}thead{display:table-header-group}" +
       "tfoot{display:table-footer-group}" +
-      ".doc-eval tr,.doc-sum tr,.doc-head{page-break-inside:avoid}" +
+      ".doc-eval tr,.doc-sum tr,.doc-head-tbl{page-break-inside:avoid}" +
       ".doc-sec{page-break-after:avoid}" +
-      ".doc-sheet{box-shadow:none!important;padding:0!important;font-size:12.5px!important}" +
+      ".doc-sheet{box-shadow:none!important;padding:0!important;font-size:10.5pt!important}" +
       "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
     Array.prototype.forEach.call(document.styleSheets, function(sheet){
       var rules;
