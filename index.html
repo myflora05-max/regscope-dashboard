@@ -426,6 +426,104 @@
     .saved-note{margin-left:0;width:100%}
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+
+  /* ---------- 기안 및 보고서 출력 (GQP-401-F11) ---------- */
+  .modal.doc-modal{width:min(1040px,100%);max-height:min(94vh,1020px);overflow-y:auto;overscroll-behavior:contain}
+  .doc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:2px 0 14px}
+  .doc-controls .field{gap:5px}
+  .doc-controls label{font-size:12.5px}
+  .doc-controls .wide{grid-column:span 2}
+  .doc-controls input{background:rgba(7,11,29,.55);border:1px solid var(--line);border-radius:11px;
+    padding:10px 12px;font-size:14px;outline:none;min-height:42px;width:100%}
+  .doc-controls input:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+  .doc-check{display:flex;align-items:center;gap:9px;align-self:end;border:1px solid var(--line);
+    background:var(--panel);border-radius:11px;padding:10px 12px;min-height:42px;cursor:pointer;
+    font-size:13.5px;font-weight:700;color:var(--muted)}
+  .doc-check input{width:18px;height:18px;min-height:0;accent-color:#34d399;flex:none;cursor:pointer;margin:0}
+  .doc-sheet-wrap{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .doc-sheet{background:#fff;color:#111;border-radius:3px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+    padding:30px 32px 16px;font-size:13.5px;line-height:1.55;
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .doc-page{width:100%;border-collapse:collapse;table-layout:fixed}
+  .doc-page>tbody>tr>td,.doc-page>tfoot>tr>td{padding:0;border:0}
+  .doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+  .doc-brand{display:flex;align-items:center;gap:16px;min-width:0;padding-bottom:6px}
+  .doc-logo{flex:none;width:58px;height:52px;border:3.5px solid #d40000;border-radius:12px;
+    display:grid;place-items:center;font-size:24px;font-weight:900;letter-spacing:-.04em;color:#111;background:#fff}
+  .doc-logo b{color:#d40000;font-weight:900}
+  .doc-title{font-size:30px;font-weight:800;letter-spacing:.13em;white-space:nowrap;color:#111}
+  .doc-approve{border-collapse:collapse;table-layout:fixed;flex:none;width:47%}
+  .doc-approve th,.doc-approve td{border:1px solid #222;text-align:center;padding:4px;font-size:13px}
+  .doc-approve th{font-weight:700;letter-spacing:.35em;text-indent:.35em}
+  .doc-approve .approve-label{width:30px;line-height:2;font-weight:600}
+  .doc-approve .sign{height:54px}
+  .doc-approve .sign-date{height:24px}
+  .doc-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+  .doc-tbl th,.doc-tbl td{border:1px solid #222;padding:6px 8px;vertical-align:middle;word-break:keep-all;overflow-wrap:break-word}
+  .doc-tbl th{background:#e9e9e9;font-weight:700;text-align:center}
+  .doc-main>tbody>tr>td{height:30px}
+  .doc-main .m-label{text-align:center;font-weight:600;letter-spacing:.1em}
+  .doc-main td.doc-content{padding:14px 14px 16px;vertical-align:top;height:auto}
+  .doc-side-label{text-align:center;font-weight:600;vertical-align:middle;line-height:1.6}
+  .doc-sec{font-size:15.5px;font-weight:800;margin:0 0 10px;color:#111}
+  .doc-sec.second{margin-top:24px}
+  .doc-sum th,.doc-sum td{text-align:center}
+  .doc-sum td.cat{font-weight:600}
+  .doc-sum td.note{text-align:left}
+  .doc-sum tr.total td{font-weight:800;background:#f4f4f4}
+  .doc-eval td{vertical-align:top}
+  .doc-eval td.cat,.doc-eval td.mgmt,.doc-eval td.spec,.doc-eval td.evaluator{text-align:center;vertical-align:middle}
+  .doc-eval td.spec{word-break:break-word}
+  .doc-eval .impact-text{white-space:pre-wrap;word-break:keep-all}
+  .doc-eval .remain{margin-top:7px;font-weight:700;white-space:pre-wrap}
+  .doc-eval .meta-line{margin-top:7px;color:#333;font-size:12.5px;white-space:pre-wrap}
+  .doc-free{min-height:54px;white-space:pre-wrap;word-break:keep-all;padding:2px 0}
+  .doc-free.attach{min-height:42px;font-size:12.5px;word-break:break-all;line-height:1.65}
+  .doc-sheet [contenteditable="true"]{background:#fff8db;outline:1px dashed #d9b23c;outline-offset:-1px;cursor:text}
+  .doc-sheet [contenteditable="true"]:focus{background:#fff3bf;outline:1.5px solid #e0a800}
+  .doc-footer{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:12.5px;color:#111}
+  .doc-hint{margin:14px 0 0}
+  .doc-actions{position:sticky;bottom:0;z-index:2;background:#0d1533;border-top:1px solid var(--line);
+    margin:16px -26px -26px;padding:14px 26px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #printDoc{display:none}
+  @media (max-width:640px){
+    .doc-sheet-wrap{padding:8px}
+    .doc-sheet{padding:16px 12px 10px;font-size:11.5px}
+    .doc-head{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:10px}
+    .doc-brand{gap:10px;padding-bottom:0}
+    .doc-logo{width:42px;height:38px;font-size:17px;border-width:3px;border-radius:9px}
+    .doc-title{font-size:21px;letter-spacing:.1em}
+    .doc-approve{width:100%}
+    .doc-approve th,.doc-approve td{font-size:11.5px;padding:3px 2px}
+    .doc-approve th{letter-spacing:.2em;text-indent:.2em}
+    .doc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .doc-actions .btn-primary{min-width:0;grid-column:1/-1}
+    .doc-actions button{padding:12px 8px;font-size:13.5px;white-space:nowrap}
+    .doc-approve .approve-label{width:22px}
+    .doc-approve .sign{height:40px}
+    .doc-approve .sign-date{height:20px}
+    .doc-tbl th,.doc-tbl td{padding:4px}
+    .doc-main td.doc-content{padding:10px 8px 12px}
+    .doc-sec{font-size:13.5px}
+    .doc-eval .meta-line,.doc-free.attach{font-size:11px}
+    .doc-actions{margin:14px -16px -20px;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media print{
+    @page{size:A4;margin:13mm 12mm 14mm}
+    html,body{background:#fff!important}
+    body::before{display:none!important}
+    body>*:not(#printDoc){display:none!important}
+    #printDoc{display:block!important;color:#111;font-size:12.5px;line-height:1.55;
+      font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+    #printDoc .doc-sheet{box-shadow:none;border-radius:0;padding:0;font-size:12.5px}
+    #printDoc [contenteditable]{background:transparent!important;outline:none!important}
+    #printDoc thead{display:table-header-group}
+    #printDoc tfoot{display:table-footer-group}
+    #printDoc .doc-eval tr,#printDoc .doc-sum tr,#printDoc .doc-head{page-break-inside:avoid}
+    #printDoc .doc-sec{page-break-after:avoid}
+    #printDoc .doc-footer{padding-top:10px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -441,6 +539,7 @@
       </div>
       <div class="hero-btns">
         <button class="btn-report" type="button" id="reportBtn">📋 주간 모니터링 리포트 생성</button>
+        <button class="btn-report" type="button" id="docBtn">🖨 기안 및 보고서 출력</button>
         <button class="btn-primary" type="button" id="addBtn">＋ 새 이슈 추가</button>
         <div class="data-menu-wrap">
           <button class="btn-report" type="button" id="dataBtn" aria-haspopup="menu" aria-expanded="false">🗂 데이터 ▾</button>
@@ -617,6 +716,53 @@
     </div>
   </div>
 </div>
+<div class="modal-back" id="docModal">
+  <div class="modal doc-modal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="docModalTitle">기안 및 보고서 출력</h2>
+        <p class="hint">젠바디 기안 및 보고서 양식(GQP-401-F11)으로 현재 대시보드 이슈를 정리했어요. 아래 값을 바꾸면 문서에 바로 반영되고, 표 안 노란 칸은 눌러서 직접 고칠 수 있습니다. 제정·개정·철회는 이슈 제목 키워드로 자동 분류했으니 출력 전에 한 번 확인하세요.</p>
+      </div>
+      <button class="modal-close" type="button" id="closeDocBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="doc-controls">
+      <div class="field">
+        <label for="docMonth">기준 연월</label>
+        <input id="docMonth" type="month" />
+      </div>
+      <div class="field">
+        <label for="docNumber">문서번호</label>
+        <input id="docNumber" />
+      </div>
+      <div class="field">
+        <label for="docDate">작성일자</label>
+        <input id="docDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="docDept">작성부서</label>
+        <input id="docDept" value="RA실" />
+      </div>
+      <div class="field">
+        <label for="docAuthor">작성자 (평가자 칸에도 반영)</label>
+        <input id="docAuthor" placeholder="이름 입력" />
+      </div>
+      <div class="field wide">
+        <label for="docSubject">제목</label>
+        <input id="docSubject" />
+      </div>
+      <label class="doc-check" for="docIncludeDone">
+        <input id="docIncludeDone" type="checkbox" />완료 이슈 포함
+      </label>
+    </div>
+    <div class="doc-sheet-wrap"><div id="docSheetHost"></div></div>
+    <p class="hint doc-hint">문서를 .html 파일로 저장한 뒤 브라우저에서 열어 인쇄하면 PDF로 저장할 수 있습니다. 이 페이지에서 브라우저 인쇄(Ctrl+P)를 눌러도 대시보드가 아닌 이 문서만 A4로 출력됩니다. 표를 다시 생성하면 직접 고친 표 내용은 새로 만들어집니다.</p>
+    <div class="modal-actions doc-actions">
+      <button class="btn-primary" type="button" id="downloadDocBtn">🖨 인쇄용 문서 저장 (.html)</button>
+      <button class="btn-ghost" type="button" id="rebuildDocBtn">표 다시 생성</button>
+      <button class="btn-ghost" type="button" id="closeDocBtn2">닫기</button>
+    </div>
+  </div>
+</div>
 <div class="modal-back" id="calModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
     <h2 id="calModalTitle">일정 상세</h2>
@@ -637,6 +783,7 @@
     </div>
   </div>
 </div>
+<div id="printDoc" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastUndoBtn" hidden>실행취소</button></div>
 
 <script>
@@ -1753,7 +1900,296 @@
     toast("리포트를 .txt 파일로 내려받았어요.");
   });
 
+  /* ---------- 기안 및 보고서 출력 (GQP-401-F11) ---------- */
+  var DOC_CATS = [
+    { key:"국내", prefix:"KR" }, { key:"해외", prefix:"OS" },
+    { key:"유럽", prefix:"EU" }, { key:"FDA", prefix:"FDA" },
+    { key:"WHO-PQ", prefix:"WHO" }, { key:"MDSAP", prefix:"MDSAP" },
+    { key:"동물용", prefix:"AH" }, { key:"기타", prefix:"ETC" }
+  ];
+  function docCategory(i){
+    if (i.region === "MFDS") return "국내";
+    if (i.region === "EU") return "유럽";
+    if (i.region === "FDA") return "FDA";
+    if (i.region === "WHO/MDSAP")
+      return /MDSAP/i.test((i.title || "") + " " + (i.linkLabel || "")) ? "MDSAP" : "WHO-PQ";
+    return "기타";
+  }
+  /* 제정·개정·철회 자동 분류: 제목 키워드 우선, 기본값은 개정 */
+  function docChangeKind(i){
+    var title = i.title || "";
+    if (/철회|폐지/.test(title)) return "철회";
+    if (/개정/.test(title)) return "개정";
+    if (/제정|신설/.test(title)) return "제정";
+    if (/종료/.test(title)) return "철회";
+    return "개정";
+  }
+  var docModal = document.getElementById("docModal");
+  var docInitDone = false, docSubjectDirty = false;
+  function docMonthParts(){
+    var m = /^(\d{4})-(\d{2})$/.exec(document.getElementById("docMonth").value || "");
+    var now = new Date();
+    return m ? { y:+m[1], mo:+m[2] } : { y:now.getFullYear(), mo:now.getMonth() + 1 };
+  }
+  function docDefaultSubject(){
+    var p = docMonthParts();
+    return p.y + "년 " + p.mo + "월 외부출처 문서 영향평가";
+  }
+  function initDocControls(){
+    if (docInitDone) return;
+    docInitDone = true;
+    document.getElementById("docMonth").value = todayStr.slice(0, 7);
+    document.getElementById("docNumber").value = "QIR" + todayStr.replace(/-/g, "");
+    document.getElementById("docDate").value = todayStr;
+    document.getElementById("docSubject").value = docDefaultSubject();
+  }
+  function syncDocHeader(updateEvaluators){
+    var set = function(id, v){
+      var el = document.getElementById(id);
+      if (el) el.textContent = v;
+    };
+    set("docCellNumber", document.getElementById("docNumber").value.trim());
+    set("docCellDate", document.getElementById("docDate").value.replace(/-/g, "."));
+    set("docCellDept", document.getElementById("docDept").value.trim());
+    var author = document.getElementById("docAuthor").value.trim();
+    set("docCellAuthor", author);
+    set("docCellSubject", document.getElementById("docSubject").value.trim());
+    var p = docMonthParts();
+    set("docSec1Title", "1. " + p.y + "년 " + p.mo + "월 외부 출처 모니터링 현황");
+    if (updateEvaluators) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll("#docSheetHost .evaluator"), function(td){
+          td.textContent = author || td.getAttribute("data-owner") || "";
+        });
+    }
+  }
+  function buildDocSheet(){
+    var includeDone = document.getElementById("docIncludeDone").checked;
+    var list = issues.filter(function(i){ return includeDone || !i.done; });
+    var byCat = {};
+    DOC_CATS.forEach(function(c){ byCat[c.key] = []; });
+    list.slice().sort(priorityCmp).forEach(function(i){ byCat[docCategory(i)].push(i); });
+    var mgmt = {};
+    DOC_CATS.forEach(function(c){
+      byCat[c.key].forEach(function(i, idx){
+        mgmt[i.id] = c.prefix + "-" + String(idx + 1).padStart(3, "0");
+      });
+    });
+    var totals = { "제정":0, "개정":0, "철회":0, "영향":0, "총":0 };
+    var sumRows = DOC_CATS.map(function(c, idx){
+      var arr = byCat[c.key];
+      var cnt = { "제정":0, "개정":0, "철회":0 };
+      arr.forEach(function(i){ cnt[docChangeKind(i)]++; });
+      totals["제정"] += cnt["제정"]; totals["개정"] += cnt["개정"];
+      totals["철회"] += cnt["철회"];
+      totals["영향"] += arr.length; totals["총"] += arr.length;
+      var cell = function(v){
+        return '<td contenteditable="true" spellcheck="false">' + v + " 건</td>";
+      };
+      return "<tr><td>" + (idx + 1) + '</td><td class="cat">' + c.key + "</td>" +
+        cell(cnt["제정"]) + cell(cnt["개정"]) + cell(cnt["철회"]) +
+        cell(arr.length) + cell(arr.length) +
+        '<td class="note" contenteditable="true" spellcheck="false"></td></tr>';
+    }).join("");
+    var totalCell = function(v){
+      return '<td contenteditable="true" spellcheck="false">' + v + " 건</td>";
+    };
+    sumRows += '<tr class="total"><td colspan="2">Total</td>' +
+      totalCell(totals["제정"]) + totalCell(totals["개정"]) + totalCell(totals["철회"]) +
+      totalCell(totals["영향"]) + totalCell(totals["총"]) +
+      '<td class="note" contenteditable="true" spellcheck="false"></td></tr>';
+
+    var author = document.getElementById("docAuthor").value.trim();
+    var evalRows = "";
+    DOC_CATS.forEach(function(c){
+      var arr = byCat[c.key];
+      arr.forEach(function(i, idx){
+        var cl = Array.isArray(i.checklist) ? i.checklist : [];
+        var open = cl.filter(function(x){ return !x.done; })
+          .map(function(x){ return x.text; });
+        var remain = i.done ? "➔ 대응 완료"
+          : open.length ? "➔ 남은 실무 항목: " + open.join("; ")
+          : cl.length ? "➔ 실무 체크리스트 완료" : "";
+        var meta = dateKindLabel(i) + " " + String(i.date || "").replace(/-/g, ".") +
+          (i.milestoneDate ? " · 다음 마일스톤" +
+            (i.milestoneLabel ? "(" + i.milestoneLabel + ")" : "") + " " +
+            String(i.milestoneDate).replace(/-/g, ".") : "") +
+          " (" + ddayText(i) + ") · 영향도 " + i.impact + " · 제품군 " +
+          (Array.isArray(i.products) && i.products.length ? i.products.join("·") : "전 제품군") +
+          " · 담당 " + i.owner + (i.needCheck ? " · 날짜 확인 필요" : "");
+        evalRows += "<tr>" +
+          (idx === 0 ? '<td class="cat" rowspan="' + arr.length + '">' + c.key + "</td>" : "") +
+          '<td class="mgmt" contenteditable="true" spellcheck="false">' + mgmt[i.id] + "</td>" +
+          '<td class="spec" contenteditable="true" spellcheck="false">' + esc(i.linkLabel || "-") + "</td>" +
+          '<td contenteditable="true" spellcheck="false">' + esc(i.title) + (i.done ? " (완료)" : "") + "</td>" +
+          '<td class="evaluator" data-owner="' + esc(i.owner || "") +
+            '" contenteditable="true" spellcheck="false">' + esc(author || i.owner || "") + "</td>" +
+          '<td><div class="impact-text" contenteditable="true" spellcheck="false">' + esc(i.desc || "") + "</div>" +
+          (remain ? '<div class="remain" contenteditable="true" spellcheck="false">' + esc(remain) + "</div>" : "") +
+          '<div class="meta-line" contenteditable="true" spellcheck="false">' + esc(meta) + "</div></td></tr>";
+      });
+    });
+    if (!evalRows) {
+      evalRows = '<tr><td colspan="6" style="text-align:center;padding:22px 8px">' +
+        "등록된 이슈가 없습니다. 대시보드에서 이슈를 추가한 뒤 다시 열어 주세요.</td></tr>";
+    }
+    var owners = [];
+    list.forEach(function(i){
+      if (i.owner && owners.indexOf(i.owner) === -1) owners.push(i.owner);
+    });
+    var coop = owners.length ? owners.join(", ") + " 협조 요청" : "";
+    var attachLines = [];
+    DOC_CATS.forEach(function(c){
+      byCat[c.key].forEach(function(i){
+        var link = safeLink(i);
+        attachLines.push((attachLines.length + 1) + ". " + mgmt[i.id] + " " +
+          (i.linkLabel || i.title) + (link ? " (" + link + ")" : " (원문 확인 필요)"));
+      });
+    });
+    var p = docMonthParts();
+    document.getElementById("docSheetHost").innerHTML =
+      '<div class="doc-sheet" id="docSheet"><table class="doc-page"><tbody><tr><td>' +
+      '<div class="doc-head"><div class="doc-brand">' +
+      '<div class="doc-logo"><span><b>G</b>B</span></div>' +
+      '<div class="doc-title">기안 및 보고서</div></div>' +
+      '<table class="doc-approve"><tr>' +
+      '<td class="approve-label" rowspan="3">결<br>재</td>' +
+      "<th>작성</th><th colspan=\"2\">검토</th><th>승인</th></tr>" +
+      '<tr><td class="sign"></td><td class="sign"></td><td class="sign"></td><td class="sign"></td></tr>' +
+      '<tr><td class="sign-date"></td><td class="sign-date"></td><td class="sign-date"></td><td class="sign-date"></td></tr>' +
+      "</table></div>" +
+      '<table class="doc-tbl doc-main">' +
+      '<colgroup><col style="width:11%"><col style="width:39%"><col style="width:11%"><col style="width:39%"></colgroup>' +
+      '<tr><td class="m-label">문서번호</td><td colspan="3" id="docCellNumber"></td></tr>' +
+      '<tr><td class="m-label">작성일자</td><td colspan="3" id="docCellDate"></td></tr>' +
+      '<tr><td class="m-label">작성부서</td><td id="docCellDept"></td>' +
+      '<td class="m-label">작성자</td><td id="docCellAuthor"></td></tr>' +
+      '<tr><td class="m-label">제 목</td><td colspan="3" id="docCellSubject"></td></tr>' +
+      '<tr><td class="doc-side-label">내용</td><td class="doc-content" colspan="3">' +
+      '<div class="doc-sec" id="docSec1Title">1. ' + p.y + "년 " + p.mo + "월 외부 출처 모니터링 현황</div>" +
+      '<table class="doc-tbl doc-sum">' +
+      '<colgroup><col style="width:6%"><col style="width:11%"><col style="width:10%"><col style="width:10%">' +
+      '<col style="width:10%"><col style="width:13%"><col style="width:14%"><col style="width:26%"></colgroup>' +
+      "<thead><tr><th>No</th><th>구분</th><th>제정</th><th>개정</th><th>철회</th>" +
+      "<th>영향 평가</th><th>총 모니터링</th><th>비고</th></tr></thead>" +
+      "<tbody>" + sumRows + "</tbody></table>" +
+      '<div class="doc-sec second">2. 외부출처 문서 영향 평가</div>' +
+      '<table class="doc-tbl doc-eval">' +
+      '<colgroup><col style="width:9%"><col style="width:11%"><col style="width:13%">' +
+      '<col style="width:21%"><col style="width:9%"><col style="width:37%"></colgroup>' +
+      "<thead><tr><th>구분</th><th>관리번호</th><th>규격번호</th><th>규정명</th><th>평가자</th><th>영향 평가</th></tr></thead>" +
+      "<tbody>" + evalRows + "</tbody></table>" +
+      "</td></tr>" +
+      '<tr><td class="doc-side-label">협조부서<br>및 의견</td><td colspan="3">' +
+      '<div class="doc-free" contenteditable="true" spellcheck="false">' + esc(coop) + "</div></td></tr>" +
+      '<tr><td class="doc-side-label">첨부자료</td><td colspan="3">' +
+      '<div class="doc-free attach" contenteditable="true" spellcheck="false">' +
+      esc(attachLines.join("\n")) + "</div></td></tr>" +
+      "</table>" +
+      "</td></tr></tbody>" +
+      '<tfoot><tr><td><div class="doc-footer"><span>GQP-401-F11(\'18.08.29)REV.00</span>' +
+      "<span>㈜젠바디</span></div></td></tr></tfoot></table></div>";
+    syncDocHeader(false);
+  }
+  function openDoc(){
+    initDocControls();
+    buildDocSheet();
+    docModal.classList.add("open");
+    var author = document.getElementById("docAuthor");
+    (author.value.trim() ? document.getElementById("downloadDocBtn") : author).focus();
+  }
+  function closeDoc(){ docModal.classList.remove("open"); }
+  document.getElementById("docBtn").addEventListener("click", openDoc);
+  document.getElementById("closeDocBtn").addEventListener("click", closeDoc);
+  document.getElementById("closeDocBtn2").addEventListener("click", closeDoc);
+  docModal.addEventListener("click", function(e){ if (e.target === docModal) closeDoc(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && docModal.classList.contains("open")) closeDoc();
+  });
+  ["docNumber", "docDate", "docDept"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ syncDocHeader(false); });
+  });
+  document.getElementById("docAuthor").addEventListener("input", function(){ syncDocHeader(true); });
+  document.getElementById("docSubject").addEventListener("input", function(){
+    docSubjectDirty = true; syncDocHeader(false);
+  });
+  document.getElementById("docMonth").addEventListener("change", function(){
+    if (!docSubjectDirty) document.getElementById("docSubject").value = docDefaultSubject();
+    syncDocHeader(false);
+  });
+  document.getElementById("docIncludeDone").addEventListener("change", buildDocSheet);
+  document.getElementById("rebuildDocBtn").addEventListener("click", function(){
+    buildDocSheet();
+    toast("현재 대시보드 이슈로 표를 다시 만들었어요.");
+  });
+  /* 표 안 붙여넣기는 서식 없이 텍스트만 */
+  document.getElementById("docSheetHost").addEventListener("paste", function(e){
+    var text = e.clipboardData && e.clipboardData.getData("text/plain");
+    if (text == null) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, text);
+  });
+  function syncPrintDoc(){
+    var sheet = document.getElementById("docSheet");
+    if (!sheet) return;
+    var clone = sheet.cloneNode(true);
+    clone.removeAttribute("id");
+    Array.prototype.forEach.call(clone.querySelectorAll("[contenteditable]"), function(el){
+      el.removeAttribute("contenteditable");
+    });
+    Array.prototype.forEach.call(clone.querySelectorAll("[id]"), function(el){
+      el.removeAttribute("id");
+    });
+    var host = document.getElementById("printDoc");
+    host.innerHTML = "";
+    host.appendChild(clone);
+  }
+  /* 브라우저 인쇄(Ctrl+P)로도 문서만 출력: 모달이 닫혀 있으면 최신 이슈로 다시 생성 */
+  window.addEventListener("beforeprint", function(){
+    if (!docModal.classList.contains("open")) {
+      initDocControls();
+      buildDocSheet();
+    }
+    syncPrintDoc();
+  });
+  /* 앱 안에서는 인쇄 창이 안 열릴 수 있어, 문서만 담은 .html 파일로도 저장 */
+  document.getElementById("downloadDocBtn").addEventListener("click", function(){
+    syncPrintDoc();
+    var css = "body{margin:24px;background:#fff}" +
+      "@page{size:A4;margin:13mm 12mm 14mm}" +
+      "@media print{body{margin:0}thead{display:table-header-group}" +
+      "tfoot{display:table-footer-group}" +
+      ".doc-eval tr,.doc-sum tr,.doc-head{page-break-inside:avoid}" +
+      ".doc-sec{page-break-after:avoid}" +
+      ".doc-sheet{box-shadow:none!important;padding:0!important;font-size:12.5px!important}" +
+      "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
+    Array.prototype.forEach.call(document.styleSheets, function(sheet){
+      var rules;
+      try { rules = sheet.cssRules; } catch(e){ return; }
+      Array.prototype.forEach.call(rules, function(rule){
+        if (rule.cssText && rule.cssText.indexOf(".doc-") !== -1 &&
+            rule.cssText.indexOf("@media print") === -1) css += rule.cssText;
+      });
+    });
+    var subject = document.getElementById("docSubject").value.trim() || "기안 및 보고서";
+    var html = "<!doctype html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>" + esc(subject) + "</title><style>" + css + "</style></head><body>" +
+      document.getElementById("printDoc").innerHTML + "</body></html>";
+    var blob = new Blob([html], { type:"text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = subject.replace(/[\\/:*?"<>|]/g, "") + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("문서를 .html 파일로 저장했어요. 브라우저에서 열어 인쇄하면 됩니다.");
+  });
+
   render();
+  /* 모달을 열기 전에도 인쇄하면 문서가 나오도록 미리 생성해 둔다 */
+  initDocControls();
+  buildDocSheet();
+  syncPrintDoc();
 })();
 </script>
 </body>
