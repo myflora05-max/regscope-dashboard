@@ -538,7 +538,7 @@
     <div class="hero-row">
       <div>
         <h1>규제 모니터링<br /><span class="grad">대시보드</span></h1>
-        <p>EU IVDR · FDA · MFDS · WHO/MDSAP 규제 이슈를 한 화면에서. 시행일과 마감일, 영향도와 담당까지 — 놓치면 안 되는 변화만 모았습니다.</p>
+        <p>EU IVDR · FDA · MFDS · ANVISA(브라질) · WHO/MDSAP 규제 이슈를 한 화면에서. 시행일과 마감일, 영향도와 담당까지 — 놓치면 안 되는 변화만 모았습니다.</p>
         <div class="today" id="todayLine"></div>
       </div>
       <div class="hero-btns">
@@ -593,7 +593,7 @@
 
   <main class="grid" id="grid"></main>
 
-  <footer>규제 모니터링 대시보드 · EU IVDR / FDA QMSR / MFDS / WHO PQ · MDSAP<br />날짜와 요건은 확정 문안·공식 고시 기준으로 다시 확인하세요.</footer>
+  <footer>규제 모니터링 대시보드 · EU IVDR / FDA QMSR / MFDS / ANVISA / WHO PQ · MDSAP<br />날짜와 요건은 확정 문안·공식 고시 기준으로 다시 확인하세요.</footer>
 </div>
 <div class="modal-back" id="addModal">
   <div class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
@@ -615,6 +615,7 @@
           <option value="EU">EU</option>
           <option value="FDA">FDA</option>
           <option value="MFDS">MFDS</option>
+          <option value="ANVISA">ANVISA (브라질)</option>
           <option value="WHO/MDSAP">WHO·MDSAP</option>
         </select>
       </div>
@@ -837,12 +838,13 @@
   var PRODUCTS = ["혈당", "CGM", "HbA1c", "Hemoglobin", "감염병 RDT", "임신 RDT", "전 제품군"];
   var PRODUCT_COLOR = { "혈당":"#fda4af", "CGM":"#7dd3fc", "HbA1c":"#c4b5fd",
     "Hemoglobin":"#fca5a5", "감염병 RDT":"#6ee7b7", "임신 RDT":"#f9a8d4", "전 제품군":"#fcd34d" };
-  var REGION_COLOR = { "EU":"#38bdf8", "FDA":"#f472b6", "MFDS":"#34d399", "WHO/MDSAP":"#fbbf24" };
-  var REGION_LABEL = { "EU":"EU", "FDA":"FDA", "MFDS":"MFDS", "WHO/MDSAP":"WHO·MDSAP" };
+  var REGION_COLOR = { "EU":"#38bdf8", "FDA":"#f472b6", "MFDS":"#34d399", "ANVISA":"#a3e635", "WHO/MDSAP":"#fbbf24" };
+  var REGION_LABEL = { "EU":"EU", "FDA":"FDA", "MFDS":"MFDS", "ANVISA":"ANVISA", "WHO/MDSAP":"WHO·MDSAP" };
   var IMPACT_RANK = { "높음":0, "중간":1, "낮음":2 };
   var FILTERS = [
     { key:"ALL", label:"전체" }, { key:"EU", label:"EU" }, { key:"FDA", label:"FDA" },
-    { key:"MFDS", label:"MFDS" }, { key:"WHO/MDSAP", label:"WHO·MDSAP" },
+    { key:"MFDS", label:"MFDS" }, { key:"ANVISA", label:"ANVISA" },
+    { key:"WHO/MDSAP", label:"WHO·MDSAP" },
     { key:"HIGH", label:"영향도 높음" }
   ];
 
@@ -1947,6 +1949,7 @@
   var DOC_CATS = [
     { key:"국내", prefix:"KR" }, { key:"해외", prefix:"OS" },
     { key:"유럽", prefix:"EU" }, { key:"FDA", prefix:"FDA" },
+    { key:"ANVISA", prefix:"ANVISA" },
     { key:"WHO-PQ", prefix:"WHO" }, { key:"MDSAP", prefix:"MDSAP" },
     { key:"동물용", prefix:"AH" }, { key:"기타", prefix:"ETC" }
   ];
@@ -1954,6 +1957,7 @@
     if (i.region === "MFDS") return "국내";
     if (i.region === "EU") return "유럽";
     if (i.region === "FDA") return "FDA";
+    if (i.region === "ANVISA") return "ANVISA";
     if (i.region === "WHO/MDSAP")
       return /MDSAP/i.test((i.title || "") + " " + (i.linkLabel || "")) ? "MDSAP" : "WHO-PQ";
     return "기타";
