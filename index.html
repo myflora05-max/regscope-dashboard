@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>규제 모니터링 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#070b1d; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.13); --text:#f2f5ff; --muted:#a7b1d6; --faint:#7c87ad;
+    --eu:#38bdf8; --fda:#f472b6; --mfds:#34d399; --who:#fbbf24;
+    --high:#fb7185; --mid:#fbbf24; --low:#38bdf8;
+    --grad:linear-gradient(92deg,#38bdf8,#818cf8 45%,#e879f9);
+    --radius:20px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(56,189,248,.34), transparent 62%),
+      radial-gradient(820px 520px at 92% 2%, rgba(232,121,249,.26), transparent 62%),
+      radial-gradient(760px 620px at 55% 108%, rgba(99,102,241,.30), transparent 64%),
+      linear-gradient(160deg,#070b1d 0%,#0b1230 52%,#140b2e 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  /* 은은하게 흐르는 배경 오로라 */
+  body::before{content:"";position:fixed;inset:-22%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 22% 24%, rgba(56,189,248,.20), transparent 65%),
+      radial-gradient(520px 360px at 80% 30%, rgba(232,121,249,.16), transparent 65%),
+      radial-gradient(620px 420px at 55% 82%, rgba(99,102,241,.18), transparent 65%);
+    animation:auroraFlow 26s ease-in-out infinite alternate;will-change:transform}
+  @keyframes auroraFlow{
+    from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}
+    to{transform:translate3d(2.5%,2%,0) scale(1.09)}}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:active{transform:scale(.97)}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:14px 2px 26px}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#c7d2fe;
+    border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{margin:18px 0 10px;font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:850;letter-spacing:-.02em}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;max-width:640px;color:var(--muted);font-size:16.5px;line-height:1.65}
+  .hero-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+  .today{color:var(--faint);font-size:13.5px;margin-top:14px}
+  .today b{color:#dbe4ff}
+  .btn-primary{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;color:#0b1026;
+    background:linear-gradient(92deg,#7dd3fc,#a5b4fc 55%,#f0abfc);
+    box-shadow:0 12px 32px rgba(129,140,248,.45);transition:transform .15s, box-shadow .15s;min-height:48px}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(129,140,248,.55)}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn-report{border:1px solid rgba(165,180,252,.55);border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;
+    color:#e0e7ff;background:rgba(99,102,241,.22);backdrop-filter:blur(8px);min-height:48px;
+    box-shadow:0 12px 32px rgba(99,102,241,.30);transition:transform .15s,background .15s,box-shadow .15s}
+  .btn-report:hover{transform:translateY(-2px);background:rgba(99,102,241,.36);box-shadow:0 16px 38px rgba(99,102,241,.42)}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:8px 0 22px}
+  .stat{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);
+    padding:20px 20px 18px;backdrop-filter:blur(12px);
+    animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards}
+  .stat:nth-child(2){animation-delay:.07s}.stat:nth-child(3){animation-delay:.14s}.stat:nth-child(4){animation-delay:.21s}.stat:nth-child(5){animation-delay:.28s}
+  .stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent,var(--grad))}
+  .stat .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+    background:color-mix(in srgb, var(--accent,#818cf8) 18%, transparent);color:var(--accent,#a5b4fc)}
+  .stat .num{font-size:38px;font-weight:850;line-height:1;letter-spacing:-.02em}
+  .stat .num small{font-size:16px;color:var(--muted);font-weight:700;margin-left:2px}
+  .stat .label{margin-top:7px;color:var(--muted);font-size:13.5px;font-weight:600}
+  .stat .sub{margin-top:3px;color:var(--faint);font-size:12px}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;
+    padding:10px 17px;font-size:14px;font-weight:700;min-height:40px;transition:all .15s;backdrop-filter:blur(8px)}
+  .chip:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+  .chip.on{color:#0b1026;background:linear-gradient(92deg,#7dd3fc,#c4b5fd);border-color:transparent;
+    box-shadow:0 8px 22px rgba(129,140,248,.45)}
+  .chip .cnt{opacity:.65;font-weight:800;margin-left:5px;font-size:12.5px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap}
+  .search{position:relative}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+  .search input{width:250px;max-width:72vw;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px 12px 42px;font-size:14.5px;outline:none;min-height:44px;backdrop-filter:blur(8px)}
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+  select.sort{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    font-size:14.5px;font-weight:600;outline:none;min-height:44px}
+  select.sort option{background:#141b3d}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .grid[hidden],.calendar[hidden]{display:none}
+  .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(165deg,var(--panel2),rgba(255,255,255,.03));padding:22px;backdrop-filter:blur(12px);
+    transition:transform .22s ease,border-color .18s,box-shadow .18s;overflow:hidden;will-change:transform;
+    animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:var(--d,0ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .card.no-enter{animation:none}
+  /* D-14 이내 임박 카드: 은은한 펄스 글로우 */
+  .card.urgent-glow{border-color:rgba(251,113,133,.5);
+    animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards,pulseGlow 2.6s ease-in-out infinite;
+    animation-delay:var(--d,0ms),.7s}
+  .card.no-enter.urgent-glow{animation:pulseGlow 2.6s ease-in-out infinite;animation-delay:0s}
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 rgba(251,113,133,0)}
+    50%{box-shadow:0 0 28px rgba(251,113,133,.38)}}
+  .dday.urgent{animation:badgePulse 1.8s ease-in-out infinite}
+  @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  /* 완료 축하: 체크 팝 + 컨페티 */
+  .check-pop{position:absolute;inset:0;display:grid;place-items:center;z-index:5;pointer-events:none;
+    background:rgba(7,11,29,.45)}
+  .check-pop span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    font-size:40px;font-weight:900;color:#06281c;background:linear-gradient(140deg,#6ee7b7,#34d399);
+    box-shadow:0 14px 38px rgba(52,211,153,.55);animation:checkPop .65s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes checkPop{0%{transform:scale(.3) rotate(-14deg);opacity:0}
+    55%{transform:scale(1.14) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+  .confetti{position:absolute;left:50%;top:46%;width:8px;height:12px;border-radius:2px;z-index:6;
+    pointer-events:none;animation:confettiFly .85s cubic-bezier(.15,.8,.4,1) forwards}
+  @keyframes confettiFly{
+    0%{transform:translate(0,0) rotate(0);opacity:1}
+    100%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:0}}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rc,#818cf8)}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3);box-shadow:0 20px 44px rgba(0,0,0,.42)}
+  .card.done{opacity:.58}
+  .card.done h3{text-decoration:line-through;text-decoration-thickness:1.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .tag{font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:5px 11px;border:1px solid}
+  .tag.region{color:var(--rc);border-color:color-mix(in srgb,var(--rc) 55%,transparent);
+    background:color-mix(in srgb,var(--rc) 14%,transparent)}
+  .tag.impact-high{color:#fda4af;border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.14)}
+  .tag.impact-mid{color:#fcd34d;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.12)}
+  .tag.impact-low{color:#7dd3fc;border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.12)}
+  .tag.owner{color:#c7d2fe;border-color:rgba(165,180,252,.45);background:rgba(129,140,248,.12)}
+  .tag.check{color:#fde68a;border-color:rgba(251,191,36,.65);border-style:dashed;background:rgba(251,191,36,.14)}
+  .source{margin-top:14px;font-size:13px;font-weight:700}
+  .src-link{display:inline-flex;align-items:center;gap:6px;color:#7dd3fc;text-decoration:none;
+    border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.10);border-radius:999px;padding:7px 13px;transition:all .15s}
+  .src-link:hover{color:#e0f2fe;border-color:rgba(56,189,248,.8);background:rgba(56,189,248,.2)}
+  .src-missing{display:inline-flex;align-items:center;gap:6px;color:#fde68a;
+    border:1px dashed rgba(251,191,36,.6);background:rgba(251,191,36,.10);border-radius:999px;padding:7px 13px}
+  .card h3{margin:0 0 9px;font-size:19px;line-height:1.42;font-weight:800;letter-spacing:-.01em}
+  .card .desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.68}
+  /* ---------- 실무 체크리스트 ---------- */
+  .checklist{margin:16px 0 20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;
+    background:rgba(7,11,29,.38);overflow:hidden}
+  .cl-head{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;
+    padding:13px 15px;text-align:left;min-height:48px}
+  .cl-head:hover{background:rgba(255,255,255,.05)}
+  .cl-title{font-size:13.5px;font-weight:850;color:#e0e7ff;white-space:nowrap}
+  .cl-count{font-size:12px;font-weight:850;color:#0b1026;background:linear-gradient(92deg,#7dd3fc,#c4b5fd);
+    border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .cl-count.full{background:linear-gradient(92deg,#6ee7b7,#34d399)}
+  .cl-bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;min-width:36px}
+  .cl-fill{height:100%;border-radius:99px;background:linear-gradient(92deg,#38bdf8,#818cf8,#e879f9);
+    transition:width .45s cubic-bezier(.2,.8,.3,1)}
+  .cl-fill.full{background:linear-gradient(92deg,#34d399,#6ee7b7)}
+  .cl-chev{color:var(--faint);font-size:13px;transition:transform .25s;flex:none}
+  .checklist.open .cl-chev{transform:rotate(180deg)}
+  .cl-body{display:none;padding:2px 15px 13px}
+  .checklist.open .cl-body{display:block}
+  .cl-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;
+    border-top:1px dashed rgba(255,255,255,.09)}
+  .cl-item:first-child{border-top:0}
+  .cl-item input{width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:#34d399;cursor:pointer}
+  .cl-item span{font-size:13.8px;line-height:1.55;color:#dbe4ff;font-weight:600}
+  .cl-item input:checked + span{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .cl-empty{font-size:13px;color:var(--faint);line-height:1.6;padding:4px 0 6px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;
+    padding-top:16px;border-top:1px dashed rgba(255,255,255,.14)}
+  .date{font-size:13px;color:var(--faint);font-weight:600;line-height:1.5}
+  .date b{display:block;color:#dbe4ff;font-size:14px}
+  .dday{font-size:15px;font-weight:850;border-radius:12px;padding:9px 14px;white-space:nowrap;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:#dbe4ff}
+  .dday.urgent{color:#fff;background:linear-gradient(92deg,#f43f5e,#fb923c);border-color:transparent;
+    box-shadow:0 8px 22px rgba(244,63,94,.45)}
+  .dday.soon{color:#fcd34d;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.12)}
+  .dday.past{color:var(--faint)}
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .toggle{flex:1;border-radius:12px;padding:11px;font-size:14px;font-weight:800;min-height:44px;transition:all .15s;
+    border:1px solid rgba(52,211,153,.55);background:rgba(52,211,153,.13);color:#6ee7b7}
+  .toggle:hover{background:rgba(52,211,153,.22)}
+  .card.done .toggle{border-color:var(--line);background:rgba(255,255,255,.06);color:var(--muted)}
+  .del{border:1px solid var(--line);background:transparent;color:var(--faint);border-radius:12px;
+    width:44px;min-height:44px;display:grid;place-items:center;transition:all .15s}
+  .del:hover{color:#fda4af;border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.1)}
+  .empty{grid-column:1/-1;text-align:center;padding:64px 20px;border:1px dashed rgba(255,255,255,.22);
+    border-radius:var(--radius);color:var(--muted)}
+  .empty .big{font-size:40px;margin-bottom:12px}
+  .empty b{color:#fff;font-size:17px;display:block;margin-bottom:6px}
+
+  /* ---------- timeline ---------- */
+  .timeline{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+    backdrop-filter:blur(12px);padding:20px 22px;margin:0 0 22px;
+    animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:.12s}
+  .tl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .tl-head h2{margin:0;font-size:17px;font-weight:850;letter-spacing:-.01em}
+  .tl-head p{margin:3px 0 0;color:var(--faint);font-size:12.5px}
+  .ring-wrap{display:flex;align-items:center;gap:11px;flex:none}
+  .ring{transform:rotate(-90deg)}
+  .ring .track{stroke:rgba(255,255,255,.12)}
+  .ring .prog{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.3,1)}
+  .ring-label{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.45}
+  .ring-label b{display:block;color:#fff;font-size:17px}
+  .tl-row{display:grid;grid-template-columns:142px 1fr auto;gap:14px;align-items:center;padding:9px 0;
+    border-top:1px dashed rgba(255,255,255,.1)}
+  .tl-row:first-of-type{border-top:0}
+  .tl-date{font-size:13px;font-weight:800;color:#dbe4ff;white-space:nowrap}
+  .tl-date small{display:block;color:var(--faint);font-weight:600;font-size:11.5px;margin-top:1px;white-space:normal;line-height:1.45;word-break:keep-all}
+  .tl-main{min-width:0}
+  .tl-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tl-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}
+  .tl-fill{height:100%;width:0;border-radius:99px;animation:barGrow .95s cubic-bezier(.2,.8,.3,1) forwards;
+    animation-delay:var(--d,0ms)}
+  @keyframes barGrow{from{width:0}to{width:var(--w)}}
+  .tl-dday{font-size:13.5px;font-weight:850;white-space:nowrap;color:#dbe4ff}
+  .tl-empty{color:var(--muted);font-size:14px;padding:6px 0 2px}
+  @media (max-width:640px){
+    .tl-row{grid-template-columns:104px 1fr auto;gap:10px}
+    .ring-label{display:none}
+    .tl-title{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45;word-break:keep-all}
+  }
+
+
+  /* ---------- 제품군 태그·필터 ---------- */
+  .tag.product{color:var(--pc,#c4b5fd);border-color:color-mix(in srgb,var(--pc,#a78bfa) 55%,transparent);
+    background:color-mix(in srgb,var(--pc,#a78bfa) 13%,transparent)}
+  .productbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:-4px 0 18px}
+  .productbar .pb-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pb-label{font-size:13px;font-weight:850;color:#c7d2fe;margin-right:2px}
+  .pb-note{font-size:12px;color:var(--faint);width:100%}
+  .chip.prod{padding:8px 14px;font-size:13.5px;min-height:36px}
+  .chip.prod.on{background:linear-gradient(92deg,#6ee7b7,#7dd3fc)}
+  .view-toggle{display:flex;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px;gap:4px;backdrop-filter:blur(8px)}
+  .view-toggle button{border:0;background:transparent;color:var(--muted);border-radius:999px;
+    padding:9px 18px;font-size:14px;font-weight:800;min-height:38px;transition:all .15s}
+  .view-toggle button.on{color:#0b1026;background:linear-gradient(92deg,#7dd3fc,#c4b5fd);
+    box-shadow:0 8px 22px rgba(129,140,248,.45)}
+  .card.flash{animation:cardFlash 1.6s ease}
+  @keyframes cardFlash{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}
+    25%,60%{box-shadow:0 0 0 3px rgba(125,211,252,.85),0 0 34px rgba(56,189,248,.55)}}
+  .prod-checks{display:flex;flex-wrap:wrap;gap:8px}
+  .prod-check{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);white-space:nowrap;
+    background:rgba(7,11,29,.45);border-radius:999px;padding:10px 15px;cursor:pointer;
+    font-size:14px;font-weight:700;color:var(--muted);min-height:42px;transition:all .15s}
+  .field .prod-check input{width:17px;height:17px;min-height:0;flex:none;accent-color:#34d399;cursor:pointer;margin:0;padding:0}
+  .prod-check:has(input:checked){color:#0b1026;background:linear-gradient(92deg,#6ee7b7,#7dd3fc);border-color:transparent}
+
+  /* ---------- 캘린더 뷰 ---------- */
+  .calendar{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+    backdrop-filter:blur(12px);padding:20px 22px;margin:0 0 22px;
+    animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards}
+  .cal-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .cal-head h2{margin:0;font-size:22px;font-weight:850;letter-spacing:-.01em}
+  .cal-head p{margin:3px 0 0;color:var(--faint);font-size:12.5px}
+  .cal-nav{display:flex;gap:8px;align-items:center}
+  .cal-nav button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:#dbe4ff;
+    border-radius:12px;min-width:44px;min-height:44px;padding:10px 14px;font-size:15px;font-weight:800;transition:all .15s}
+  .cal-nav button:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1)}
+  .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal-week div{text-align:center;font-size:12.5px;font-weight:850;color:var(--faint);padding:4px 0 8px}
+  .cal-week div:first-child{color:#fda4af}.cal-week div:last-child{color:#7dd3fc}
+  .cal-cell{min-height:104px;border:1px solid rgba(255,255,255,.09);border-radius:14px;
+    background:rgba(7,11,29,.35);padding:8px;min-width:0;overflow:hidden;text-align:left;width:100%}
+  button.cal-cell{cursor:pointer;transition:border-color .15s,background .15s}
+  button.cal-cell:hover{border-color:rgba(125,211,252,.6);background:rgba(56,189,248,.09)}
+  .cal-cell.other{opacity:.34}
+  .cal-cell.today{border-color:rgba(52,211,153,.75);background:rgba(52,211,153,.08);
+    box-shadow:inset 0 0 0 1px rgba(52,211,153,.5)}
+  .cal-day{font-size:13.5px;font-weight:850;color:#dbe4ff;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .cal-cell.today .cal-day{color:#6ee7b7}
+  .cal-day .today-badge{font-size:10.5px;font-weight:900;color:#06281c;background:#34d399;
+    border-radius:999px;padding:2px 7px}
+  .cal-ev{display:flex;align-items:center;gap:6px;font-size:11.8px;font-weight:700;color:#e0e7ff;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;
+    padding:4px 7px;margin-bottom:4px;white-space:nowrap;overflow:hidden}
+  .cal-ev .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .cal-ev span{overflow:hidden;text-overflow:ellipsis}
+  .cal-ev.done{opacity:.5}.cal-ev.done span{text-decoration:line-through}
+  .cal-more{font-size:11.5px;font-weight:800;color:#7dd3fc;padding:2px 4px}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  .cal-day-list{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+  .cal-day-item{border:1px solid var(--line);border-radius:16px;padding:15px 17px;background:rgba(255,255,255,.04)}
+  .cal-day-item b{display:block;font-size:15.5px;line-height:1.45;margin-bottom:6px}
+  .cal-day-item .meta{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:11px}
+  .cal-day-item button{border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.12);color:#7dd3fc;
+    border-radius:11px;padding:9px 15px;font-size:13.5px;font-weight:800;min-height:40px}
+  @media (max-width:640px){
+    .calendar{padding:16px 12px}
+    .cal-week,.cal-grid{gap:4px}
+    .cal-cell{min-height:64px;padding:5px;border-radius:10px}
+    .cal-day{font-size:12px;margin-bottom:4px}
+    .cal-day .today-badge{display:none}
+    .cal-ev{padding:3px 4px;justify-content:center}
+    .cal-ev span{display:none}
+    .cal-more{text-align:center;font-size:10.5px}
+    .productbar .pb-note{display:none}
+  }
+
+  /* ---------- form ---------- */
+  .panel{margin-top:34px;border:1px solid var(--line);border-radius:24px;padding:28px;
+    background:linear-gradient(160deg,rgba(129,140,248,.13),rgba(232,121,249,.06) 60%,rgba(255,255,255,.03));
+    backdrop-filter:blur(12px)}
+  .panel h2{margin:0 0 6px;font-size:23px;font-weight:850;letter-spacing:-.01em}
+  .panel .hint{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.6}
+  form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.wide{grid-column:1/-1}
+  .field.span3{grid-column:span 3}
+  .field.span2{grid-column:span 2}
+  .check-field{flex-direction:row;align-items:center;gap:10px;align-self:end;
+    border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.07);
+    border-radius:13px;padding:12px 14px;min-height:46px;cursor:pointer}
+  .check-field input{width:19px;height:19px;accent-color:#f59e0b;flex:none;cursor:pointer}
+  .check-field span{font-size:14px;font-weight:700;color:#fde68a;line-height:1.4}
+  .check-field small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  label{font-size:13px;font-weight:700;color:#c7d2fe}
+  .field input,.field select,.field textarea{background:rgba(7,11,29,.55);border:1px solid var(--line);
+    border-radius:13px;padding:12px 14px;font-size:15px;outline:none;min-height:46px;width:100%}
+  .field textarea{min-height:84px;resize:vertical;line-height:1.6}
+  .field select option{background:#141b3d}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+  input[type="date"]{color-scheme:dark}
+  .form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:14px;
+    padding:13px 18px;font-weight:700;font-size:14px;min-height:48px;transition:all .15s}
+  .btn-ghost:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+  .saved-note{color:var(--faint);font-size:12.5px;margin-left:auto}
+  .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:linear-gradient(92deg,#0ea5e9,#6366f1);color:#fff;font-weight:800;
+    font-size:14.5px;border-radius:999px;padding:14px 24px;box-shadow:0 16px 40px rgba(0,0,0,.5);
+    opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.2);z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  footer{margin-top:36px;text-align:center;color:var(--faint);font-size:12.5px;line-height:1.7}
+
+  /* ---------- 근거 배지·수정·데이터 메뉴·확인 창 ---------- */
+  .source{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .src-badge{font-size:11.5px;font-weight:900;border-radius:999px;padding:5px 10px;border:1px solid}
+  .src-badge.official{color:#6ee7b7;border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.13)}
+  .src-badge.commentary{color:#fcd34d;border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.12)}
+  .src-badge.notice{color:#c4b5fd;border-color:rgba(167,139,250,.65);background:rgba(139,92,246,.15)}
+  .src-checked{font-size:12px;color:var(--faint);font-weight:700}
+  .edit{border:1px solid rgba(125,211,252,.5);background:rgba(56,189,248,.1);color:#7dd3fc;
+    border-radius:12px;padding:11px 15px;min-height:44px;font-size:14px;font-weight:800;transition:all .15s}
+  .edit:hover{background:rgba(56,189,248,.2);color:#e0f2fe}
+  .date .milestone{display:block;margin-top:4px;color:#fcd34d;font-size:12.5px;font-weight:700}
+  .data-menu-wrap{position:relative}
+  .data-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:55;min-width:230px;
+    border:1px solid rgba(165,180,252,.45);border-radius:16px;padding:8px;display:none;
+    background:linear-gradient(165deg,#182254,#0d1538);box-shadow:0 24px 56px rgba(0,0,0,.55)}
+  .data-menu.open{display:block}
+  .data-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#e0e7ff;
+    border-radius:11px;padding:12px 13px;font-size:14.5px;font-weight:700;min-height:44px}
+  .data-menu button:hover{background:rgba(129,140,248,.22)}
+  .data-menu button small{display:block;color:var(--faint);font-size:12px;font-weight:600;margin-top:2px}
+  .data-menu button.danger{color:#fda4af}
+  .toast{display:flex;align-items:center;gap:14px;justify-content:center}
+  .toast button{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.16);color:#fff;
+    border-radius:999px;padding:7px 15px;font-weight:900;font-size:13.5px;pointer-events:auto;flex:none}
+  .toast button[hidden]{display:none}
+  .toast.show{pointer-events:none}
+  .modal.confirm-modal{width:min(460px,100%)}
+  .confirm-actions{display:flex;gap:10px;margin-top:8px}
+  .confirm-actions button{flex:1}
+  .btn-danger{border:0;border-radius:14px;padding:14px 20px;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(92deg,#f43f5e,#fb923c);min-height:48px}
+  @media (max-width:980px){ .stats{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .stats{grid-template-columns:1fr 1fr} .stat:last-child{grid-column:1/-1}
+    .data-menu{right:0;left:auto;max-width:calc(100vw - 28px)} }
+
+  /* ---------- report modal ---------- */
+  .modal-back{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;
+    background:rgba(4,7,20,.72);backdrop-filter:blur(6px)}
+  .modal-back.open{display:grid}
+  .modal{width:min(760px,100%);max-height:min(88vh,880px);display:flex;flex-direction:column;
+    border:1px solid rgba(165,180,252,.4);border-radius:24px;padding:26px;
+    background:linear-gradient(165deg,#131c42,#0b1230 60%,#170f38);
+    box-shadow:0 32px 80px rgba(0,0,0,.6);animation:modalIn .32s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes modalIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .modal h2{margin:0 0 6px;font-size:23px;font-weight:850;letter-spacing:-.01em}
+  .modal .hint{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.6}
+  .modal textarea{flex:1;min-height:320px;resize:none;width:100%;border:1px solid var(--line);border-radius:16px;
+    background:rgba(7,11,29,.65);padding:18px;font-size:14px;line-height:1.75;outline:none;
+    font-family:ui-monospace,"SF Mono",Consolas,"Malgun Gothic",monospace}
+  .modal textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .modal-actions .btn-primary{flex:1;min-width:160px}
+  @media (max-width:640px){ .modal{padding:20px 16px} .modal textarea{min-height:260px} }
+
+  /* ---------- 새 이슈 추가 모달 ---------- */
+  .modal.add-modal{width:min(880px,100%);overflow-y:auto;overscroll-behavior:contain}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .modal-close{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+    border-radius:12px;width:44px;min-height:44px;font-size:17px;font-weight:800;transition:all .15s}
+  .modal-close:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+  .field input.invalid{border-color:#fb7185;box-shadow:0 0 0 3px rgba(251,113,133,.3)}
+  @media (max-width:640px){
+    form{grid-template-columns:1fr}
+    .field.title,.field.span3,.field.span2{grid-column:1/-1}
+    .form-actions .btn-primary{flex:1}
+  }
+
+  @media (max-width:900px){ form{grid-template-columns:1fr 1fr} .field.title{grid-column:1/-1}
+    .field.span3,.field.span2{grid-column:1/-1} }
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 52px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:16px}.stat .num{font-size:30px}
+    .grid{grid-template-columns:1fr}
+    .tools{width:100%} .search{flex:1} .search input{width:100%;max-width:none}
+    .panel{padding:22px 18px}
+    .saved-note{margin-left:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker"><span class="pulse"></span>REGULATORY INTELLIGENCE · IVD</span>
+    <div class="hero-row">
+      <div>
+        <h1>규제 모니터링<br /><span class="grad">대시보드</span></h1>
+        <p>EU IVDR · FDA · MFDS · WHO/MDSAP 규제 이슈를 한 화면에서. 시행일과 마감일, 영향도와 담당까지 — 놓치면 안 되는 변화만 모았습니다.</p>
+        <div class="today" id="todayLine"></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-report" type="button" id="reportBtn">📋 주간 모니터링 리포트 생성</button>
+        <button class="btn-primary" type="button" id="addBtn">＋ 새 이슈 추가</button>
+        <div class="data-menu-wrap">
+          <button class="btn-report" type="button" id="dataBtn" aria-haspopup="menu" aria-expanded="false">🗂 데이터 ▾</button>
+          <div class="data-menu" id="dataMenu" role="menu">
+            <button type="button" id="exportBtn" role="menuitem">JSON 내보내기<small>전체 이슈를 파일로 저장</small></button>
+            <button type="button" id="importBtn" role="menuitem">JSON 가져오기<small>파일 내용으로 전체 교체 (실행취소 가능)</small></button>
+            <button type="button" id="resetBtn" class="danger" role="menuitem">샘플 데이터로 초기화<small>샘플 6건으로 되돌리기</small></button>
+          </div>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="요약 통계"></section>
+
+  <section class="timeline" id="timeline" aria-label="다가오는 마감 타임라인"></section>
+
+  <div class="toolbar">
+    <nav class="chips" id="chips" aria-label="지역 필터"></nav>
+    <div class="tools">
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="이슈 검색 (제목·설명·담당·제품군)" aria-label="이슈 검색" />
+      </div>
+      <select class="sort" id="sort" aria-label="정렬">
+        <option value="date">임박한 일정 순</option>
+        <option value="impact">영향도 순</option>
+        <option value="recent">최근 추가 순</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="productbar">
+    <div class="pb-left">
+      <span class="pb-label">제품군</span>
+      <nav class="chips" id="productChips" aria-label="제품군 필터"></nav>
+      <span class="pb-note">지역 필터와 함께 적용됩니다. 특정 제품군을 고르면 '전 제품군' 이슈도 함께 보입니다.</span>
+    </div>
+    <div class="view-toggle" role="group" aria-label="화면 전환">
+      <button type="button" id="viewCardBtn" class="on">▦ 카드 보기</button>
+      <button type="button" id="viewCalBtn">📅 캘린더 보기</button>
+    </div>
+  </div>
+
+  <section class="calendar" id="calendar" aria-label="규제 일정 캘린더" hidden></section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>규제 모니터링 대시보드 · EU IVDR / FDA QMSR / MFDS / WHO PQ · MDSAP<br />날짜와 요건은 확정 문안·공식 고시 기준으로 다시 확인하세요.</footer>
+</div>
+<div class="modal-back" id="addModal">
+  <div class="modal add-modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="addTitle">새 규제 이슈 추가</h2>
+        <p class="hint">모니터링에서 발견한 변화를 바로 등록하세요. 제목과 시행·마감일만 넣으면 등록되고, 입력한 내용은 이 브라우저에 저장되어 새로고침해도 그대로 남습니다.</p>
+      </div>
+      <button class="modal-close" type="button" id="closeAddBtn" aria-label="닫기">✕</button>
+    </div>
+    <form id="addForm" novalidate>
+      <div class="field title">
+        <label for="fTitle">이슈 제목 *</label>
+        <input id="fTitle" required placeholder="예: EU IVDR Class C 인증서 갱신 일정 확정" />
+      </div>
+      <div class="field">
+        <label for="fRegion">지역</label>
+        <select id="fRegion">
+          <option value="EU">EU</option>
+          <option value="FDA">FDA</option>
+          <option value="MFDS">MFDS</option>
+          <option value="WHO/MDSAP">WHO·MDSAP</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fImpact">영향도</label>
+        <select id="fImpact">
+          <option value="높음">높음</option>
+          <option value="중간" selected>중간</option>
+          <option value="낮음">낮음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fOwner">담당</label>
+        <select id="fOwner">
+          <option value="RA실">RA실</option>
+          <option value="QA/QC실">QA/QC실</option>
+          <option value="R&amp;D">R&amp;D</option>
+          <option value="품질경영본부">품질경영본부</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fDate">기준 날짜 *</label>
+        <input id="fDate" type="date" required />
+      </div>
+      <div class="field">
+        <label for="fDateKind">날짜 종류</label>
+        <select id="fDateKind">
+          <option value="표결">표결일</option>
+          <option value="시행">시행일</option>
+          <option value="마감" selected>마감일</option>
+          <option value="확인 필요">확인 필요</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fMilestoneDate">다음 마일스톤 날짜</label>
+        <input id="fMilestoneDate" type="date" />
+      </div>
+      <div class="field span2">
+        <label for="fMilestoneLabel">다음 마일스톤 이름</label>
+        <input id="fMilestoneLabel" placeholder="예: 확정 문안 공개, 업로드 완료 (날짜가 있으면 정렬·D-day 기준)" />
+      </div>
+      <div class="field wide">
+        <label for="fDesc">설명 · 대응 방향</label>
+        <textarea id="fDesc" placeholder="무엇이 바뀌는지, 우리 제품·인증에 어떤 영향이 있는지, 다음 액션은 무엇인지 적어주세요."></textarea>
+      </div>
+      <div class="field wide">
+        <label>제품군 (여러 개 선택 가능)</label>
+        <div class="prod-checks" id="fProducts">
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="혈당" />혈당</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="CGM" />CGM</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="HbA1c" />HbA1c</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="Hemoglobin" />Hemoglobin</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="감염병 RDT" />감염병 RDT</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="임신 RDT" />임신 RDT</label>
+          <label class="prod-check"><input type="checkbox" name="fProduct" value="전 제품군" checked />전 제품군</label>
+        </div>
+      </div>
+      <div class="field wide">
+        <label for="fChecklist">실무 체크리스트 (한 줄에 하나씩)</label>
+        <textarea id="fChecklist" placeholder="예:&#10;원문·확정 문안 확인&#10;영향 받는 제품·문서 목록화&#10;담당 실과 대응 일정 확정&#10;주간보고 반영&#10;&#10;비워 두면 기본 4개 항목이 자동으로 들어갑니다."></textarea>
+      </div>
+      <div class="field span3">
+        <label for="fLink">근거 링크 (공식 고시·가이드라인 URL)</label>
+        <input id="fLink" type="url" inputmode="url" placeholder="https://… 비워 두면 카드에 '원문 확인 필요' 배지가 표시됩니다" />
+      </div>
+      <div class="field span2">
+        <label for="fLinkLabel">링크 이름</label>
+        <input id="fLinkLabel" placeholder="예: FDA QMSR 공식 페이지, MDSS 해설" />
+      </div>
+      <div class="field">
+        <label for="fLinkType">근거 종류</label>
+        <select id="fLinkType">
+          <option value="공식 원문" selected>공식 원문</option>
+          <option value="해설">해설</option>
+          <option value="행정예고">행정예고</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fLinkChecked">링크 확인일</label>
+        <input id="fLinkChecked" type="date" />
+      </div>
+      <label class="field span2 check-field" for="fNeedCheck">
+        <input id="fNeedCheck" type="checkbox" />
+        <span>날짜 확인 필요<small>시행·마감일이 아직 확정되지 않았을 때</small></span>
+      </label>
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" id="submitIssueBtn">이슈 등록하기</button>
+        <button class="btn-ghost" type="button" id="cancelAddBtn">취소</button>
+        <span class="saved-note">저장 위치: 이 브라우저 (localStorage) · 내보내기/가져오기는 위 '데이터' 메뉴</span>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal-back" id="reportModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h2 id="reportTitle">주간 모니터링 리포트</h2>
+    <p class="hint">진행 중 이슈를 임박한 미래 → 지난 날짜 미완료 순으로 Fact / Interpretation / Recommendation 구조로 정리했어요. 복사해서 보고서나 메일에 붙여넣고 다듬으면 됩니다.</p>
+    <textarea id="reportText" readonly aria-label="생성된 주간 모니터링 리포트"></textarea>
+    <div class="modal-actions">
+      <button class="btn-primary" type="button" id="copyReportBtn">📋 리포트 복사하기</button>
+      <button class="btn-ghost" type="button" id="downloadReportBtn">.txt 다운로드</button>
+      <button class="btn-ghost" type="button" id="closeReportBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal-back" id="calModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+    <h2 id="calModalTitle">일정 상세</h2>
+    <p class="hint">이 날짜에 표결·시행·마감 또는 다음 마일스톤이 있는 규제 이슈입니다.</p>
+    <div class="cal-day-list" id="calDayList"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" type="button" id="closeCalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal-back" id="confirmModal">
+  <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <h2 id="confirmTitle">확인</h2>
+    <p class="hint" id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" type="button" id="confirmCancelBtn">취소</button>
+      <button class="btn-danger" type="button" id="confirmOkBtn">확인</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastUndoBtn" hidden>실행취소</button></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "gyuje-monitoring-dashboard-v1";
+  var SEED = [
+    { id:"s1", products:["전 제품군"], region:"EU", impact:"높음", owner:"RA실", date:"2026-12-16", dateKind:"표결", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:true,
+      link:"https://www.europarl.europa.eu/news/en/press-room/20261125IPR49094/medical-devices-meps-push-for-streamlined-procedures-and-more-innovation",
+      linkLabel:"European Parliament 보도자료",
+      title:"EU MDR/IVDR 간소화, 유럽의회 본회의 표결",
+      desc:"Council general approach(12/8) 이후 본회의 표결이 방향을 정합니다. 핵심은 정기 재인증 삭제 방향이며, Class D·companion diagnostic·Class C 자가검사 기기는 최대 5년 유효기간을 유지하는 안이 거론됩니다. 표결 결과가 나오면 확정 문안 기준으로 인증 유지 전략과 Technical Documentation 영향 분석을 시작해야 합니다.",
+      checklist:[{text:"표결 결과 확인",done:false}, {text:"확정 문안 확보",done:false}, {text:"Class D·companion diagnostic·Class C 자가검사 예외 경계 확인",done:false}, {text:"보유 인증서·심사 중 제품 전환 규정 대조",done:false}, {text:"영향 분석 메모 작성",done:false}, {text:"주간보고 반영",done:false}] },
+    { id:"s2", products:["감염병 RDT", "임신 RDT"], region:"MFDS", impact:"중간", owner:"RA실", date:"2026-12-10", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"행정예고", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
+      link:"https://www.mfds.go.kr/brd/m_209/view.do?seq=44308",
+      linkLabel:"MFDS 행정예고 원문",
+      title:"MFDS 체외진단 허가·심사 규정 개정·시행 (WHO-PQ 임상자료)",
+      desc:"공고 제2026-508호로 행정예고됐던 체외진단 허가·심사 규정 개정안이 2026-12-10 개정·시행됐습니다. WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가에 활용하는 내용으로, 감염병 RDT 등 WHO-PQ 대상 제품의 국내 허가 전략과 제출 자료 범위를 원문 기준으로 점검하세요.",
+      checklist:[{text:"개정 고시 원문 확인",done:false}, {text:"WHO-PQ 인정 자료 보유 제품 목록화",done:false}, {text:"허가 신청 예정 제품 적용 여부 검토",done:false}, {text:"반려 이력 제품 재신청 가능성 확인",done:false}] },
+    { id:"s3", products:["전 제품군"], region:"FDA", impact:"높음", owner:"QA/QC실", date:"2026-02-02", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
+      link:"https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
+      linkLabel:"FDA QMSR 공식 페이지",
+      title:"FDA QMSR 시행",
+      desc:"FDA 품질경영시스템 규정이 ISO 13485 기반으로 전환·시행됐습니다. QSR 대비 변경된 요건이 QMS 문서·절차, DHF, CAPA 운영에 반영됐는지 내부 점검 결과를 확인하세요.",
+      checklist:[{text:"ISO 13485 문서와 Part 820 추가 요구사항 갭 점검",done:false}, {text:"경영검토·품질감사 기록 준비",done:false}, {text:"공급업체 감사 보고서 접근 대비",done:false}, {text:"검사 프로그램 7382.850 숙지",done:false}] },
+    { id:"s4", products:["전 제품군"], region:"EU", impact:"중간", owner:"RA실", date:"2026-12-08", dateKind:"시행", milestoneDate:"2027-03-27", milestoneLabel:"SS(C)P 업로드 완료", linkType:"해설", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
+      link:"https://mdssco.com/en/new-sscp-requirements-for-manufacturers/",
+      linkLabel:"MDSS 해설, Release 2.36.2",
+      title:"EUDAMED SS(C)P 등록·관리, 제조사 이관",
+      desc:"EUDAMED 안전성·임상성능 요약(SS(C)P) 등록과 관리 주체가 제조사로 이관되는 변화입니다. 대상 제품의 SS(C)P 작성·업로드 담당과 갱신 주기를 정리해 두세요.",
+      checklist:[{text:"SS(C)P 현황·상태 점검",done:false}, {text:"Draft 상태 재등록",done:false}, {text:"번역본 준비",done:false}, {text:"2027-03-27까지 업로드 계획",done:false}, {text:"인증기관과 일정 조율",done:false}] },
+    { id:"s5", products:["감염병 RDT"], region:"FDA", impact:"높음", owner:"RA실", date:"2026-12-26", dateKind:"마감", milestoneDate:"", milestoneLabel:"", linkType:"공식 원문", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
+      link:"https://www.cdc.gov/locs/php/messages/10-14-2026-laboratory-advisory-covid-emergency-declaration-ended-and-impact-to-emergency-use.html",
+      linkLabel:"CDC Laboratory Advisory 원문",
+      title:"코로나19 검사 EUA 종료, 510(k) 접수 마감",
+      desc:"EUA로 유통 중인 코로나19 검사는 종료 일정에 맞춰 510(k) 접수가 필요합니다. 대상 제품의 접수 상태와 FDA 피드백 대응 일정을 마감 전에 확정하세요.",
+      checklist:[{text:"EUA 제품 목록 확인",done:false}, {text:"510(k) 접수 여부 확인",done:false}, {text:"접수 증빙 보관",done:false}, {text:"유통 중단 시 재고·고객 안내 계획",done:false}] },
+    { id:"s6", products:["전 제품군"], region:"WHO/MDSAP", impact:"중간", owner:"QA/QC실", date:"2026-08-03", dateKind:"시행", milestoneDate:"", milestoneLabel:"", linkType:"해설", linkCheckedAt:"2026-12-14", done:false, needCheck:false,
+      link:"https://qualityworks.pro/blog/mdsap-revision-11-is-out-what-now",
+      linkLabel:"MDSAP 개정 11 해설",
+      title:"MDSAP 감사 모델 개정, AU P0002.011",
+      desc:"MDSAP Audit Approach 문서(AU P0002.011) 개정판이 적용됩니다. 다음 MDSAP 감사 전에 개정된 감사 항목이 내부감사 체크리스트와 QMS 절차에 반영됐는지 확인하세요.",
+      checklist:[{text:"개정 010→011 갭 분석",done:false}, {text:"역량 증빙 방식 점검",done:false}, {text:"사이버보안·UDI 요구사항 반영",done:false}, {text:"심사기관과 적용 버전 확인",done:false}] }
+  ];
+  var PRODUCTS = ["혈당", "CGM", "HbA1c", "Hemoglobin", "감염병 RDT", "임신 RDT", "전 제품군"];
+  var PRODUCT_COLOR = { "혈당":"#fda4af", "CGM":"#7dd3fc", "HbA1c":"#c4b5fd",
+    "Hemoglobin":"#fca5a5", "감염병 RDT":"#6ee7b7", "임신 RDT":"#f9a8d4", "전 제품군":"#fcd34d" };
+  var REGION_COLOR = { "EU":"#38bdf8", "FDA":"#f472b6", "MFDS":"#34d399", "WHO/MDSAP":"#fbbf24" };
+  var REGION_LABEL = { "EU":"EU", "FDA":"FDA", "MFDS":"MFDS", "WHO/MDSAP":"WHO·MDSAP" };
+  var IMPACT_RANK = { "높음":0, "중간":1, "낮음":2 };
+  var FILTERS = [
+    { key:"ALL", label:"전체" }, { key:"EU", label:"EU" }, { key:"FDA", label:"FDA" },
+    { key:"MFDS", label:"MFDS" }, { key:"WHO/MDSAP", label:"WHO·MDSAP" },
+    { key:"HIGH", label:"영향도 높음" }
+  ];
+
+  function cloneSeed(){ return JSON.parse(JSON.stringify(SEED)); }
+  var issues = load();
+  var expanded = {}; /* 카드별 체크리스트 펼침 상태 (기본: 펼침) */
+  var filter = "ALL", productFilter = "ALL", query = "", sortMode = "date";
+  var viewMode = "card";
+  var calCursor = (function(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var prevNums = [0, 0, 0, 0, 0];
+  var DATE_KINDS = ["표결", "시행", "마감", "확인 필요"];
+  var LINK_TYPES = ["공식 원문", "해설", "행정예고"];
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          /* 기존 저장 데이터 호환: 새 필드(link·linkLabel·needCheck)가 없으면
+             샘플 이슈는 기본값을 채우고, 사용자 이슈는 빈 값으로 둔다.
+             아울러 제목이 샘플 이슈와 일치하는 저장 카드는 원문 링크를
+             주입하고(사용자가 넣은 링크는 덮어쓰지 않음), MFDS 카드는
+             정정된 제목·설명으로 교체한다. */
+          var LEGACY_TITLES = {
+            "MFDS 고시 제2026-508호, WHO-PQ 임상자료 활용": "s2"
+          };
+          var LEGACY_MFDS_DESC = "WHO 사전적격성평가(WHO-PQ) 임상자료를 국내 허가에 활용하는 고시입니다. 감염병 RDT 등 WHO-PQ 대상 제품의 국내 허가 전략과 제출 자료 범위를 고시 원문 기준으로 점검하세요.";
+          var migrated = false;
+          parsed.forEach(function(i){
+            var seed = SEED.filter(function(s){ return s.id === i.id; })[0];
+            if (i.link === undefined) i.link = seed ? seed.link : "";
+            if (i.linkLabel === undefined) i.linkLabel = seed ? seed.linkLabel : "";
+            if (i.needCheck === undefined) i.needCheck = seed ? !!seed.needCheck : false;
+            var legacyId = LEGACY_TITLES[i.title];
+            var titleSeed = SEED.filter(function(s){ return s.title === i.title; })[0] ||
+              (legacyId ? SEED.filter(function(s){ return s.id === legacyId; })[0] : null);
+            if (titleSeed && titleSeed.link) {
+              if (!i.link) { i.link = titleSeed.link; migrated = true; }
+              if (i.link === titleSeed.link && i.linkLabel !== titleSeed.linkLabel) {
+                i.linkLabel = titleSeed.linkLabel; migrated = true;
+              }
+              if (legacyId && i.title !== titleSeed.title) { i.title = titleSeed.title; migrated = true; }
+              if (legacyId && i.desc === LEGACY_MFDS_DESC) { i.desc = titleSeed.desc; migrated = true; }
+            }
+            var metaSeed = seed || titleSeed;
+            if (DATE_KINDS.indexOf(i.dateKind) === -1) {
+              i.dateKind = metaSeed ? metaSeed.dateKind : (i.needCheck ? "확인 필요" : "마감");
+              migrated = true;
+            }
+            if (i.milestoneDate === undefined) {
+              i.milestoneDate = metaSeed ? (metaSeed.milestoneDate || "") : ""; migrated = true;
+            }
+            if (i.milestoneLabel === undefined) {
+              i.milestoneLabel = metaSeed ? (metaSeed.milestoneLabel || "") : ""; migrated = true;
+            }
+            if (LINK_TYPES.indexOf(i.linkType) === -1) {
+              i.linkType = metaSeed ? metaSeed.linkType
+                : /해설/.test(i.linkLabel || "") ? "해설"
+                : /행정예고/.test(i.linkLabel || "") ? "행정예고" : "공식 원문";
+              migrated = true;
+            }
+            if (i.linkCheckedAt === undefined) {
+              i.linkCheckedAt = metaSeed ? (metaSeed.linkCheckedAt || "") : ""; migrated = true;
+            }
+            if (!Array.isArray(i.products) || !i.products.length) {
+              var pSeed = seed || titleSeed;
+              i.products = pSeed && pSeed.products ? pSeed.products.slice() : ["전 제품군"];
+              migrated = true;
+            } else {
+              i.products = i.products.filter(function(x){ return PRODUCTS.indexOf(x) !== -1; });
+              if (!i.products.length) { i.products = ["전 제품군"]; migrated = true; }
+            }
+            var clSeed = seed || titleSeed;
+            if (!Array.isArray(i.checklist) || (i.checklist.length === 0 && clSeed && clSeed.checklist)) {
+              i.checklist = clSeed && clSeed.checklist
+                ? JSON.parse(JSON.stringify(clSeed.checklist)) : [];
+              migrated = true;
+            } else {
+              i.checklist = i.checklist.filter(function(c){ return c && c.text; })
+                .map(function(c){ return { text:String(c.text), done:!!c.done }; });
+            }
+          });
+          if (migrated) {
+            try { localStorage.setItem(KEY, JSON.stringify(parsed)); } catch(e2){}
+          }
+          return parsed;
+        }
+      }
+    } catch(e){}
+    return cloneSeed();
+  }
+  function safeLink(i){
+    var url = String((i && i.link) || "").trim();
+    return /^https?:\/\//i.test(url) ? url : "";
+  }
+  function effDate(i){ return (i && i.milestoneDate) ? i.milestoneDate : i.date; }
+  function dateKindLabel(i){
+    var k = i && i.dateKind;
+    return k === "확인 필요" ? "확인 필요" : (k || "마감") + "일";
+  }
+  /* 기본 우선순위: 임박한 미래 → 지난 날짜 미완료(최근 지난 순) → 완료 */
+  function priorityCmp(a, b){
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    if (a.done) return effDate(b).localeCompare(effDate(a));
+    var da = dayDiff(effDate(a)), db = dayDiff(effDate(b));
+    var ga = da >= 0 ? 0 : 1, gb = db >= 0 ? 0 : 1;
+    if (ga !== gb) return ga - gb;
+    if (ga === 0) return da - db || (IMPACT_RANK[a.impact] - IMPACT_RANK[b.impact]);
+    return db - da || (IMPACT_RANK[a.impact] - IMPACT_RANK[b.impact]);
+  }
+  function ddayText(i){
+    var diff = dayDiff(effDate(i));
+    if (diff === 0) return "D-DAY";
+    if (diff > 0) return "D-" + diff;
+    return "D+" + Math.abs(diff) + " (지남)";
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(issues)); } catch(e){} }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function dayDiff(dateStr){
+    var now = new Date(); now.setHours(0,0,0,0);
+    var d = new Date(dateStr + "T00:00:00");
+    return Math.round((d - now) / 86400000);
+  }
+  function fmtDate(dateStr){
+    var d = new Date(dateStr + "T00:00:00");
+    var days = ["일","월","화","수","목","금","토"];
+    return d.getFullYear() + ". " + (d.getMonth()+1) + ". " + d.getDate() + ". (" + days[d.getDay()] + ")";
+  }
+  function ddayBadge(issue){
+    if (issue.done) return '<span class="dday past">완료</span>';
+    var diff = dayDiff(effDate(issue));
+    if (diff === 0) return '<span class="dday urgent">D-DAY</span>';
+    if (diff > 0 && diff <= 7) return '<span class="dday urgent">D-' + diff + '</span>';
+    if (diff > 0 && diff <= 30) return '<span class="dday soon">D-' + diff + '</span>';
+    if (diff > 0) return '<span class="dday">D-' + diff + '</span>';
+    return '<span class="dday past">D+' + Math.abs(diff) + '</span>';
+  }
+
+  var ICONS = {
+    layers:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+    radar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/></svg>',
+    flame:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.5-4C16 8 15 9 14 9c.5-2-.5-4.5-2-6Z"/><path d="M6.5 13.5A6 6 0 1 0 12 21a6 6 0 0 0 5.5-7.5"/></svg>',
+    clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+  };
+
+  function renderStats(){
+    var total = issues.length;
+    var active = issues.filter(function(i){ return !i.done; }).length;
+    var high = issues.filter(function(i){ return !i.done && i.impact === "높음"; }).length;
+    var due30 = issues.filter(function(i){ var d = dayDiff(effDate(i)); return !i.done && d >= 0 && d <= 30; }).length;
+    var overdue = issues.filter(function(i){ return !i.done && dayDiff(effDate(i)) < 0; }).length;
+    var cards = [
+      { icon:ICONS.layers, color:"#38bdf8", num:total, label:"전체 이슈", sub:"등록된 규제 변화" },
+      { icon:ICONS.radar,  color:"#a78bfa", num:active, label:"진행 중", sub:"완료 " + (total-active) + "건" },
+      { icon:ICONS.flame,  color:"#fb7185", num:high, label:"영향도 높음", sub:"우선 대응 필요" },
+      { icon:ICONS.clock,  color:"#fbbf24", num:due30, label:"30일 내 일정", sub:"임박한 표결·시행·마감" },
+      { icon:ICONS.radar,  color:"#fb923c", num:overdue, label:"지난 날짜 미완료", sub:"확인·후속 조치 필요" }
+    ];
+    document.getElementById("stats").innerHTML = cards.map(function(c, idx){
+      return '<div class="stat" style="--accent:' + c.color + '">' +
+        '<div class="icon">' + c.icon + '</div>' +
+        '<div class="num"><span class="count" data-idx="' + idx + '">' + prevNums[idx] + '</span><small>건</small></div>' +
+        '<div class="label">' + c.label + '</div><div class="sub">' + c.sub + '</div></div>';
+    }).join("");
+    /* 숫자 카운트업 (이전 값 → 새 값) */
+    Array.prototype.forEach.call(document.querySelectorAll("#stats .count"), function(el){
+      var idx = Number(el.getAttribute("data-idx"));
+      var from = prevNums[idx], to = cards[idx].num;
+      prevNums[idx] = to;
+      if (reduced || from === to) { el.textContent = to; return; }
+      var start = null, dur = 750;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function renderTimeline(){
+    var el = document.getElementById("timeline");
+    var total = issues.length;
+    var doneCnt = issues.filter(function(i){ return i.done; }).length;
+    var pct = total ? Math.round(doneCnt / total * 100) : 0;
+    var CIRC = 2 * Math.PI * 22;
+    var upcoming = issues.filter(function(i){ return !i.done && dayDiff(effDate(i)) >= 0; })
+      .sort(priorityCmp).slice(0, 5);
+    var rows = upcoming.length ? upcoming.map(function(i, idx){
+      var diff = dayDiff(effDate(i));
+      var w = Math.max(7, Math.min(100, 100 - diff / 60 * 100));
+      var color = diff <= 7 ? "linear-gradient(92deg,#f43f5e,#fb923c)"
+        : diff <= 14 ? "linear-gradient(92deg,#f59e0b,#fbbf24)"
+        : "linear-gradient(92deg,#38bdf8,#818cf8)";
+      var d = new Date(effDate(i) + "T00:00:00");
+      var days = ["일","월","화","수","목","금","토"];
+      return '<div class="tl-row">' +
+        '<div class="tl-date">' + (d.getMonth()+1) + '월 ' + d.getDate() + '일<small>' + days[d.getDay()] + '요일 · ' + esc(REGION_LABEL[i.region] || i.region) + ' · ' +
+        esc(i.milestoneDate ? "다음 마일스톤" : dateKindLabel(i)) + '</small></div>' +
+        '<div class="tl-main"><div class="tl-title">' + esc(i.title) + '</div>' +
+        '<div class="tl-bar"><div class="tl-fill" style="--w:' + w.toFixed(1) + '%;--d:' + (idx * 110) + 'ms;background:' + color + '"></div></div></div>' +
+        '<div class="tl-dday">' + (diff === 0 ? "D-DAY" : "D-" + diff) + '</div></div>';
+    }).join("") : '<div class="tl-empty">예정된 마감이 없습니다. 새 이슈를 등록하면 여기에 임박순으로 쌓입니다.</div>';
+    el.innerHTML =
+      '<div class="tl-head"><div><h2>다가오는 마감</h2><p>임박한 순서 · 다음 마일스톤이 있으면 그 날짜 기준 · 바가 길수록 가깝습니다</p></div>' +
+      '<div class="ring-wrap">' +
+        '<svg class="ring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">' +
+          '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#818cf8"/><stop offset="100%" stop-color="#e879f9"/></linearGradient></defs>' +
+          '<circle class="track" cx="28" cy="28" r="22" fill="none" stroke-width="6"/>' +
+          '<circle class="prog" cx="28" cy="28" r="22" fill="none" stroke-width="6" ' +
+            'stroke-dasharray="' + CIRC.toFixed(1) + '" stroke-dashoffset="' + CIRC.toFixed(1) + '" data-pct="' + pct + '"/>' +
+        '</svg>' +
+        '<div class="ring-label"><b>' + pct + '%</b>완료 ' + doneCnt + ' / ' + total + '건</div>' +
+      '</div></div>' + rows;
+    var prog = el.querySelector(".ring .prog");
+    if (prog) {
+      var target = CIRC * (1 - pct / 100);
+      if (reduced) { prog.style.strokeDashoffset = target; }
+      else requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        prog.style.strokeDashoffset = target; }); });
+    }
+  }
+
+  function renderChips(){
+    document.getElementById("chips").innerHTML = FILTERS.map(function(f){
+      var cnt = f.key === "ALL" ? issues.length
+        : f.key === "HIGH" ? issues.filter(function(i){ return i.impact === "높음"; }).length
+        : issues.filter(function(i){ return i.region === f.key; }).length;
+      return '<button type="button" class="chip' + (filter === f.key ? " on" : "") +
+        '" data-filter="' + f.key + '">' + f.label + '<span class="cnt">' + cnt + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(btn){
+      btn.addEventListener("click", function(){ filter = btn.getAttribute("data-filter"); render(); });
+    });
+  }
+
+  function renderProductChips(){
+    var keys = ["ALL"].concat(PRODUCTS);
+    document.getElementById("productChips").innerHTML = keys.map(function(k){
+      var label = k === "ALL" ? "전체 제품군" : k;
+      var cnt = k === "ALL" ? issues.length
+        : issues.filter(function(i){
+            var prods = Array.isArray(i.products) ? i.products : [];
+            return prods.indexOf(k) !== -1 || prods.indexOf("전 제품군") !== -1;
+          }).length;
+      return '<button type="button" class="chip prod' + (productFilter === k ? " on" : "") +
+        '" data-product="' + esc(k) + '">' + esc(label) + '<span class="cnt">' + cnt + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-product]"), function(btn){
+      btn.addEventListener("click", function(){
+        productFilter = btn.getAttribute("data-product"); render();
+      });
+    });
+  }
+
+  function dateKey(d){
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" +
+      String(d.getDate()).padStart(2,"0");
+  }
+  var IMPACT_COLOR = { "높음":"#fb7185", "중간":"#fbbf24", "낮음":"#38bdf8" };
+
+  function renderCalendar(){
+    var el = document.getElementById("calendar");
+    var grid = document.getElementById("grid");
+    var isCal = viewMode === "calendar";
+    el.hidden = !isCal; grid.hidden = isCal;
+    document.getElementById("viewCardBtn").classList.toggle("on", !isCal);
+    document.getElementById("viewCalBtn").classList.toggle("on", isCal);
+    if (!isCal) return;
+    var year = calCursor.getFullYear(), month = calCursor.getMonth();
+    var first = new Date(year, month, 1);
+    var startDay = first.getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var totalCells = Math.ceil((startDay + daysInMonth) / 7) * 7;
+    var byDate = {};
+    visible().forEach(function(i){
+      (byDate[i.date] = byDate[i.date] || []).push({ issue:i, kind:dateKindLabel(i) });
+      if (i.milestoneDate && i.milestoneDate !== i.date)
+        (byDate[i.milestoneDate] = byDate[i.milestoneDate] || [])
+          .push({ issue:i, kind:"다음 마일스톤" + (i.milestoneLabel ? " · " + i.milestoneLabel : "") });
+    });
+    Object.keys(byDate).forEach(function(k){
+      byDate[k].sort(function(a,b){ return IMPACT_RANK[a.issue.impact] - IMPACT_RANK[b.issue.impact]; });
+    });
+    var todayKey = dateKey(new Date());
+    var monthCount = Object.keys(byDate).reduce(function(n,k){
+      return k.slice(0,7) === dateKey(first).slice(0,7) ? n + byDate[k].length : n;
+    }, 0);
+    var cells = "";
+    for (var c = 0; c < totalCells; c++) {
+      var d = new Date(year, month, c - startDay + 1);
+      var key = dateKey(d);
+      var other = d.getMonth() !== month;
+      var evs = byDate[key] || [];
+      var shown = evs.slice(0, 3);
+      var inner = '<div class="cal-day">' + d.getDate() +
+        (key === todayKey ? '<span class="today-badge">오늘</span>' : '') + '</div>' +
+        shown.map(function(e){
+          var i = e.issue;
+          return '<div class="cal-ev' + (i.done ? " done" : "") + '" title="' + esc(e.kind + " · " + i.title) + '">' +
+            '<i class="dot" style="background:' + (IMPACT_COLOR[i.impact] || "#818cf8") + '"></i>' +
+            '<span>' + esc(i.title) + '</span></div>';
+        }).join("") +
+        (evs.length > 3 ? '<div class="cal-more">+' + (evs.length - 3) + '건 더</div>' : '');
+      var cls = "cal-cell" + (other ? " other" : "") + (key === todayKey ? " today" : "");
+      cells += evs.length
+        ? '<button type="button" class="' + cls + '" data-cal-day="' + key +
+          '" aria-label="' + fmtDate(key) + ' 이슈 ' + evs.length + '건 보기">' + inner + '</button>'
+        : '<div class="' + cls + '">' + inner + '</div>';
+    }
+    el.innerHTML =
+      '<div class="cal-head"><div><h2>' + year + '년 ' + (month + 1) + '월</h2>' +
+      '<p>이 달 일정 ' + monthCount + '건 (표결·시행·마감·다음 마일스톤) · 날짜를 누르면 상세와 카드 이동이 열립니다</p></div>' +
+      '<div class="cal-nav">' +
+        '<button type="button" data-cal-nav="-1" aria-label="이전 달">‹</button>' +
+        '<button type="button" data-cal-nav="0">오늘</button>' +
+        '<button type="button" data-cal-nav="1" aria-label="다음 달">›</button>' +
+      '</div></div>' +
+      '<div class="cal-week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>' +
+      '<div class="cal-grid">' + cells + '</div>' +
+      '<div class="cal-legend">' +
+        '<span><i style="background:#fb7185"></i>영향도 높음</span>' +
+        '<span><i style="background:#fbbf24"></i>영향도 중간</span>' +
+        '<span><i style="background:#38bdf8"></i>영향도 낮음</span>' +
+      '</div>';
+    Array.prototype.forEach.call(el.querySelectorAll("[data-cal-nav]"), function(btn){
+      btn.addEventListener("click", function(){
+        var v = Number(btn.getAttribute("data-cal-nav"));
+        if (v === 0) { var t = new Date(); calCursor = new Date(t.getFullYear(), t.getMonth(), 1); }
+        else calCursor = new Date(year, month + v, 1);
+        renderCalendar();
+      });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-cal-day]"), function(cell){
+      cell.addEventListener("click", function(){ openCalDay(cell.getAttribute("data-cal-day")); });
+    });
+  }
+
+  function openCalDay(key){
+    var entries = [];
+    visible().forEach(function(i){
+      if (i.date === key) entries.push({ issue:i, kind:dateKindLabel(i) });
+      if (i.milestoneDate === key && i.milestoneDate !== i.date)
+        entries.push({ issue:i, kind:"다음 마일스톤" + (i.milestoneLabel ? " · " + i.milestoneLabel : "") });
+    });
+    entries.sort(function(a,b){ return IMPACT_RANK[a.issue.impact] - IMPACT_RANK[b.issue.impact]; });
+    document.getElementById("calModalTitle").textContent = fmtDate(key) + " 일정";
+    document.getElementById("calDayList").innerHTML = entries.map(function(e){
+      var i = e.issue;
+      var prods = Array.isArray(i.products) && i.products.length ? i.products.join(" · ") : "전 제품군";
+      return '<div class="cal-day-item"><b>' + esc(i.title) + '</b>' +
+        '<div class="meta">' + esc(e.kind) + ' · ' + esc(REGION_LABEL[i.region] || i.region) + ' · 영향도 ' + esc(i.impact) +
+        ' · 담당 ' + esc(i.owner) + ' · ' + ddayText(i) + (i.done ? ' · 완료' : '') +
+        '<br />제품군: ' + esc(prods) + '</div>' +
+        '<button type="button" data-goto-card="' + esc(i.id) + '">카드로 이동 →</button></div>';
+    }).join("") || '<div class="cal-day-item">이 날짜에 표시할 이슈가 없습니다.</div>';
+    document.getElementById("calModal").classList.add("open");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-goto-card]"), function(btn){
+      btn.addEventListener("click", function(){ gotoCard(btn.getAttribute("data-goto-card")); });
+    });
+  }
+  function closeCalDay(){ document.getElementById("calModal").classList.remove("open"); }
+  function gotoCard(id){
+    closeCalDay();
+    viewMode = "card"; filter = "ALL"; productFilter = "ALL"; query = "";
+    document.getElementById("search").value = "";
+    render();
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if (card) {
+      card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+      setTimeout(function(){ card.classList.remove("flash"); }, 1700);
+    }
+  }
+
+
+  function visible(){
+    var list = issues.filter(function(i){
+      if (filter === "HIGH" && i.impact !== "높음") return false;
+      if (filter !== "ALL" && filter !== "HIGH" && i.region !== filter) return false;
+      if (productFilter !== "ALL") {
+        var prods = Array.isArray(i.products) ? i.products : [];
+        if (prods.indexOf(productFilter) === -1 && prods.indexOf("전 제품군") === -1) return false;
+      }
+      if (query) {
+        var clText = (i.checklist || []).map(function(c){ return c.text; }).join(" ");
+        var hay = (i.title + " " + i.desc + " " + i.owner + " " + i.region + " " +
+          (Array.isArray(i.products) ? i.products.join(" ") : "") + " " +
+          (i.linkLabel || "") + " " + (i.link || "") + " " + (i.linkType || "") + " " +
+          (i.dateKind || "") + " " + (i.milestoneLabel || "") + " " + clText).toLowerCase();
+        if (hay.indexOf(query.toLowerCase()) === -1) return false;
+      }
+      return true;
+    });
+    list.sort(function(a,b){
+      if (sortMode === "impact") {
+        if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+        return (IMPACT_RANK[a.impact] - IMPACT_RANK[b.impact]) || priorityCmp(a, b);
+      }
+      if (sortMode === "recent") {
+        if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+        return String(b.id).localeCompare(String(a.id));
+      }
+      return priorityCmp(a, b);
+    });
+    return list;
+  }
+
+  function renderGrid(){
+    var list = visible();
+    var grid = document.getElementById("grid");
+    /* FLIP: 재배열 전 카드 위치 기록 → 부드럽게 이동 */
+    var oldRects = {};
+    if (!reduced) Array.prototype.forEach.call(grid.querySelectorAll(".card[data-id]"), function(el){
+      oldRects[el.getAttribute("data-id")] = el.getBoundingClientRect();
+    });
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty"><div class="big">🛰️</div><b>조건에 맞는 이슈가 없습니다</b>' +
+        '필터를 바꾸거나, 위의 ‘새 이슈 추가’ 버튼으로 새 규제 이슈를 등록해 보세요.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(i, idx){
+      var impactCls = i.impact === "높음" ? "impact-high" : i.impact === "중간" ? "impact-mid" : "impact-low";
+      var diff = dayDiff(effDate(i));
+      var urgent = !i.done && diff >= 0 && diff <= 14;
+      var isOld = !!oldRects[i.id];
+      var link = safeLink(i);
+      var lt = LINK_TYPES.indexOf(i.linkType) !== -1 ? i.linkType : "공식 원문";
+      var ltCls = lt === "해설" ? "commentary" : lt === "행정예고" ? "notice" : "official";
+      var checkedHtml = i.linkCheckedAt
+        ? '<span class="src-checked">확인일 ' + esc(String(i.linkCheckedAt).replace(/-/g, ".")) + '</span>'
+        : '<span class="src-checked">확인일 미기록</span>';
+      var sourceHtml = link
+        ? '<div class="source"><span class="src-badge ' + ltCls + '">' + esc(lt) + '</span>' +
+          '<a class="src-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
+          '🔗 ' + esc(i.linkLabel || "링크 열기") + ' ↗</a>' + checkedHtml + '</div>'
+        : '<div class="source"><span class="src-missing">⚠ 원문 확인 필요</span></div>';
+      var cl = Array.isArray(i.checklist) ? i.checklist : [];
+      var clDone = cl.filter(function(c){ return c.done; }).length;
+      var clFull = cl.length > 0 && clDone === cl.length;
+      var clPct = cl.length ? Math.round(clDone / cl.length * 100) : 0;
+      var isOpen = expanded[i.id] !== false;
+      var checklistHtml =
+        '<div class="checklist' + (isOpen ? " open" : "") + '">' +
+          '<button type="button" class="cl-head" data-cl-toggle="' + esc(i.id) +
+            '" aria-expanded="' + isOpen + '">' +
+            '<span class="cl-title">☑ 실무 체크리스트</span>' +
+            '<span class="cl-count' + (clFull ? " full" : "") + '">' + clDone + '/' + cl.length +
+              (clFull ? ' 완료' : '') + '</span>' +
+            '<span class="cl-bar"><span class="cl-fill' + (clFull ? " full" : "") +
+              '" style="display:block;width:' + clPct + '%"></span></span>' +
+            '<span class="cl-chev">▾</span>' +
+          '</button>' +
+          '<div class="cl-body">' +
+            (cl.length ? cl.map(function(c, ci){
+              return '<label class="cl-item"><input type="checkbox" data-cl-check="' + esc(i.id) +
+                '" data-cl-idx="' + ci + '"' + (c.done ? " checked" : "") + ' />' +
+                '<span>' + esc(c.text) + '</span></label>';
+            }).join("")
+            : '<div class="cl-empty">등록된 실무 항목이 없습니다. 새 이슈 등록 시 한 줄에 하나씩 적으면 여기에 쌓입니다.</div>') +
+          '</div></div>';
+      return '<article class="card' + (i.done ? " done" : "") + (urgent ? " urgent-glow" : "") +
+        (isOld ? " no-enter" : "") + '" data-id="' + esc(i.id) + '" style="--rc:' +
+        (REGION_COLOR[i.region] || "#818cf8") + ';--d:' + Math.min(idx * 65, 390) + 'ms">' +
+        '<div class="tags">' +
+          '<span class="tag region">' + esc(REGION_LABEL[i.region] || i.region) + '</span>' +
+          '<span class="tag ' + impactCls + '">영향도 ' + esc(i.impact) + '</span>' +
+          '<span class="tag owner">' + esc(i.owner) + '</span>' +
+          (Array.isArray(i.products) ? i.products.map(function(p){
+            return '<span class="tag product" style="--pc:' + (PRODUCT_COLOR[p] || "#c4b5fd") + '">' + esc(p) + '</span>';
+          }).join("") : '') +
+          (i.needCheck ? '<span class="tag check">⚠ 날짜 확인 필요</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(i.title) + '</h3>' +
+        '<p class="desc">' + esc(i.desc) + '</p>' +
+        sourceHtml + checklistHtml +
+        '<div class="card-foot">' +
+          '<div class="date">' + esc(dateKindLabel(i)) +
+            (i.needCheck && i.dateKind !== "확인 필요" ? ' (날짜 확인 필요)' : '') +
+          '<b>' + fmtDate(i.date) + '</b>' +
+          (i.milestoneDate ? '<span class="milestone">다음 마일스톤' +
+            (i.milestoneLabel ? ' · ' + esc(i.milestoneLabel) : '') + ': ' +
+            fmtDate(i.milestoneDate) + '</span>' : '') +
+          '</div>' + ddayBadge(i) +
+        '</div>' +
+        '<div class="card-actions">' +
+          '<button type="button" class="toggle" data-toggle="' + esc(i.id) + '">' +
+            (i.done ? "↩ 진행 중으로 되돌리기" : "✓ 완료로 표시") + '</button>' +
+          '<button type="button" class="edit" data-edit="' + esc(i.id) + '">✎ 수정</button>' +
+          '<button type="button" class="del" data-del="' + esc(i.id) + '" aria-label="이슈 삭제" title="삭제">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg>' +
+          '</button>' +
+        '</div></article>';
+    }).join("");
+    /* FLIP 재생: 있던 카드는 이전 위치에서 새 위치로 미끄러지듯 이동 */
+    if (!reduced) Array.prototype.forEach.call(grid.querySelectorAll(".card[data-id]"), function(el){
+      var old = oldRects[el.getAttribute("data-id")];
+      if (!old) return;
+      var now = el.getBoundingClientRect();
+      var dx = old.left - now.left, dy = old.top - now.top;
+      if (!dx && !dy) return;
+      el.style.transition = "none";
+      el.style.transform = "translate(" + dx + "px," + dy + "px)";
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        el.style.transition = "transform .45s cubic-bezier(.2,.8,.3,1),border-color .18s,box-shadow .18s";
+        el.style.transform = "";
+        setTimeout(function(){ el.style.transition = ""; }, 480);
+      }); });
+    });
+    /* 호버 틸트: 살짝 떠오르며 마우스 방향으로 기울기 (터치·reduced-motion 제외) */
+    if (!reduced && window.matchMedia("(hover: hover)").matches) {
+      Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(card){
+        card.addEventListener("mousemove", function(e){
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - .5;
+          var py = (e.clientY - r.top) / r.height - .5;
+          card.style.transform = "translateY(-4px) perspective(900px) rotateX(" +
+            (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 5).toFixed(2) + "deg)";
+        });
+        card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+      });
+    }
+    /* 체크리스트 접기/펼치기 */
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-cl-toggle]"), function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-cl-toggle");
+        expanded[id] = expanded[id] === false ? true : false;
+        var box = btn.closest(".checklist");
+        if (box) box.classList.toggle("open", expanded[id]);
+        btn.setAttribute("aria-expanded", expanded[id]);
+      });
+    });
+    /* 체크 상태 저장 + 전부 체크하면 카드 자동 완료 */
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-cl-check]"), function(box){
+      box.addEventListener("change", function(){
+        var issue = issues.filter(function(i){ return i.id === box.getAttribute("data-cl-check"); })[0];
+        if (!issue || !Array.isArray(issue.checklist)) return;
+        var item = issue.checklist[Number(box.getAttribute("data-cl-idx"))];
+        if (!item) return;
+        item.done = box.checked;
+        var doneCnt = issue.checklist.filter(function(c){ return c.done; }).length;
+        var allDone = issue.checklist.length > 0 && doneCnt === issue.checklist.length;
+        if (allDone && !issue.done) {
+          issue.done = true; save(); render();
+          toast("체크리스트 " + doneCnt + "/" + issue.checklist.length +
+            " 완료 — 카드도 완료로 표시했어요. 수고하셨습니다!");
+        } else if (!box.checked && issue.done &&
+            doneCnt === issue.checklist.length - 1 &&
+            issue.checklist.every(function(c, ci){ return ci === Number(box.getAttribute("data-cl-idx")) || c.done; })) {
+          issue.done = false; save(); render();
+          toast("체크를 해제해 진행 중으로 되돌렸어요. (" + doneCnt + "/" + issue.checklist.length + ")");
+        } else {
+          save(); render();
+          toast("실무 항목 " + doneCnt + "/" + issue.checklist.length + " 완료");
+        }
+      });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-toggle]"), function(btn){
+      btn.addEventListener("click", function(){
+        var issue = issues.filter(function(i){ return i.id === btn.getAttribute("data-toggle"); })[0];
+        if (!issue) return;
+        issue.done = !issue.done; save();
+        if (issue.done && !reduced) {
+          /* 완료 축하: 체크 팝 + 작은 컨페티 후 재배열 */
+          var card = btn.closest(".card");
+          if (card) {
+            card.style.transform = "";
+            var pop = document.createElement("div");
+            pop.className = "check-pop"; pop.innerHTML = "<span>✓</span>";
+            card.appendChild(pop);
+            var colors = ["#38bdf8","#818cf8","#e879f9","#34d399","#fbbf24","#fb7185"];
+            for (var k = 0; k < 26; k++) {
+              var piece = document.createElement("span");
+              piece.className = "confetti";
+              var angle = Math.random() * Math.PI * 2;
+              var dist = 70 + Math.random() * 130;
+              piece.style.background = colors[k % colors.length];
+              piece.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(0) + "px");
+              piece.style.setProperty("--ty", (Math.sin(angle) * dist - 40).toFixed(0) + "px");
+              piece.style.setProperty("--rot", (Math.random() * 540 - 270).toFixed(0) + "deg");
+              card.appendChild(piece);
+            }
+          }
+          toast("완료로 표시했어요. 수고하셨습니다!");
+          setTimeout(render, 720);
+        } else {
+          render();
+          toast(issue.done ? "완료로 표시했어요. 수고하셨습니다!" : "진행 중으로 되돌렸어요.");
+        }
+      });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-edit]"), function(btn){
+      btn.addEventListener("click", function(){ openEdit(btn.getAttribute("data-edit")); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-del]"), function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-del");
+        var idx = -1;
+        issues.forEach(function(i, n){ if (i.id === id) idx = n; });
+        if (idx === -1) return;
+        var issue = issues[idx];
+        askConfirm("이슈를 삭제할까요?",
+          "'" + issue.title + "' 카드와 체크 상태가 삭제됩니다. 삭제 직후 실행취소로 되돌릴 수 있어요.",
+          "삭제하기", function(){
+            var removed = issues[idx];
+            issues.splice(idx, 1);
+            save(); render();
+            toast("삭제했어요: " + removed.title, function(){
+              issues.splice(Math.min(idx, issues.length), 0, removed);
+              save(); render(); toast("삭제를 취소했어요: " + removed.title);
+            });
+          });
+      });
+    });
+  }
+
+  function render(){ renderStats(); renderTimeline(); renderChips(); renderProductChips(); renderGrid(); renderCalendar(); }
+
+  var toastTimer, toastUndoFn = null;
+  function toast(msg, undoFn){
+    var el = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    toastUndoFn = undoFn || null;
+    document.getElementById("toastUndoBtn").hidden = !undoFn;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      el.classList.remove("show"); toastUndoFn = null;
+    }, undoFn ? 7000 : 2600);
+  }
+  document.getElementById("toastUndoBtn").addEventListener("click", function(){
+    var fn = toastUndoFn; toastUndoFn = null;
+    document.getElementById("toast").classList.remove("show");
+    clearTimeout(toastTimer);
+    if (fn) fn();
+  });
+
+  var confirmCb = null;
+  function askConfirm(title, msg, okLabel, cb){
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmMsg").textContent = msg;
+    document.getElementById("confirmOkBtn").textContent = okLabel || "확인";
+    confirmCb = cb;
+    document.getElementById("confirmModal").classList.add("open");
+    document.getElementById("confirmCancelBtn").focus();
+  }
+  function closeConfirm(){
+    document.getElementById("confirmModal").classList.remove("open");
+    confirmCb = null;
+  }
+  document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+  document.getElementById("confirmOkBtn").addEventListener("click", function(){
+    var cb = confirmCb; closeConfirm(); if (cb) cb();
+  });
+  document.getElementById("confirmModal").addEventListener("click", function(e){
+    if (e.target === this) closeConfirm();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeConfirm();
+  });
+
+  var nowLocal = new Date();
+  var todayStr = nowLocal.getFullYear() + "-" + String(nowLocal.getMonth()+1).padStart(2,"0") + "-" + String(nowLocal.getDate()).padStart(2,"0");
+  document.getElementById("todayLine").innerHTML =
+    "오늘은 <b>" + fmtDate(todayStr) + "</b> · D-day는 오늘 기준으로 자동 계산됩니다.";
+  document.getElementById("viewCardBtn").addEventListener("click", function(){ viewMode = "card"; renderCalendar(); });
+  document.getElementById("viewCalBtn").addEventListener("click", function(){ viewMode = "calendar"; renderCalendar(); });
+  document.getElementById("closeCalBtn").addEventListener("click", closeCalDay);
+  document.getElementById("calModal").addEventListener("click", function(e){ if (e.target === this) closeCalDay(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeCalDay();
+  });
+  document.getElementById("search").addEventListener("input", function(e){ query = e.target.value.trim(); if (viewMode === "calendar") renderCalendar(); });
+  document.getElementById("search").addEventListener("input", function(e){ query = e.target.value.trim(); renderGrid(); });
+  document.getElementById("sort").addEventListener("change", function(e){ sortMode = e.target.value; renderGrid(); });
+
+  /* ---------- 새 이슈 추가 모달 ---------- */
+  var addModal = document.getElementById("addModal");
+  var editingId = null;
+  function setFormMode(issue){
+    editingId = issue ? issue.id : null;
+    document.getElementById("addTitle").textContent = issue ? "규제 이슈 수정" : "새 규제 이슈 추가";
+    document.querySelector("#addModal .hint").textContent = issue
+      ? "제목·날짜·제품군·근거 링크·체크리스트 항목까지 모두 고칠 수 있어요. 같은 이름의 체크리스트 항목은 체크 상태가 유지됩니다."
+      : "모니터링에서 발견한 변화를 바로 등록하세요. 제목과 기준 날짜만 넣으면 등록되고, 입력한 내용은 이 브라우저에 저장되어 새로고침해도 그대로 남습니다.";
+    document.getElementById("submitIssueBtn").textContent = issue ? "수정 저장하기" : "이슈 등록하기";
+  }
+  function resetIssueForm(){
+    document.getElementById("addForm").reset();
+    document.getElementById("fImpact").value = "중간";
+    document.getElementById("fDateKind").value = "마감";
+    document.getElementById("fLinkType").value = "공식 원문";
+    document.getElementById("fLinkChecked").value = todayStr;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="fProduct"]'), function(b){
+      b.checked = b.value === "전 제품군";
+    });
+    ["fTitle", "fDate"].forEach(function(id){
+      document.getElementById(id).classList.remove("invalid");
+    });
+  }
+  function openAdd(){
+    setFormMode(null); resetIssueForm();
+    addModal.classList.add("open");
+    setTimeout(function(){ document.getElementById("fTitle").focus(); }, 60);
+  }
+  function openEdit(id){
+    var issue = issues.filter(function(i){ return i.id === id; })[0];
+    if (!issue) return;
+    setFormMode(issue); resetIssueForm();
+    document.getElementById("fTitle").value = issue.title || "";
+    document.getElementById("fRegion").value = issue.region || "EU";
+    document.getElementById("fImpact").value = issue.impact || "중간";
+    document.getElementById("fOwner").value = issue.owner || "RA실";
+    document.getElementById("fDate").value = issue.date || "";
+    document.getElementById("fDateKind").value =
+      DATE_KINDS.indexOf(issue.dateKind) !== -1 ? issue.dateKind : "마감";
+    document.getElementById("fMilestoneDate").value = issue.milestoneDate || "";
+    document.getElementById("fMilestoneLabel").value = issue.milestoneLabel || "";
+    document.getElementById("fDesc").value = issue.desc || "";
+    document.getElementById("fChecklist").value =
+      (Array.isArray(issue.checklist) ? issue.checklist : [])
+        .map(function(c){ return c.text; }).join("\n");
+    document.getElementById("fLink").value = issue.link || "";
+    document.getElementById("fLinkLabel").value = issue.linkLabel || "";
+    document.getElementById("fLinkType").value =
+      LINK_TYPES.indexOf(issue.linkType) !== -1 ? issue.linkType : "공식 원문";
+    document.getElementById("fLinkChecked").value = issue.linkCheckedAt || "";
+    document.getElementById("fNeedCheck").checked = !!issue.needCheck;
+    var prods = Array.isArray(issue.products) && issue.products.length ? issue.products : ["전 제품군"];
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="fProduct"]'), function(b){
+      b.checked = prods.indexOf(b.value) !== -1;
+    });
+    addModal.classList.add("open");
+    setTimeout(function(){ document.getElementById("fTitle").focus(); }, 60);
+  }
+  function closeAdd(){ addModal.classList.remove("open"); editingId = null; }
+  document.getElementById("addBtn").addEventListener("click", openAdd);
+  document.getElementById("closeAddBtn").addEventListener("click", closeAdd);
+  document.getElementById("cancelAddBtn").addEventListener("click", closeAdd);
+  addModal.addEventListener("click", function(e){ if (e.target === addModal) closeAdd(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && addModal.classList.contains("open")) closeAdd();
+  });
+  ["fTitle", "fDate"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      this.classList.remove("invalid");
+    });
+  });
+
+  document.getElementById("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var titleInput = document.getElementById("fTitle");
+    var dateInput = document.getElementById("fDate");
+    var title = titleInput.value.trim();
+    var date = dateInput.value;
+    titleInput.classList.toggle("invalid", !title);
+    dateInput.classList.toggle("invalid", !date);
+    if (!title || !date) {
+      toast(!title ? "이슈 제목을 입력해 주세요." : "기준 날짜를 선택해 주세요.");
+      (!title ? titleInput : dateInput).focus();
+      return;
+    }
+    var clLines = document.getElementById("fChecklist").value.split("\n")
+      .map(function(t){ return t.trim(); }).filter(function(t){ return t; });
+    if (!clLines.length && !editingId) clLines = ["원문·확정 문안 확인", "영향 받는 제품·문서 목록화",
+      "담당 실과 대응 일정 확정", "주간보고 반영"];
+    var link = document.getElementById("fLink").value.trim();
+    if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+    var picked = Array.prototype.slice.call(
+      document.querySelectorAll('input[name="fProduct"]:checked'))
+      .map(function(b){ return b.value; });
+    if (!picked.length || picked.indexOf("전 제품군") !== -1) picked = ["전 제품군"];
+    var dateKind = document.getElementById("fDateKind").value;
+    var fields = {
+      products: picked, title: title, date: date, dateKind: dateKind,
+      milestoneDate: document.getElementById("fMilestoneDate").value || "",
+      milestoneLabel: document.getElementById("fMilestoneLabel").value.trim(),
+      region: document.getElementById("fRegion").value,
+      impact: document.getElementById("fImpact").value,
+      owner: document.getElementById("fOwner").value,
+      desc: document.getElementById("fDesc").value.trim() || "설명이 아직 없습니다. 대응 방향을 적어 두면 다음 모니터링 때 바로 이어서 볼 수 있어요.",
+      link: link,
+      linkLabel: document.getElementById("fLinkLabel").value.trim(),
+      linkType: document.getElementById("fLinkType").value,
+      linkCheckedAt: link ? (document.getElementById("fLinkChecked").value || todayStr) : "",
+      needCheck: document.getElementById("fNeedCheck").checked || dateKind === "확인 필요"
+    };
+    if (editingId) {
+      var target = issues.filter(function(i){ return i.id === editingId; })[0];
+      if (!target) { closeAdd(); return; }
+      /* 같은 이름 항목은 체크 상태 유지 (중복 이름은 순서대로 매칭) */
+      var pool = (Array.isArray(target.checklist) ? target.checklist : []).slice();
+      fields.checklist = clLines.map(function(t){
+        for (var n = 0; n < pool.length; n++) {
+          if (pool[n].text === t) { var kept = pool.splice(n, 1)[0]; return { text:t, done:!!kept.done }; }
+        }
+        return { text:t, done:false };
+      });
+      Object.keys(fields).forEach(function(k){ target[k] = fields[k]; });
+      var editedId = target.id;
+      save(); closeAdd(); gotoCard(editedId);
+      toast("수정했어요: " + title);
+      return;
+    }
+    var newId = "u" + Date.now();
+    fields.id = newId; fields.done = false;
+    fields.checklist = clLines.map(function(t){ return { text:t, done:false }; });
+    issues.unshift(fields);
+    save(); closeAdd();
+    gotoCard(newId);
+    toast("새 이슈를 등록했어요: " + title);
+  });
+
+  /* ---------- 데이터 메뉴: 내보내기 · 가져오기 · 초기화 ---------- */
+  var dataMenu = document.getElementById("dataMenu");
+  function closeDataMenu(){
+    dataMenu.classList.remove("open");
+    document.getElementById("dataBtn").setAttribute("aria-expanded", "false");
+  }
+  document.getElementById("dataBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = dataMenu.classList.toggle("open");
+    this.setAttribute("aria-expanded", open);
+  });
+  document.addEventListener("click", function(e){
+    if (!dataMenu.contains(e.target)) closeDataMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeDataMenu();
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    closeDataMenu();
+    var blob = new Blob([JSON.stringify(issues, null, 2)], { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "regulatory-issues.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("JSON 파일로 내보냈어요.");
+  });
+
+  function normalizeImported(raw){
+    var list = Array.isArray(raw) ? raw
+      : raw && Array.isArray(raw.issues) ? raw.issues : null;
+    if (!list) return null;
+    var seen = {}, out = [];
+    list.forEach(function(i, n){
+      if (!i || !String(i.title || "").trim()) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(i.date || ""))) return;
+      var id = String(i.id || ("imp" + Date.now() + "-" + n));
+      if (seen[id]) id = id + "-" + n;
+      seen[id] = true;
+      var prods = (Array.isArray(i.products) ? i.products : [])
+        .filter(function(x){ return PRODUCTS.indexOf(x) !== -1; });
+      var link = String(i.link || "").trim();
+      if (link && !/^https?:\/\//i.test(link)) link = "";
+      out.push({
+        id: id,
+        products: prods.length ? prods : ["전 제품군"],
+        title: String(i.title).trim(),
+        date: i.date,
+        dateKind: DATE_KINDS.indexOf(i.dateKind) !== -1 ? i.dateKind
+          : i.needCheck ? "확인 필요" : "마감",
+        milestoneDate: /^\d{4}-\d{2}-\d{2}$/.test(String(i.milestoneDate || ""))
+          ? i.milestoneDate : "",
+        milestoneLabel: String(i.milestoneLabel || ""),
+        region: REGION_COLOR[i.region] ? i.region : "EU",
+        impact: IMPACT_RANK[i.impact] !== undefined ? i.impact : "중간",
+        owner: String(i.owner || "RA실"),
+        desc: String(i.desc || ""),
+        link: link,
+        linkLabel: String(i.linkLabel || ""),
+        linkType: LINK_TYPES.indexOf(i.linkType) !== -1 ? i.linkType
+          : /해설/.test(i.linkLabel || "") ? "해설"
+          : /행정예고/.test(i.linkLabel || "") ? "행정예고" : "공식 원문",
+        linkCheckedAt: /^\d{4}-\d{2}-\d{2}$/.test(String(i.linkCheckedAt || ""))
+          ? i.linkCheckedAt : "",
+        needCheck: !!i.needCheck,
+        checklist: (Array.isArray(i.checklist) ? i.checklist : [])
+          .filter(function(c){ return c && c.text; })
+          .map(function(c){ return { text:String(c.text), done:!!c.done }; }),
+        done: !!i.done
+      });
+    });
+    return out.length ? out : null;
+  }
+  document.getElementById("importBtn").addEventListener("click", function(){
+    closeDataMenu();
+    document.getElementById("importFile").click();
+  });
+  document.getElementById("importFile").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var imported = null;
+      try { imported = normalizeImported(JSON.parse(String(reader.result))); }
+      catch(err){ imported = null; }
+      if (!imported) {
+        toast("가져오지 못했어요. 이 대시보드에서 내보낸 JSON 파일인지 확인해 주세요.");
+        return;
+      }
+      askConfirm("JSON 데이터로 교체할까요?",
+        "파일의 이슈 " + imported.length + "건으로 현재 " + issues.length +
+        "건을 교체합니다. 교체 직후 실행취소로 되돌릴 수 있어요.",
+        "교체하기", function(){
+          var prev = issues;
+          issues = imported; expanded = {};
+          filter = "ALL"; productFilter = "ALL"; query = "";
+          document.getElementById("search").value = "";
+          save(); render();
+          toast("JSON에서 이슈 " + imported.length + "건을 가져왔어요.", function(){
+            issues = prev; save(); render(); toast("가져오기를 취소했어요.");
+          });
+        });
+    };
+    reader.onerror = function(){ toast("파일을 읽지 못했어요. 다시 시도해 주세요."); };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    closeDataMenu();
+    askConfirm("샘플 데이터로 초기화할까요?",
+      "현재 이슈 " + issues.length + "건과 체크 상태가 샘플 6건으로 교체됩니다. 초기화 직후 실행취소로 되돌릴 수 있어요.",
+      "초기화하기", function(){
+        var prev = issues;
+        issues = cloneSeed(); expanded = {}; save();
+        filter = "ALL"; productFilter = "ALL"; query = "";
+        document.getElementById("search").value = "";
+        render();
+        toast("샘플 데이터 6건으로 초기화했어요.", function(){
+          issues = prev; save(); render(); toast("초기화를 취소했어요.");
+        });
+      });
+  });
+
+  /* ---------- 주간 모니터링 리포트 (Fact / Interpretation / Recommendation) ---------- */
+  function buildReport(){
+    var active = issues.filter(function(i){ return !i.done; }).sort(priorityCmp);
+    var doneList = issues.filter(function(i){ return i.done; });
+    var high = active.filter(function(i){ return i.impact === "높음"; }).length;
+    var due30 = active.filter(function(i){ var d = dayDiff(effDate(i)); return d >= 0 && d <= 30; }).length;
+    var overdue = active.filter(function(i){ return dayDiff(effDate(i)) < 0; }).length;
+    var lines = [];
+    lines.push("[규제 모니터링 주간 리포트] " + fmtDate(todayStr) + " 기준");
+    lines.push("진행 중 " + active.length + "건 · 영향도 높음 " + high + "건 · 30일 내 일정 " +
+      due30 + "건 · 지난 날짜 미완료 " + overdue + "건 · 완료 " + doneList.length + "건");
+    lines.push("");
+    if (!active.length) {
+      lines.push("진행 중인 규제 이슈가 없습니다.");
+    } else {
+      lines.push("■ 진행 중 이슈 (임박한 미래 → 지난 날짜 미완료 순)");
+      active.forEach(function(i, idx){
+        var diff = dayDiff(effDate(i));
+        var link = safeLink(i);
+        lines.push("");
+        lines.push((idx + 1) + ". [" + (REGION_LABEL[i.region] || i.region) + "] " + i.title +
+          " (영향도 " + i.impact + " · 담당 " + i.owner + ")");
+        lines.push("- Fact: " + dateKindLabel(i) + " " + fmtDate(i.date) +
+          (i.milestoneDate ? ", 다음 마일스톤" +
+            (i.milestoneLabel ? "(" + i.milestoneLabel + ")" : "") + " " +
+            fmtDate(i.milestoneDate) : "") +
+          " (" + ddayText(i) + "), 제품군 " +
+          (Array.isArray(i.products) && i.products.length ? i.products.join("·") : "전 제품군") + "" +
+          (i.needCheck ? ", 날짜 확인 필요" : "") + ". " + i.desc);
+        var impactPhrase = i.impact === "높음"
+          ? "인증·허가 일정과 제품 출시에 직접 영향을 줄 수 있는 사안입니다."
+          : i.impact === "중간"
+          ? "대응 범위를 정해 두면 일정 리스크를 줄일 수 있는 사안입니다."
+          : "동향 파악 중심으로 관리해도 되는 사안입니다.";
+        var urgencyPhrase = diff < 0
+          ? "마감일이 지났으므로 완료·후속 조치 여부 확인이 먼저입니다."
+          : diff <= 7 ? "마감이 임박해 이번 주 안에 결론이 필요합니다."
+          : diff <= 30 ? "한 달 안에 마감이 있어 담당 실 일정에 반영해야 합니다."
+          : "아직 여유가 있으나 시행 전 준비 항목을 미리 나눠 두는 편이 좋습니다.";
+        lines.push("- Interpretation: " + impactPhrase + " " + urgencyPhrase + " 담당은 " + i.owner + "입니다.");
+        var rec = !link
+          ? "공식 원문(고시·가이드라인)을 확인해 근거 링크와 날짜를 카드에 채우세요."
+          : diff < 0 ? i.owner + "에서 완료 여부와 후속 조치를 확인하고 결과를 공유하세요."
+          : diff <= 7 ? i.owner + "와 이번 주 대응 일정을 확정하고, 영향 분석 결과를 공유하세요."
+          : i.owner + "에서 영향 범위(대상 제품·문서)를 정리해 다음 모니터링 때 공유하세요.";
+        if (i.needCheck) rec += " 날짜는 확정 문안으로 다시 확인하세요.";
+        var cl = Array.isArray(i.checklist) ? i.checklist : [];
+        if (cl.length) {
+          var clDone = cl.filter(function(c){ return c.done; }).length;
+          var clOpen = cl.filter(function(c){ return !c.done; })
+            .map(function(c){ return c.text; });
+          rec += clOpen.length
+            ? " 실무 체크리스트 " + clDone + "/" + cl.length + " 완료, 남은 항목: " +
+              clOpen.join("; ") + "."
+            : " 실무 체크리스트 " + clDone + "/" + cl.length + " 전부 완료.";
+        }
+        lines.push("- Recommendation: " + rec);
+        lines.push("- 근거: " + (link
+          ? "[" + (LINK_TYPES.indexOf(i.linkType) !== -1 ? i.linkType : "공식 원문") + "] " +
+            (i.linkLabel ? i.linkLabel + " " : "") + link +
+            (i.linkCheckedAt ? " (확인일 " + String(i.linkCheckedAt).replace(/-/g, ".") + ")"
+                             : " (확인일 미기록)")
+          : "원문 확인 필요"));
+      });
+    }
+    if (doneList.length) {
+      lines.push("");
+      lines.push("■ 완료 (" + doneList.length + "건)");
+      doneList.forEach(function(i){
+        lines.push("- [" + (REGION_LABEL[i.region] || i.region) + "] " + i.title + " (" + fmtDate(i.date) + ")");
+      });
+    }
+    lines.push("");
+    var next = active[0];
+    lines.push(next
+      ? "Next Action: 일단 '" + next.title + "'부터 시작하면 된다. (담당 " + next.owner +
+        ", " + (next.milestoneDate ? "다음 마일스톤 " : dateKindLabel(next) + " ") +
+        fmtDate(effDate(next)) + " " + ddayText(next) + ")"
+      : "Next Action: 일단 새 규제 이슈부터 등록하면 된다.");
+    return lines.join("\n");
+  }
+
+  var reportModal = document.getElementById("reportModal");
+  var reportText = document.getElementById("reportText");
+  function openReport(){
+    reportText.value = buildReport();
+    reportModal.classList.add("open");
+    document.getElementById("copyReportBtn").focus();
+  }
+  function closeReport(){ reportModal.classList.remove("open"); }
+  document.getElementById("reportBtn").addEventListener("click", openReport);
+  document.getElementById("closeReportBtn").addEventListener("click", closeReport);
+  reportModal.addEventListener("click", function(e){ if (e.target === reportModal) closeReport(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && reportModal.classList.contains("open")) closeReport();
+  });
+  document.getElementById("copyReportBtn").addEventListener("click", function(){
+    var text = reportText.value;
+    function fallback(){
+      reportText.focus(); reportText.select();
+      try { document.execCommand("copy"); toast("리포트를 복사했어요. 보고서에 붙여넣으면 됩니다."); }
+      catch(e){ toast("복사가 안 됐어요. 텍스트를 선택해 직접 복사해 주세요."); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        toast("리포트를 복사했어요. 보고서에 붙여넣으면 됩니다.");
+      }, fallback);
+    } else fallback();
+  });
+  document.getElementById("downloadReportBtn").addEventListener("click", function(){
+    var blob = new Blob([reportText.value], { type:"text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "규제-모니터링-주간리포트-" + todayStr + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("리포트를 .txt 파일로 내려받았어요.");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
