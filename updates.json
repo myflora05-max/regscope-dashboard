@@ -111,32 +111,76 @@
    "milestoneDate": "",
    "milestoneLabel": "",
    "linkType": "공식 원문",
-   "linkCheckedAt": "2026-12-14",
+   "linkCheckedAt": "2026-12-16",
    "done": false,
    "needCheck": false,
    "link": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr",
    "linkLabel": "FDA QMSR 공식 페이지",
    "title": "FDA QMSR 시행",
-   "desc": "FDA 품질경영시스템 규정이 ISO 13485 기반으로 전환·시행됐습니다. QSR 대비 변경된 요건이 QMS 문서·절차, DHF, CAPA 운영에 반영됐는지 내부 점검 결과를 확인하세요.",
+   "desc": "2026-02-02 시행. 21 CFR Part 820이 ISO 13485:2016을 인용하는 QMSR로 전환됐고, FDA 추가 요구사항(820.35 기록, 820.45 라벨링·포장)이 별도로 적용됩니다. 구 820.180(c) 예외가 폐지돼 경영검토·내부감사·공급업체 감사 보고서가 FDA 실사 공개 대상이며, 실사는 QSIT 대신 Compliance Program 7382.850으로 진행됩니다.",
    "checklist": [
     {
-     "text": "ISO 13485 문서와 Part 820 추가 요구사항 갭 점검",
+     "text": "21 CFR 820.10 기준 QMS 문서가 ISO 13485:2016 조항별로 매핑됐는지 갭 점검표로 확인",
      "done": false
     },
     {
-     "text": "경영검토·품질감사 기록 준비",
+     "text": "FDA 추가 요구사항(820.35) 반영: 불만 기록 필수 항목(제품명·접수일·UDI/UPC·신고자 정보·내용·조치·회신) 서식 개정",
      "done": false
     },
     {
-     "text": "공급업체 감사 보고서 접근 대비",
+     "text": "820.35(b) 서비스 기록, 820.35(c) UDI 기록(제품·배치별) 최소 기재 항목 점검",
      "done": false
     },
     {
-     "text": "검사 프로그램 7382.850 숙지",
+     "text": "820.45 라벨링·포장 관리 절차가 현행 라벨 승인 프로세스와 일치하는지 확인",
+     "done": false
+    },
+    {
+     "text": "경영검토(ISO 13485 5.6) 기록이 FDA 실사 공개 대상임을 전제로 작성·보관 방식 점검 (구 820.180(c) 예외 폐지)",
+     "done": false
+    },
+    {
+     "text": "내부감사(8.2.4) 보고서·시정조치 기록 공개 대비, 감사 지적사항 종결 근거 정리",
+     "done": false
+    },
+    {
+     "text": "공급업체 평가·재평가(7.4.1)와 공급업체 감사 보고서 공개 대비, 위험 기반 통제 수준 문서화",
+     "done": false
+    },
+    {
+     "text": "외주 프로세스 통제(4.1.5) 목록과 통제 방식·책임 경계 문서화",
+     "done": false
+    },
+    {
+     "text": "리스크 관리가 설계(7.3)·생산·시판후 전 과정에 통합됐는지 ISO 14971 파일과 대조",
+     "done": false
+    },
+    {
+     "text": "DMR/DHF/DHR 용어를 medical device file(4.2.3)·design and development file(7.3.10) 체계로 전환했는지 확인",
+     "done": false
+    },
+    {
+     "text": "QMS 소프트웨어 밸리데이션(4.1.6) 기록 최신화",
+     "done": false
+    },
+    {
+     "text": "Part 803(MDR)·806(시정·제거)·821(추적)·830(UDI) 연계 절차가 820.10(b) 기준으로 연결됐는지 점검",
+     "done": false
+    },
+    {
+     "text": "Compliance Program 7382.850의 6개 QMS 영역별 실사 대비 자료 목록 준비 (QSIT 폐지)",
+     "done": false
+    },
+    {
+     "text": "2026-02-02 이전 작성 기록도 실사 대상이므로 구 기록 검색·제출 체계 점검",
+     "done": false
+    },
+    {
+     "text": "ISO 13485 인증서가 FDA 실사를 면제하지 않음을 전제로 모의 실사 계획 수립",
      "done": false
     }
    ],
-   "_status": "기존 유지"
+   "_status": "갱신"
   },
   {
    "id": "s4",
