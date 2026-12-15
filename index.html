@@ -84,6 +84,28 @@
   .stat .num small{font-size:16px;color:var(--muted);font-weight:700;margin-left:2px}
   .stat .label{margin-top:7px;color:var(--muted);font-size:13.5px;font-weight:600}
   .stat .sub{margin-top:3px;color:var(--faint);font-size:12px}
+  button.stat{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;
+    transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+  button.stat:hover:not(:disabled){transform:translateY(-3px);
+    border-color:color-mix(in srgb,var(--accent,#818cf8) 65%,transparent)}
+  button.stat:focus-visible{outline:3px solid color-mix(in srgb,var(--accent,#818cf8) 80%,white);
+    outline-offset:3px}
+  button.stat.active{border-color:var(--accent,#818cf8);
+    background:linear-gradient(165deg,color-mix(in srgb,var(--accent,#818cf8) 20%,transparent),rgba(255,255,255,.04));
+    box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#818cf8) 55%,transparent),0 16px 36px rgba(0,0,0,.35)}
+  button.stat:disabled{cursor:not-allowed;opacity:.52}
+  button.stat.active:disabled{opacity:.85}
+  .stat .action{margin-top:12px;font-size:12px;font-weight:850;line-height:1.45;
+    color:var(--accent,#a5b4fc)}
+  button.stat:disabled .action{color:var(--faint)}
+  .stat-filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    border:1px solid rgba(165,180,252,.55);background:rgba(99,102,241,.18);border-radius:16px;
+    padding:13px 16px;margin:0 0 18px;backdrop-filter:blur(10px)}
+  .stat-filter-bar[hidden]{display:none}
+  .stat-filter-bar span{font-size:14.5px;font-weight:800;color:#e0e7ff;line-height:1.5}
+  .stat-filter-bar button{border:0;border-radius:999px;padding:10px 17px;min-height:42px;
+    font-size:13.5px;font-weight:900;color:#0b1026;
+    background:linear-gradient(92deg,#7dd3fc,#c4b5fd);box-shadow:0 8px 22px rgba(129,140,248,.4)}
 
   /* ---------- toolbar ---------- */
   .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 18px}
@@ -567,6 +589,11 @@
 
   <section class="timeline" id="timeline" aria-label="다가오는 마감 타임라인"></section>
 
+  <div class="stat-filter-bar" id="statFilterBar" role="status" hidden>
+    <span id="statFilterText"></span>
+    <button type="button" id="clearStatFilterBtn">전체 보기 ✕</button>
+  </div>
+
   <div class="toolbar">
     <nav class="chips" id="chips" aria-label="지역 필터"></nav>
     <div class="tools">
@@ -873,6 +900,7 @@
   var issues = load();
   var expanded = {}; /* 카드별 체크리스트 펼침 상태 (기본: 펼침) */
   var filter = "ALL", productFilter = "ALL", query = "", sortMode = "date";
+  var statFilter = null; /* 통계 카드 클릭 필터: active|high|due30|overdue, null이면 전체 */
   var viewMode = "card";
   var calCursor = (function(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1057,6 +1085,32 @@
     clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
   };
 
+  var STAT_LABELS = { active:"진행 중", high:"영향도 높음",
+    due30:"30일 내 일정", overdue:"지난 날짜 미완료" };
+  /* 통계 카드 건수와 같은 기준으로 판정한다 */
+  function matchesStat(i){
+    if (!statFilter) return true;
+    if (statFilter === "active") return !i.done;
+    if (statFilter === "high") return !i.done && i.impact === "높음";
+    var d = dayDiff(effDate(i));
+    if (statFilter === "due30") return !i.done && d >= 0 && d <= 30;
+    if (statFilter === "overdue") return !i.done && d < 0;
+    return true;
+  }
+  function renderStatFilterBar(){
+    var bar = document.getElementById("statFilterBar");
+    if (!statFilter) { bar.hidden = true; return; }
+    var cnt = issues.filter(matchesStat).length;
+    var shown = visible().length;
+    document.getElementById("statFilterText").textContent =
+      "‘" + STAT_LABELS[statFilter] + "’ " + cnt + "건만 보는 중" +
+      (shown !== cnt ? " · 다른 필터 적용 후 " + shown + "건 표시" : "");
+    bar.hidden = false;
+    document.getElementById("clearStatFilterBtn").onclick = function(){
+      statFilter = null; render();
+    };
+  }
+
   function renderStats(){
     var total = issues.length;
     var active = issues.filter(function(i){ return !i.done; }).length;
@@ -1064,18 +1118,42 @@
     var due30 = issues.filter(function(i){ var d = dayDiff(effDate(i)); return !i.done && d >= 0 && d <= 30; }).length;
     var overdue = issues.filter(function(i){ return !i.done && dayDiff(effDate(i)) < 0; }).length;
     var cards = [
-      { icon:ICONS.layers, color:"#38bdf8", num:total, label:"전체 이슈", sub:"등록된 규제 변화" },
-      { icon:ICONS.radar,  color:"#a78bfa", num:active, label:"진행 중", sub:"완료 " + (total-active) + "건" },
-      { icon:ICONS.flame,  color:"#fb7185", num:high, label:"영향도 높음", sub:"우선 대응 필요" },
-      { icon:ICONS.clock,  color:"#fbbf24", num:due30, label:"30일 내 일정", sub:"임박한 표결·시행·마감" },
-      { icon:ICONS.radar,  color:"#fb923c", num:overdue, label:"지난 날짜 미완료", sub:"확인·후속 조치 필요" }
+      { key:"all",     icon:ICONS.layers, color:"#38bdf8", num:total, label:"전체 이슈", sub:"등록된 규제 변화" },
+      { key:"active",  icon:ICONS.radar,  color:"#a78bfa", num:active, label:"진행 중", sub:"완료 " + (total-active) + "건" },
+      { key:"high",    icon:ICONS.flame,  color:"#fb7185", num:high, label:"영향도 높음", sub:"우선 대응 필요" },
+      { key:"due30",   icon:ICONS.clock,  color:"#fbbf24", num:due30, label:"30일 내 일정", sub:"임박한 표결·시행·마감" },
+      { key:"overdue", icon:ICONS.radar,  color:"#fb923c", num:overdue, label:"지난 날짜 미완료", sub:"확인·후속 조치 필요" }
     ];
     document.getElementById("stats").innerHTML = cards.map(function(c, idx){
-      return '<div class="stat" style="--accent:' + c.color + '">' +
+      var isActive = c.key === "all" ? !statFilter : statFilter === c.key;
+      var disabled = c.num === 0;
+      var action = disabled ? "해당 이슈 없음"
+        : isActive && c.key === "all" ? "✓ 전체 보는 중"
+        : isActive ? "✓ 보는 중 · 다시 누르면 해제"
+        : c.key === "all" ? "눌러서 전체 보기 →"
+        : "눌러서 해당 이슈만 보기 →";
+      return '<button type="button" class="stat' + (isActive ? " active" : "") +
+        '" style="--accent:' + c.color + '" data-stat="' + c.key +
+        '" aria-pressed="' + isActive + '"' + (disabled ? " disabled" : "") +
+        ' aria-label="' + c.label + " " + c.num + "건" +
+        (disabled ? ", 해당 이슈 없음" : ", " + action) + '">' +
         '<div class="icon">' + c.icon + '</div>' +
         '<div class="num"><span class="count" data-idx="' + idx + '">' + prevNums[idx] + '</span><small>건</small></div>' +
-        '<div class="label">' + c.label + '</div><div class="sub">' + c.sub + '</div></div>';
+        '<div class="label">' + c.label + '</div><div class="sub">' + c.sub + '</div>' +
+        '<div class="action">' + action + '</div></button>';
     }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#stats [data-stat]"), function(btn){
+      btn.addEventListener("click", function(){
+        var key = btn.getAttribute("data-stat");
+        if (key === "all" || statFilter === key) {
+          if (statFilter) { statFilter = null; render(); }
+          return;
+        }
+        statFilter = key; viewMode = "card"; render();
+        var bar = document.getElementById("statFilterBar");
+        if (bar) bar.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      });
+    });
     /* 숫자 카운트업 (이전 값 → 새 값) */
     Array.prototype.forEach.call(document.querySelectorAll("#stats .count"), function(el){
       var idx = Number(el.getAttribute("data-idx"));
@@ -1279,7 +1357,7 @@
   function closeCalDay(){ document.getElementById("calModal").classList.remove("open"); }
   function gotoCard(id){
     closeCalDay();
-    viewMode = "card"; filter = "ALL"; productFilter = "ALL"; query = "";
+    viewMode = "card"; filter = "ALL"; productFilter = "ALL"; query = ""; statFilter = null;
     document.getElementById("search").value = "";
     render();
     var card = document.querySelector('.card[data-id="' + id + '"]');
@@ -1293,6 +1371,7 @@
 
   function visible(){
     var list = issues.filter(function(i){
+      if (!matchesStat(i)) return false;
       if (filter === "HIGH" && i.impact !== "높음") return false;
       if (filter !== "ALL" && filter !== "HIGH" && i.region !== filter) return false;
       if (productFilter !== "ALL") {
@@ -1333,7 +1412,13 @@
     });
     if (!list.length) {
       grid.innerHTML = '<div class="empty"><div class="big">🛰️</div><b>조건에 맞는 이슈가 없습니다</b>' +
-        '필터를 바꾸거나, 위의 ‘새 이슈 추가’ 버튼으로 새 규제 이슈를 등록해 보세요.</div>';
+        '필터를 바꾸거나, 위의 ‘새 이슈 추가’ 버튼으로 새 규제 이슈를 등록해 보세요.' +
+        (statFilter ? '<div style="margin-top:18px"><button type="button" class="btn-report" id="emptyClearStatBtn">전체 보기</button></div>' : '') +
+        '</div>';
+      var clearBtn = document.getElementById("emptyClearStatBtn");
+      if (clearBtn) clearBtn.addEventListener("click", function(){
+        statFilter = null; render();
+      });
       return;
     }
     grid.innerHTML = list.map(function(i, idx){
@@ -1536,7 +1621,7 @@
     });
   }
 
-  function render(){ renderStats(); renderTimeline(); renderChips(); renderProductChips(); renderGrid(); renderCalendar(); }
+  function render(){ renderStats(); renderTimeline(); renderStatFilterBar(); renderChips(); renderProductChips(); renderGrid(); renderCalendar(); }
 
   var toastTimer, toastUndoFn = null;
   function toast(msg, undoFn){
@@ -1593,7 +1678,7 @@
     if (e.key === "Escape") closeCalDay();
   });
   document.getElementById("search").addEventListener("input", function(e){ query = e.target.value.trim(); if (viewMode === "calendar") renderCalendar(); });
-  document.getElementById("search").addEventListener("input", function(e){ query = e.target.value.trim(); renderGrid(); });
+  document.getElementById("search").addEventListener("input", function(e){ query = e.target.value.trim(); renderStatFilterBar(); renderGrid(); });
   document.getElementById("sort").addEventListener("change", function(e){ sortMode = e.target.value; renderGrid(); });
 
   /* ---------- 새 이슈 추가 모달 ---------- */
@@ -1853,7 +1938,7 @@
           var prev = issues;
           issues = imported; expanded = {};
           saveDeletedTitles([]);
-          filter = "ALL"; productFilter = "ALL"; query = "";
+          filter = "ALL"; productFilter = "ALL"; query = ""; statFilter = null;
           document.getElementById("search").value = "";
           save(); render();
           toast("JSON에서 이슈 " + imported.length + "건을 가져왔어요.", function(){
@@ -1872,7 +1957,7 @@
       "초기화하기", function(){
         var prev = issues;
         issues = cloneSeed(); expanded = {}; saveDeletedTitles([]); save();
-        filter = "ALL"; productFilter = "ALL"; query = "";
+        filter = "ALL"; productFilter = "ALL"; query = ""; statFilter = null;
         document.getElementById("search").value = "";
         render();
         toast("샘플 데이터 6건으로 초기화했어요.", function(){
