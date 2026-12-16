@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "issues": [
   {
    "id": "s1",
@@ -14,13 +14,13 @@
    "milestoneDate": "",
    "milestoneLabel": "",
    "linkType": "정치그룹 보도자료",
-   "linkCheckedAt": "2026-12-16",
+   "linkCheckedAt": "2026-12-17",
    "done": false,
    "needCheck": true,
    "link": "https://www.eppgroup.eu/newsroom/faster-access-to-innovative-medical-devices-for-patients",
    "linkLabel": "EPP Group 보도자료 (2026-12-16)",
    "title": "EU MDR/IVDR 간소화, 유럽의회 본회의 표결",
-   "desc": "2026-12-16 European Parliament 본회의 표결에서 협상 입장이 확정됐습니다(EPP Group 보도자료 2026-12-16 12:10 확인, 찬반 표수와 European Parliament 공식 보도자료는 확인 필요). 핵심은 5년 자동 재인증 종료와 risk-based monitoring 전환, AI 의료기기 단일 프레임워크, expert panel 강화입니다. Council general approach(2026-12-08)와 Parliament 입장이 모두 확정돼 다음 단계는 trilogue이며, 아직 법이 아니므로 현행 IVDR 요건과 인증 일정은 그대로 유지해야 합니다. Class D·companion diagnostic·Class C 자가검사 기기의 최대 5년 유효기간 예외 경계는 확정 문안에서 확인이 필요합니다.",
+   "desc": "2026-12-16 European Parliament 본회의 표결에서 협상 입장이 찬성 492·반대 42·기권 104로 확정됐습니다(찬반 표수는 복수 보도 확인, European Parliament 공식 보도자료는 확인 필요, 확인일 2026-12-17). 핵심은 5년 자동 재인증 종료와 risk-based monitoring 전환, AI 의료기기 단일 프레임워크, expert panel 강화입니다. Council general approach(2026-12-08)와 Parliament 입장이 모두 확정돼 다음 단계는 trilogue이며, 아직 법이 아니므로 현행 IVDR 요건과 인증 일정은 그대로 유지해야 합니다. Class D·companion diagnostic·Class C 자가검사 기기의 최대 5년 유효기간 예외 경계는 확정 문안에서 확인이 필요합니다.",
    "checklist": [
     {
      "text": "12/15 본회의 토론 쟁점 확인",
@@ -51,7 +51,7 @@
      "done": false
     },
     {
-     "text": "찬반 표수와 European Parliament 공식 보도자료 확인",
+     "text": "European Parliament 공식 보도자료 확인 (찬반 492·42·104 보도 확인)",
      "done": false
     },
     {
