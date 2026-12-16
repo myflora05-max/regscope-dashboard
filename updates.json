@@ -239,32 +239,48 @@
    "milestoneDate": "",
    "milestoneLabel": "",
    "linkType": "공식 원문",
-   "linkCheckedAt": "2026-12-14",
+   "linkCheckedAt": "2026-12-16",
    "done": false,
    "needCheck": false,
    "link": "https://www.cdc.gov/locs/php/messages/10-14-2026-laboratory-advisory-covid-emergency-declaration-ended-and-impact-to-emergency-use.html",
    "linkLabel": "CDC Laboratory Advisory 원문",
-   "title": "코로나19 검사 EUA 종료, 510(k) 접수 마감",
-   "desc": "EUA로 유통 중인 코로나19 검사는 종료 일정에 맞춰 510(k) 접수가 필요합니다. 대상 제품의 접수 상태와 FDA 피드백 대응 일정을 마감 전에 확정하세요.",
+   "title": "코로나19 검사 EUA 종료, 510(k) clearance 확보",
+   "desc": "EUA 종료(2026-12-26) 전에 510(k)가 제출·심사되어 clearance를 받은 제품은 종료 후에도 유통을 이어갈 수 있습니다. clearance letter와 최종 라벨링 기준으로 registration·listing, UDI·GUDID 정보를 대조하세요.",
    "checklist": [
     {
      "text": "EUA 제품 목록 확인",
-     "done": false
+     "done": true
     },
     {
      "text": "510(k) 접수 여부 확인",
-     "done": false
+     "done": true
     },
     {
      "text": "접수 증빙 보관",
-     "done": false
+     "done": true
     },
     {
      "text": "유통 중단 시 재고·고객 안내 계획",
+     "done": true
+    },
+    {
+     "text": "510(k) clearance letter 보관",
+     "done": true
+    },
+    {
+     "text": "최종 라벨링·intended use 대조",
+     "done": false
+    },
+    {
+     "text": "registration·listing, UDI·GUDID 정보 대조",
+     "done": false
+    },
+    {
+     "text": "Part 803·806 보고 체계 전환 확인",
      "done": false
     }
    ],
-   "_status": "기존 유지"
+   "_status": "갱신"
   },
   {
    "id": "s6",
