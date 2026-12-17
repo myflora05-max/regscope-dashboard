@@ -911,7 +911,7 @@
      사용자가 직접 고친 필드는 editedFields에 기록해 자동 갱신에서 제외한다. */
   var COLLECTION_FIELDS = ["desc", "date", "dateKind", "milestoneDate", "milestoneLabel",
     "region", "impact", "owner", "products", "link", "linkLabel", "linkType",
-    "linkCheckedAt", "needCheck"];
+    "linkCheckedAt", "needCheck", "extraLinks"];
   var DELETED_KEY = KEY + "-deleted-titles";
   function titleKey(t){
     return String(t || "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -1432,11 +1432,20 @@
       var checkedHtml = i.linkCheckedAt
         ? '<span class="src-checked">확인일 ' + esc(String(i.linkCheckedAt).replace(/-/g, ".")) + '</span>'
         : '<span class="src-checked">확인일 미기록</span>';
-      var sourceHtml = link
+      var extraHtml = (Array.isArray(i.extraLinks) ? i.extraLinks : []).filter(function(x){
+          return x && /^https?:\/\//i.test(String(x.url || ""));
+        }).map(function(x){
+          var xt = LINK_TYPES.indexOf(x.type) !== -1 ? x.type : "공식 원문";
+          var xCls = xt === "해설" ? "commentary" : xt === "행정예고" ? "notice" : "official";
+          return '<div class="source"><span class="src-badge ' + xCls + '">' + esc(xt) + '</span>' +
+            '<a class="src-link" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '🔗 ' + esc(x.label || "링크 열기") + ' ↗</a></div>';
+        }).join("");
+      var sourceHtml = (link
         ? '<div class="source"><span class="src-badge ' + ltCls + '">' + esc(lt) + '</span>' +
           '<a class="src-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
           '🔗 ' + esc(i.linkLabel || "링크 열기") + ' ↗</a>' + checkedHtml + '</div>'
-        : '<div class="source"><span class="src-missing">⚠ 원문 확인 필요</span></div>';
+        : '<div class="source"><span class="src-missing">⚠ 원문 확인 필요</span></div>') + extraHtml;
       var cl = Array.isArray(i.checklist) ? i.checklist : [];
       var clDone = cl.filter(function(c){ return c.done; }).length;
       var clFull = cl.length > 0 && clDone === cl.length;
@@ -1997,6 +2006,14 @@
     if (LINK_TYPES.indexOf(raw.linkType) !== -1) fields.linkType = raw.linkType;
     if (validDate(raw.linkCheckedAt)) fields.linkCheckedAt = raw.linkCheckedAt;
     if (raw.needCheck !== undefined) fields.needCheck = !!raw.needCheck;
+    if (Array.isArray(raw.extraLinks)) {
+      fields.extraLinks = raw.extraLinks.filter(function(x){
+        return x && /^https?:\/\//i.test(String(x.url || ""));
+      }).map(function(x){
+        return { label:String(x.label || "링크 열기"), url:String(x.url),
+                 type: LINK_TYPES.indexOf(x.type) !== -1 ? x.type : "공식 원문" };
+      });
+    }
     var checklistTexts = null;
     if (Array.isArray(raw.checklist)) {
       checklistTexts = raw.checklist.map(function(c){
