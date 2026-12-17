@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "issues": [
   {
    "id": "s1",
@@ -59,7 +59,7 @@
      "done": false
     }
    ],
-   "_status": "갱신"
+   "_status": "기존 유지"
   },
   {
    "id": "s2",
@@ -188,7 +188,7 @@
      "done": false
     }
    ],
-   "_status": "갱신"
+   "_status": "기존 유지"
   },
   {
    "id": "s4",
@@ -288,7 +288,7 @@
      "done": false
     }
    ],
-   "_status": "갱신"
+   "_status": "기존 유지"
   },
   {
    "id": "s6",
@@ -368,7 +368,7 @@
      "done": false
     }
    ],
-   "_status": "신규"
+   "_status": "기존 유지"
   },
   {
    "id": "who-eul-ebola-20261214",
@@ -397,6 +397,50 @@
     },
     {
      "text": "해당 없으면 참고 소식으로 종료",
+     "done": false
+    }
+   ],
+   "_status": "기존 유지"
+  },
+  {
+   "id": "anvisa-ivd-rdc-revision-20261216",
+   "products": [
+    "전 제품군"
+   ],
+   "region": "ANVISA",
+   "impact": "중간",
+   "owner": "RA실",
+   "date": "2026-12-16",
+   "dateKind": "규제 프로세스 개시",
+   "milestoneDate": "",
+   "milestoneLabel": "",
+   "linkType": "공식 원문",
+   "linkCheckedAt": "2026-12-18",
+   "done": false,
+   "needCheck": true,
+   "link": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/confira-os-destaques-da-23a-reuniao-ordinaria-publica-de-2026",
+   "linkLabel": "ANVISA 23ª Reunião Ordinária Pública de 2026 공식 공지 (2026-12-16)",
+   "title": "ANVISA IVD 분류·신고·등록·라벨링 규정 개정 프로세스 개시",
+   "desc": "ANVISA는 2026-12-16 제23차 Diretoria Colegiada 공개회의에서 의료기기 및 체외진단의료기기(IVD, 기기 포함)의 위험 분류, 신고(notificação)·등록(registro) 제도, 라벨링·사용설명서 요건을 다루는 행정 규제 프로세스 2건을 개시했다고 공식 공지했습니다(보고자 Marcelo Moreira 이사, 확인일 2026-12-18). IVD 건은 현행 RDC nº 830/2023이 다루는 주제와 같으나, 공지에는 프로세스 번호, 개정안 문안, 의견수렴 일정이 없어 확인이 필요합니다. 아직 개정된 규정이 아니므로 현행 RDC nº 830/2023 기준 등록·라벨링 요건은 그대로 유지하고, consulta pública 공고 시 분류·등록 경로와 라벨링 변경 범위를 대조하세요.",
+   "checklist": [
+    {
+     "text": "규제 프로세스 번호와 담당 부서 확인",
+     "done": false
+    },
+    {
+     "text": "consulta pública(의견수렴) 공고와 마감일 추적",
+     "done": false
+    },
+    {
+     "text": "개정안이 RDC nº 830/2023의 분류·신고·등록·라벨링 중 무엇을 바꾸는지 대조",
+     "done": false
+    },
+    {
+     "text": "브라질 등록·신고 보유 제품의 등급과 라벨링 영향 점검",
+     "done": false
+    },
+    {
+     "text": "현지 등록 보유자(BRH)와 의견 제출 필요 여부 조율",
      "done": false
     }
    ],
