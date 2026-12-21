@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-21",
   "issues": [
     {
       "id": "s1",
@@ -559,6 +559,165 @@
           "label": "ANVISA 사용목적 작성 지침 Orientação Versão 1 (2026-12-08, PDF)",
           "url": "https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/produtos-para-a-saude/manuais/orientacao-para-indicacoes-dm.pdf",
           "type": "공식 원문"
+        }
+      ]
+    },
+    {
+      "id": "who-pq-fees-2027",
+      "products": [
+        "감염병 RDT"
+      ],
+      "region": "WHO/MDSAP",
+      "impact": "높음",
+      "owner": "RA실",
+      "date": "2026-12-16",
+      "dateKind": "시행",
+      "milestoneDate": "2027-01-01",
+      "milestoneLabel": "2027 수수료 적용",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-21",
+      "done": false,
+      "needCheck": false,
+      "link": "https://extranet.who.int/prequal/news/2027-fees-immunization-devices-vitro-diagnostics-and-medical-devices",
+      "linkLabel": "WHO 2027 수수료 공지 (2026-12-16)",
+      "extraLinks": [
+        {
+          "label": "WHO 2027 fees PDF, p.1 IVD table",
+          "url": "https://extranet.who.int/prequal/sites/default/files/document_files/2027%20fees%20for%20IVDs,%20MDs%20and%20IMDs.pdf",
+          "type": "공식 원문"
+        },
+        {
+          "label": "WHO 수수료 인상계획 공지 (2025-12-17)",
+          "url": "https://extranet.who.int/prequal/news/notice-fee-adjustments-who-prequalification-programme-old",
+          "type": "공식 원문"
+        }
+      ],
+      "title": "WHO PQ 2027년 IVD 수수료 10% 인상 (2027-01-01 적용)",
+      "desc": "WHO가 2026-12-16 2027년 IVD 수수료표를 공지했습니다. 2027-01-01 이후 제출·수락되는 신청부터 적용되며 2026년 대비 약 10% 인상입니다(2025-12-17 공지한 인상계획의 구체화). USD 기준 Full 18,700→20,570, Abridged 8,800→9,680, Change 3,300→3,630, Annual 4,400→4,840. 기존 청구·접수 건 적용 여부는 확인 필요. TD/PER/PMS 직접 변경은 없습니다. (근거: Weekly IVD RA/QA Intelligence 2026-12-21, 확인일 2026-12-21)",
+      "checklist": [
+        {
+          "text": "2027년 WHO PQ 신청 예정 건수(Full/Abridged/Change)와 연간 대상 제품 수 확정",
+          "done": false
+        },
+        {
+          "text": "기존 청구·접수 건의 2026 요율 적용 여부 확인",
+          "done": false
+        },
+        {
+          "text": "재무와 2027 예산 증액분 반영 (내부 권고 12/23)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "who-pqdx-121-119-sep2026",
+      "products": [
+        "감염병 RDT"
+      ],
+      "region": "WHO/MDSAP",
+      "impact": "높음",
+      "owner": "RA실",
+      "date": "2026-09-25",
+      "dateKind": "마감",
+      "milestoneDate": "2026-12-31",
+      "milestoneLabel": "구판 서식 사용 종료",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-21",
+      "done": false,
+      "needCheck": false,
+      "link": "https://extranet.who.int/prequal/vitro-diagnostics/changes-prequalified-ivds",
+      "linkLabel": "WHO Changes to prequalified IVDs (PQDx_121/119)",
+      "title": "WHO PQDx 변경신청 서식 전환 (PQDx_121/119, 2026년 9월판)",
+      "desc": "WHO PQDx 변경 관리 서식 PQDx_121/119 2026년 9월판이 2026-09-25 발표됐습니다. 2026-12-31까지는 2025년 3월판 또는 2026년 9월판을 같은 버전끼리 사용할 수 있고, 2027-01-01 신규 변경신청부터는 9월판만 사용합니다. PQ/EUL 변경관리에 직접 영향. (근거: Weekly IVD RA/QA Intelligence 2026-12-21, 확인일 2026-12-21)",
+      "checklist": [
+        {
+          "text": "9월판 서식 사내 문서 승인 및 교육",
+          "done": false
+        },
+        {
+          "text": "구판 서식 사용 차단 (내부 권고 12/24)",
+          "done": false
+        },
+        {
+          "text": "12/31 전 제출 예정 변경신청 여부 확인",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "fda-icgm-dexamethasone-862-1357",
+      "products": [
+        "CGM"
+      ],
+      "region": "FDA",
+      "impact": "높음",
+      "owner": "RA실",
+      "date": "2026-12-17",
+      "dateKind": "시행",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-21",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/html/2026-25662.htm",
+      "linkLabel": "FDA 91 FR 83179–83183, 21 CFR 862.1357",
+      "extraLinks": [
+        {
+          "label": "FDA CDRH New",
+          "url": "https://www.fda.gov/medical-devices/medical-devices-news-and-events/cdrh-new-news-and-updates",
+          "type": "공식 원문"
+        }
+      ],
+      "title": "FDA dexamethasone 함유 센서 iCGM Class II 특별관리 명문화 (21 CFR 862.1357)",
+      "desc": "FDA가 2026-12-17 91 FR 83179–83183으로 dexamethasone 또는 ester 함유 센서 iCGM의 Class II 특별관리 기준을 21 CFR 862.1357에 명문화했습니다(발행·시행 2026-12-17, 분류 적용 2024-04-29). 특별관리 항목: 임상 정확도·비교법, 데이터 전달, 제조/출하, 간섭, 착용기간, 사용적합성, 표시. 일반 혈당측정기나 CGM 전체에 확대 적용되는 규정은 아닙니다. CGM은 관할별 분류를 먼저 확인하고 IVD로 단정하지 않습니다. (근거: Weekly IVD RA/QA Intelligence 2026-12-21, 확인일 2026-12-21)",
+      "checklist": [
+        {
+          "text": "검토 중인 CGM 센서의 dexamethasone/ester 함유 여부와 iCGM intended use 확인",
+          "done": false
+        },
+        {
+          "text": "해당 시 §862.1357 특별관리 대비 gap 분석 (내부 권고 12/24)",
+          "done": false
+        },
+        {
+          "text": "EU TD/PER에 미국 증빙 재사용 가능 여부만 별도 평가",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "ec-fsca-form-4-0",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "EU",
+      "impact": "높음",
+      "owner": "RA실",
+      "date": "2026-12-07",
+      "dateKind": "시행",
+      "milestoneDate": "2027-04-01",
+      "milestoneLabel": "FSCA 4.0 의무 사용",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-21",
+      "done": false,
+      "needCheck": true,
+      "link": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance/pmsv-reporting-forms_en",
+      "linkLabel": "EC PMSV reporting forms (FSCA PDF 4.0)",
+      "title": "EC FSCA 보고서식 PDF 4.0 의무 사용 (2027-04-01)",
+      "desc": "EC가 2026-12-07 PMSV 보고 서식 중 FSCA PDF 4.0을 공지했고 2027-04-01부터 의무 사용입니다. IVDR 2017/746 Art.48, 56, 78–86 및 Annex II/III/XIII 현행 의무는 그대로입니다. SB 표기 차이와 동적 PDF 필드는 확인 필요. (근거: Weekly IVD RA/QA Intelligence 2026-12-21, 확인일 2026-12-21)",
+      "checklist": [
+        {
+          "text": "FSCA SOP·양식·UDI·배포·CAPA 연계 차이 분석 및 담당 확정 (내부 권고 12/28)",
+          "done": false
+        },
+        {
+          "text": "필요 시 XML 연계 시험 준비",
+          "done": false
+        },
+        {
+          "text": "2027-03-15 모의보고 목표",
+          "done": false
         }
       ]
     }
