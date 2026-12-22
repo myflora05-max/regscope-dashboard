@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "issues": [
     {
       "id": "s1",
@@ -734,17 +734,17 @@
       "milestoneDate": "",
       "milestoneLabel": "",
       "linkType": "공식 보도참고자료",
-      "linkCheckedAt": "2026-12-22",
+      "linkCheckedAt": "2026-12-23",
       "done": false,
-      "needCheck": true,
+      "needCheck": false,
       "link": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50622&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
       "linkLabel": "MFDS 보도참고자료 [보도참고] 개인용혈당측정시스템 부적합 제품 회수 (2026-12-21)",
       "title": "MFDS 개인용혈당측정시스템 정확도 부적합 4개사 회수, 시판후 성능평가 확대 신호",
-      "desc": "MFDS가 2026-12-21 개인용혈당측정시스템(측정기·검사지) 시판후 성능평가에서 ISO 15197:2013 정확도 기준(측정값 95% 이상이 100mg/dL 미만 ±15mg/dL, 이상 ±15% 이내)에 미달한 4개사 제품의 회수를 발표했습니다(혁신진단기기정책과 보도참고자료, MFDS 보도자료 목록에서 확인일 2026-12-22). 평가는 진단검사의학재단이 종합병원 환자 혈액으로 수행했고 업체별 측정기 1개·검사지 3개 제조번호가 대상이었습니다. MFDS는 시중 유통 체외진단의료기기 성능평가·관리를 지속하겠다고 밝혀, 혈당 제품군의 로트별 시스템 정확도 데이터와 PMS 근거 최신화가 필요합니다. 회수 대상 모델·제조번호는 의료기기안심책방 공고로 확인 필요.",
+      "desc": "MFDS가 2026-12-21 개인용혈당측정시스템(측정기·검사지) 시판후 성능평가에서 ISO 15197:2013 정확도 기준(측정값 95% 이상이 100mg/dL 미만 ±15mg/dL, 이상 ±15% 이내)에 미달한 4개사 제품의 회수를 발표했습니다(혁신진단기기정책과 보도참고자료, MFDS 보도자료 목록에서 확인일 2026-12-22). 평가는 진단검사의학재단이 종합병원 환자 혈액으로 수행했고 업체별 측정기 1개·검사지 3개 제조번호가 대상이었습니다. MFDS는 시중 유통 체외진단의료기기 성능평가·관리를 지속하겠다고 밝혀, 혈당 제품군의 로트별 시스템 정확도 데이터와 PMS 근거 최신화가 필요합니다. 의료기기안심책방 회수 공고는 2026-12-21~22 보고된 측정기·검사지 8건(4개사 각 2건) 모두 정부 회수·진행중이며, 제조번호 범위는 에스디바이오센서 전제조번호, 나머지 3개사 국내 유통 전 제조번호로 공고됐습니다(안심책방 공식 목록 확인일 2026-12-23). 평가 제조번호만이 아니라 유통 전 제조번호 전체가 회수 범위라는 점이 핵심입니다.",
       "checklist": [
         {
-          "text": "MFDS 보도참고자료 원문과 의료기기안심책방 회수 공고(모델·제조번호) 확인",
-          "done": false
+          "text": "MFDS 보도참고자료 원문과 의료기기안심책방 회수 공고(모델·제조번호) 확인 — 8건 정부 회수·진행중, 전제조번호 범위 확인 (2026-12-23)",
+          "done": true
         },
         {
           "text": "자사 혈당측정시스템 로트별 ISO 15197:2013 시스템 정확도 데이터 최신성 점검",
@@ -756,6 +756,45 @@
         },
         {
           "text": "BGM RA/QA팀 공유 및 주간보고 반영 여부 결정",
+          "done": false
+        }
+      ],
+      "_status": "갱신",
+      "extraLinks": [
+        {
+          "label": "의료기기안심책방 회수대상 의료기기 목록 (공식)",
+          "url": "https://emedi.mfds.go.kr/recall/list/MNU20265?mid=MNU20265&pageNum=1&searchYn=true&pageSize=100",
+          "type": "공식 원문"
+        }
+      ]
+    },
+    {
+      "id": "who-pq-malaria-orientgene-20261218",
+      "products": [
+        "감염병 RDT"
+      ],
+      "region": "WHO/MDSAP",
+      "impact": "낮음",
+      "owner": "RA실",
+      "date": "2026-12-18",
+      "dateKind": "WHO PQ 등재",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-23",
+      "done": false,
+      "needCheck": false,
+      "link": "https://extranet.who.int/prequal/vitro-diagnostics/12442-12940-00",
+      "linkLabel": "WHO Prequalification 제품 상세 12442-12940-00",
+      "title": "WHO PQ Malaria P.f. Ag RDT 신규 등재, Zhejiang Orient Gene (2026-12-18)",
+      "desc": "WHO Prequalification 공식 제품 상세(확인일 2026-12-23)에 따르면 Zhejiang Orient Gene Biotech Co., LTD의 Malaria P.f. Ag Rapid Test Cassette (Whole Blood)가 2026-12-18 WHO PQ에 등재됐습니다(WHO Product ID 12442-12940-00, Malaria RDT, lateral flow, Rest-of-World 버전, 모세혈·정맥 전혈). 제조사 발표는 2026-12-22에 나왔습니다. 말라리아 RDT 국제조달 경쟁 제품이 늘어난 참고 소식으로, 자사 말라리아 제품의 PQ·조달 전략 점검 시 반영하세요.",
+      "checklist": [
+        {
+          "text": "말라리아 RDT WHO PQ 등재 경쟁 제품 목록에 반영",
+          "done": false
+        },
+        {
+          "text": "자사 말라리아 제품 PQ·국제조달 일정과 비교",
           "done": false
         }
       ],
