@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "issues": [
     {
       "id": "s1",
@@ -799,6 +799,104 @@
         }
       ],
       "_status": "신규"
+    },
+    {
+      "id": "eu-mdcg-2026-8-eudamed-20261222",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "EU",
+      "impact": "중간",
+      "owner": "RA실",
+      "date": "2026-12-22",
+      "dateKind": "발행",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-24",
+      "done": false,
+      "needCheck": false,
+      "link": "https://health.ec.europa.eu/document/download/987050d1-e67c-4584-b098-3b51e54c11b7_en?filename=mdcg_2026-8.pdf",
+      "linkLabel": "MDCG 2026-8 Position Paper 원문 (PDF, December 2026)",
+      "title": "EU MDCG 2026-8, EUDAMED 미구현 기능 시 기기 등록 처리",
+      "desc": "European Commission이 2026-12-22 MDCG 2026-8 Position Paper(December 2026)를 게시했습니다. 법적 구속력은 없습니다. ① 합병·인수로 Basic UDI-DI·UDI-DI를 유지한 채 제조자가 바뀌는 경우 UDI/Device 모듈 이전 기능이 아직 없어(2027년 2분기 예정) 우선 Actor 모듈에 합병·인수를 기록하고, 기능이 열리면 6개월 안에 UDI/Device 모듈에서 이전해야 합니다. 새 Basic UDI-DI·UDI-DI를 부여하면 통상 등록합니다. discard 기능은 합병·인수에 쓰지 않습니다. 관련 notified body 인증서는 Basic UDI-DI가 EUDAMED에 들어간 뒤 가능한 한 빨리 등록합니다. ② 새 UDI-DI를 유발하지 않는 필드 중 수정 불가 항목은 2027년 중 편집 기능이 열리기 전까지 Commission에 database intervention을 요청할 수 있습니다(통상 1개월). discard는 정정에만 씁니다. ③ 안경류(Master UDI-DI 대상)는 기능이 열리기 전까지 EUDAMED에 등록하지 않습니다. IVD 제품은 ①·② 해당 여부만 점검하면 됩니다. (확인일 2026-12-24)",
+      "checklist": [
+        {
+          "text": "합병·인수·제조자 이전 계획이 있는 제품의 Basic UDI-DI·UDI-DI 유지 여부 확인",
+          "done": false
+        },
+        {
+          "text": "해당 시 Actor 모듈에 합병·인수 기록, 2027년 2분기 이전 기능 출시 후 6개월 내 UDI/Device 이전 일정 등록",
+          "done": false
+        },
+        {
+          "text": "수정 불가 필드 오류가 있는 등록 건은 Commission database intervention 요청 여부 검토",
+          "done": false
+        },
+        {
+          "text": "notified body 인증서 등록이 Basic UDI-DI 부재로 막힌 건 확인",
+          "done": false
+        }
+      ],
+      "_status": "신규",
+      "extraLinks": [
+        {
+          "label": "European Commission MDCG guidance 목록 (MDCG 2026-8, December 2026)",
+          "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en",
+          "type": "공식 원문"
+        }
+      ]
+    },
+    {
+      "id": "anvisa-agenda-2026-2027-tema-5-15-cbpf",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "ANVISA",
+      "impact": "중간",
+      "owner": "QA/QC실",
+      "date": "2026-12-18",
+      "dateKind": "공식 공지",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-24",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-atualiza-agenda-regulatoria-e-inclui-23-novos-temas-para-2027",
+      "linkLabel": "ANVISA 공식 공지 (2026-12-18)",
+      "title": "ANVISA Agenda Regulatória 2026-2027, CBPF 절차 개정 tema 5.15 신설",
+      "desc": "ANVISA는 Agenda Regulatória 2026-2027 연간 업데이트(Portaria nº 1.351/2026, 2026-12-10)를 2026-12-18 공식 공지했습니다. 전체 174개 주제, 신규 23개·제외 11개·조정 6개입니다. 의료기기 분야 신규 주제는 tema 5.15 'Revisão dos procedimentos administrativos para concessão de Certificação de Boas Práticas de Fabricação de Dispositivos Médicos'(의료기기 CBPF 부여 행정절차 개정) 1건입니다. 횡단 주제 tema 1.21(제품·기술 전주기 재평가)도 IVD 시판후와 닿을 수 있습니다. Agenda 등재는 규정 개정이 아니며 개정안·의견수렴 일정은 아직 확인이 필요합니다. 현행 CBPF·MDSAP 활용 절차는 그대로 유지하고, consulta pública 공고 시 MDSAP 기반 CBPF의 유효·갱신·유지 조건 변경 여부를 대조하세요. (확인일 2026-12-24)",
+      "checklist": [
+        {
+          "text": "tema 5.15 상세 설명(planilha detalhada)과 우선순위·일정 확인",
+          "done": false
+        },
+        {
+          "text": "브라질 CBPF 보유·예정 제품과 MDSAP 기반 인증 여부 대조",
+          "done": false
+        },
+        {
+          "text": "consulta pública 공고와 마감일 추적",
+          "done": false
+        },
+        {
+          "text": "tema 1.21 전주기 재평가가 IVD 시판후 요건에 닿는지 확인",
+          "done": false
+        },
+        {
+          "text": "현지 등록 보유자(BRH)와 의견 제출 필요 여부 조율",
+          "done": false
+        }
+      ],
+      "_status": "신규",
+      "extraLinks": [
+        {
+          "label": "ANVISA Agenda Regulatória 2026-2027 공식 페이지 (Portaria nº 1.351/2026)",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/regulamentacao/agenda-regulatoria/2026-2027",
+          "type": "공식 원문"
+        }
+      ]
     }
   ],
   "renames": [
