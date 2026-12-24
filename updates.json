@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "issues": [
     {
       "id": "s1",
@@ -894,6 +894,53 @@
         {
           "label": "ANVISA Agenda Regulatória 2026-2027 공식 페이지 (Portaria nº 1.351/2026)",
           "url": "https://www.gov.br/anvisa/pt-br/assuntos/regulamentacao/agenda-regulatoria/2026-2027",
+          "type": "공식 원문"
+        }
+      ]
+    },
+    {
+      "id": "eu-mdcg-2019-9-rev2-sscp-202612",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "EU",
+      "impact": "낮음",
+      "owner": "RA실",
+      "date": "2026-12-24",
+      "dateKind": "공식 페이지 확인",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-25",
+      "done": false,
+      "needCheck": false,
+      "link": "https://health.ec.europa.eu/document/download/5f082b2f-8d51-495c-9ab9-985a9f39ece4_en?filename=md_mdcg_2019_9_sscp_en.pdf",
+      "linkLabel": "MDCG 2019-9 Rev.2 원문 (PDF, December 2026)",
+      "title": "EU MDCG 2019-9 Rev.2 SSCP 가이드 개정 (MDR 전용, IVD SSP와 구분)",
+      "desc": "European Commission MDCG guidance 페이지에 MDCG 2019-9 Rev.2 Summary of safety and clinical performance(December 2026)가 게시됐습니다(확인일 2026-12-25). Rev.2는 guidance section을 대폭 개정·재구성하고, EUDAMED에서 SSCP와 Basic UDI-DI의 연결을 명확히 하며, 제조사 참조번호와 template number를 추가했습니다. 제조사는 시장 출시 전에 SSCP를 Eudamed에 업로드하고, notified body는 Basic UDI-DI별 체크박스로 검증본임을 확인합니다. SSCP 업데이트본은 지체 없이 업로드하되 notified body의 새 검증은 요구되지 않습니다. 법적 구속력은 없습니다. 이 가이드는 MDR Article 32의 이식형·Class III 의료기기 전용이며, IVDR Article 29의 Class C·D IVD용 SSP 템플릿은 MDCG 2022-9 rev.1(April 2024)로 같은 페이지에서 변경 없이 유지되고 있으니 IVD SSP에 이 템플릿을 적용하지 마세요.",
+      "checklist": [
+        {
+          "text": "MDR Article 32 대상(이식형·Class III) 제품 보유 여부 확인",
+          "done": false
+        },
+        {
+          "text": "IVD SSP는 MDCG 2022-9 rev.1 템플릿 유지 여부 확인",
+          "done": false
+        },
+        {
+          "text": "SS(C)P 제조사 업로드 담당과 2027-03-27 업로드 일정 정합 확인",
+          "done": false
+        },
+        {
+          "text": "notified body의 Basic UDI-DI별 검증 확인 방식 협의",
+          "done": false
+        }
+      ],
+      "_status": "신규",
+      "extraLinks": [
+        {
+          "label": "EC MDCG guidance 목록 페이지",
+          "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en",
           "type": "공식 원문"
         }
       ]
