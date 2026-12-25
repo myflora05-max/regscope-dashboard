@@ -995,6 +995,46 @@
         }
       ],
       "_status": "신규"
+    },
+    {
+      "id": "fda-taidoc-procheck-recall-20261222",
+      "products": [
+        "혈당"
+      ],
+      "region": "FDA",
+      "impact": "중간",
+      "owner": "RA실",
+      "date": "2026-12-22",
+      "dateKind": "리콜 공표",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-26",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=Z-0731-2027",
+      "linkLabel": "FDA Enforcement Report Z-0731-2027 (TD-4143은 Z-0732-2027)",
+      "title": "FDA TaiDoc XPER ProCheck 리콜, 510(k) clearance 없이 유통",
+      "desc": "FDA Enforcement Report(2026-12-22 공표, 확인일 2026-12-26)에 따르면 TaiDoc Technology Corporation의 XPER Technology ProCheck Smart Multi-Functional Monitoring System(REF TD-4140, 161대, Z-0731-2027)과 ProCheck Witty Multi-Functional Monitoring System(REF TD-4143, 241대, Z-0732-2027) 총 402대가 FDA 510(k) clearance 없이 미국 Washington·California에 유통돼 Class II 리콜 대상이 됐습니다. 부상 보고는 없습니다. 성능 결함이 아니라 시판 전 clearance 부재가 사유이므로, 다기능 측정기(혈당·케톤·콜레스테롤 등)의 측정항목별 product code와 clearance 범위를 실제 유통 구성·라벨링과 대조하는 것이 핵심 교훈입니다. 자사 미국 유통 제품의 listing·UDI·510(k) 범위 정합성을 점검하세요.",
+      "checklist": [
+        {
+          "text": "자사 미국 유통 제품 listing·UDI와 510(k) clearance 범위 대조",
+          "done": false
+        },
+        {
+          "text": "다기능 측정기 측정항목별 product code·clearance 보유 여부 확인",
+          "done": false
+        },
+        {
+          "text": "미국 고객·유통사 경유 TaiDoc ProCheck 보유 여부 확인",
+          "done": false
+        },
+        {
+          "text": "FDA Enforcement Report Z-0731-2027·Z-0732-2027 원문 보관",
+          "done": false
+        }
+      ],
+      "_status": "신규"
     }
   ],
   "renames": [
