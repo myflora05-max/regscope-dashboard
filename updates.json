@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "issues": [
     {
       "id": "s1",
@@ -268,17 +268,17 @@
       "impact": "높음",
       "owner": "RA실",
       "date": "2026-12-26",
-      "dateKind": "마감",
+      "dateKind": "종료 효력 발생",
       "milestoneDate": "",
       "milestoneLabel": "",
       "linkType": "공식 원문",
-      "linkCheckedAt": "2026-12-16",
+      "linkCheckedAt": "2026-12-26",
       "done": false,
       "needCheck": false,
       "link": "https://www.cdc.gov/locs/php/messages/10-14-2026-laboratory-advisory-covid-emergency-declaration-ended-and-impact-to-emergency-use.html",
       "linkLabel": "CDC Laboratory Advisory 원문",
       "title": "코로나19 검사 EUA 종료, 510(k) clearance 확보",
-      "desc": "EUA 종료(2026-12-26) 전에 510(k)가 제출·심사되어 clearance를 받은 제품은 종료 후에도 유통을 이어갈 수 있습니다. clearance letter와 최종 라벨링 기준으로 registration·listing, UDI·GUDID 정보를 대조하세요.",
+      "desc": "코로나19 IVD EUA 선언 종료가 2026-12-26 효력을 발생했습니다(FDA 공식 페이지, 확인일 2026-12-26). HHS 장관은 2026-06-29 SARS-CoV-2 검출·진단 IVD 등 긴급사용을 정당화하는 상황이 더 이상 없다고 결정했고, 종료일부터 해당 EUA는 효력이 없습니다. 510(k) clearance를 받은 제품은 clearance letter와 최종 라벨링 기준으로 registration·listing, UDI·GUDID 정보를 대조해 유통을 이어가세요.",
       "checklist": [
         {
           "text": "EUA 제품 목록 확인",
@@ -313,7 +313,14 @@
           "done": false
         }
       ],
-      "_status": "기존 유지"
+      "_status": "갱신",
+      "extraLinks": [
+        {
+          "label": "FDA In Vitro Diagnostics EUAs 공식 페이지",
+          "url": "https://www.fda.gov/medical-devices/covid-19-emergency-use-authorizations-medical-devices/in-vitro-diagnostics-euas",
+          "type": "공식 원문"
+        }
+      ]
     },
     {
       "id": "s6",
@@ -944,6 +951,50 @@
           "type": "공식 원문"
         }
       ]
+    },
+    {
+      "id": "anvisa-mdsap-cbpf-qa-20261222",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "ANVISA",
+      "impact": "중간",
+      "owner": "QA/QC실",
+      "date": "2026-12-22",
+      "dateKind": "공식 Q&A 게시",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-26",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-perguntas-e-respostas-sobre-certificacao-de-dispositivos-medicos-pelo-mdsap",
+      "linkLabel": "ANVISA 공식 공지 (2026-12-22)",
+      "title": "ANVISA MDSAP 기반 CBPF 인증 Q&A 게시 (유효기간·갱신·유지)",
+      "desc": "ANVISA는 2026-12-22 MDSAP를 근거로 발급된 의료기기 CBPF(Boas Práticas de Fabricação 인증서)의 유효기간(validade), 갱신(renovação), 유지(manutenção)와 행정 흐름(fluxos administrativos)을 설명하는 Perguntas e Respostas 문서를 게시했다고 공식 공지했습니다(작성 CAUPS/GIPRO/GGFIS, 확인일 2026-12-26). 배경 규정은 RDC nº 497/2021을 개정한 RDC nº 850/2024로, 브라질 MDSAP 활용을 강화한 개정입니다. 공지 본문에서 Q&A 문서 자체의 세부 답변은 확인되지 않아, 공지의 문서 링크로 원문을 확보해 CBPF 갱신 일정과 MDSAP 유지 조건을 대조하세요. Agenda Regulatória tema 5.15(CBPF 절차 개정)와는 별개의 현행 제도 해설입니다.",
+      "checklist": [
+        {
+          "text": "공지 링크에서 Q&A 원문 확보·버전 확인",
+          "done": false
+        },
+        {
+          "text": "MDSAP 기반 CBPF 유효기간·갱신 신청 시점 대조",
+          "done": false
+        },
+        {
+          "text": "CBPF 유지 조건(MDSAP 감사 주기·보고) 확인",
+          "done": false
+        },
+        {
+          "text": "브라질 등록 보유 제품의 CBPF 만료일과 갱신 일정 점검",
+          "done": false
+        },
+        {
+          "text": "현지 등록 보유자(BRH)와 행정 흐름 확인",
+          "done": false
+        }
+      ],
+      "_status": "신규"
     }
   ],
   "renames": [
