@@ -260,69 +260,6 @@
       "_status": "기존 유지"
     },
     {
-      "id": "s5",
-      "products": [
-        "감염병 RDT"
-      ],
-      "region": "FDA",
-      "impact": "높음",
-      "owner": "RA실",
-      "date": "2026-12-26",
-      "dateKind": "종료 효력 발생",
-      "milestoneDate": "",
-      "milestoneLabel": "",
-      "linkType": "공식 원문",
-      "linkCheckedAt": "2026-12-26",
-      "done": false,
-      "needCheck": false,
-      "link": "https://www.cdc.gov/locs/php/messages/10-14-2026-laboratory-advisory-covid-emergency-declaration-ended-and-impact-to-emergency-use.html",
-      "linkLabel": "CDC Laboratory Advisory 원문",
-      "title": "코로나19 검사 EUA 종료, 510(k) clearance 확보",
-      "desc": "코로나19 IVD EUA 선언 종료가 2026-12-26 효력을 발생했습니다(FDA 공식 페이지, 확인일 2026-12-26). HHS 장관은 2026-06-29 SARS-CoV-2 검출·진단 IVD 등 긴급사용을 정당화하는 상황이 더 이상 없다고 결정했고, 종료일부터 해당 EUA는 효력이 없습니다. 510(k) clearance를 받은 제품은 clearance letter와 최종 라벨링 기준으로 registration·listing, UDI·GUDID 정보를 대조해 유통을 이어가세요.",
-      "checklist": [
-        {
-          "text": "EUA 제품 목록 확인",
-          "done": true
-        },
-        {
-          "text": "510(k) 접수 여부 확인",
-          "done": true
-        },
-        {
-          "text": "접수 증빙 보관",
-          "done": true
-        },
-        {
-          "text": "유통 중단 시 재고·고객 안내 계획",
-          "done": true
-        },
-        {
-          "text": "510(k) clearance letter 보관",
-          "done": true
-        },
-        {
-          "text": "최종 라벨링·intended use 대조",
-          "done": false
-        },
-        {
-          "text": "registration·listing, UDI·GUDID 정보 대조",
-          "done": false
-        },
-        {
-          "text": "Part 803·806 보고 체계 전환 확인",
-          "done": false
-        }
-      ],
-      "_status": "갱신",
-      "extraLinks": [
-        {
-          "label": "FDA In Vitro Diagnostics EUAs 공식 페이지",
-          "url": "https://www.fda.gov/medical-devices/covid-19-emergency-use-authorizations-medical-devices/in-vitro-diagnostics-euas",
-          "type": "공식 원문"
-        }
-      ]
-    },
-    {
       "id": "s6",
       "products": [
         "전 제품군"
@@ -1041,6 +978,14 @@
     {
       "from": "EU MDR/IVDR 간소화, 유럽의회 본회의 표결",
       "to": "EU MDR/IVDR 개정안(COM(2025) 1023 final), trilogue 단계"
+    },
+    {
+      "from": "코로나19 검사 EUA 종료, 510(k) clearance 확보",
+      "to": "FDA TaiDoc XPER ProCheck 리콜, 510(k) clearance 없이 유통"
+    },
+    {
+      "from": "코로나19 검사 EUA 종료, 510(k) 접수 마감",
+      "to": "FDA TaiDoc XPER ProCheck 리콜, 510(k) clearance 없이 유통"
     }
   ]
 }
