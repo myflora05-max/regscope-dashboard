@@ -23,7 +23,7 @@
       "desc": "입법 단계: 집행위 발의 COM(2025) 1023 final(2025-12-16), Council general approach 합의(2026-12-08, ST 16416/26), European Parliament 본회의 1차 독회 결정 T10-0433/2026(2026-12-16, 찬성 492·반대 42·기권 104 보도 확인) 후 기관 간 협상을 위해 소관 위원회로 회부됐습니다. 다음 단계는 trilogue이며 최종 발효 시점은 확인 필요입니다. 핵심 쟁점은 5년 정기 재인증 폐지와 고위험 기기 최초 5년 후 1회 재평가 예외, notified body의 대표 기술문서 샘플링·심사 간소화, AI 기기 단일 프레임워크와 사이버보안 요건·cyber incident vigilance 보고(CRA 기한 정합), 공급 중단 보고와 공급 부족 예방 계획입니다. 아직 법이 아니므로 현행 IVDR (EU) 2017/746 요건과 인증 일정은 그대로 유지해야 합니다. (확인일 2026-12-18)",
       "checklist": [
         {
-          "text": "12/15 본회의 토론 쟁점 확인",
+          "text": "trilogue 협상 쟁점과 기관별 입장 변화 추적",
           "done": false
         },
         {
@@ -66,6 +66,9 @@
           "text": "trilogue 개시 일정 확인",
           "done": false
         }
+      ],
+      "checklistRetired": [
+        "12/15 본회의 토론 쟁점 확인"
       ],
       "_status": "갱신",
       "extraLinks": [
@@ -348,7 +351,7 @@
       "impact": "낮음",
       "owner": "RA실",
       "date": "2026-12-14",
-      "dateKind": "시행",
+      "dateKind": "공식 공지",
       "milestoneDate": "",
       "milestoneLabel": "",
       "linkType": "공식 원문",
@@ -424,20 +427,20 @@
       "impact": "높음",
       "owner": "QA/QC실",
       "date": "2026-12-02",
-      "dateKind": "행정예고",
-      "milestoneDate": "2026-12-22",
-      "milestoneLabel": "의견제출 마감",
+      "dateKind": "확정 고시 추적",
+      "milestoneDate": "",
+      "milestoneLabel": "확정 고시 공포 (일정 미정)",
       "linkType": "공식 원문",
       "linkCheckedAt": "2026-12-19",
       "done": false,
       "needCheck": false,
       "link": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44340",
       "linkLabel": "MFDS 공고 제2026-584호 행정예고 원문",
-      "title": "MFDS 체외진단 GMP 기준 개정안 행정예고, 공고 제2026-584호 (의견마감 12/22)",
-      "desc": "식품의약품안전처 공고 제2026-584호(2026-12-02)로 「체외진단의료기기 제조 및 품질관리 기준」(고시 제2025-51호) 일부개정고시안이 행정예고됐습니다. 주요 내용은 세 가지입니다. 첫째, 현장조사 기반 유효 KGMP 또는 MDSAP 적합인정서를 보유한 수탁제조소는 제조의뢰자 변경·추가 시 중복심사를 면제합니다(안 제6조제5항, 제9조제7항). 둘째, 혁신의료기기·긴급도입 필요 제품 등에 대한 우선심사 제도를 신설합니다(안 제7조제12항). 셋째, KGMP 적합성인정 심사 신청 시 MDSAP 심사를 함께 신청해 동시 심사받을 수 있는 근거를 마련합니다(안 제5조제1항, 제7조제10항, 제9조제6항). 아직 확정 고시가 아니며 의견제출 마감은 2026-12-22입니다. (확인일 2026-12-19)",
+      "title": "MFDS 체외진단 GMP 기준 개정안 행정예고, 공고 제2026-584호",
+      "desc": "식품의약품안전처 공고 제2026-584호(2026-12-02)로 「체외진단의료기기 제조 및 품질관리 기준」(고시 제2025-51호) 일부개정고시안이 행정예고됐습니다. 주요 내용은 세 가지입니다. 첫째, 현장조사 기반 유효 KGMP 또는 MDSAP 적합인정서를 보유한 수탁제조소는 제조의뢰자 변경·추가 시 중복심사를 면제합니다(안 제6조제5항, 제9조제7항). 둘째, 혁신의료기기·긴급도입 필요 제품 등에 대한 우선심사 제도를 신설합니다(안 제7조제12항). 셋째, KGMP 적합성인정 심사 신청 시 MDSAP 심사를 함께 신청해 동시 심사받을 수 있는 근거를 마련합니다(안 제5조제1항, 제7조제10항, 제9조제6항). 의견제출 기간은 2026-12-22로 끝났습니다. 확정 고시 여부와 시행일은 확인이 필요합니다. (행정예고 원문 확인일 2026-12-19)",
       "checklist": [
         {
-          "text": "2026-12-22 의견제출 마감 전 의견 제출 필요 여부 결정",
+          "text": "의견 제출 여부 확인 (의견제출 기간 2026-12-22 종료)",
           "done": false
         },
         {
@@ -457,7 +460,10 @@
           "done": false
         }
       ],
-      "_status": "신규"
+      "checklistRetired": [
+        "2026-12-22 의견제출 마감 전 의견 제출 필요 여부 결정"
+      ],
+      "_status": "갱신"
     },
     {
       "id": "anvisa-solicita-indications-20261209",
@@ -515,7 +521,7 @@
       "impact": "높음",
       "owner": "RA실",
       "date": "2026-12-16",
-      "dateKind": "시행",
+      "dateKind": "공식 공지",
       "milestoneDate": "2027-01-01",
       "milestoneLabel": "2027 수수료 적용",
       "linkType": "공식 원문",
@@ -562,7 +568,7 @@
       "impact": "높음",
       "owner": "RA실",
       "date": "2026-09-25",
-      "dateKind": "마감",
+      "dateKind": "공식 공지",
       "milestoneDate": "2026-12-31",
       "milestoneLabel": "구판 서식 사용 종료",
       "linkType": "공식 원문",
@@ -639,7 +645,7 @@
       "impact": "높음",
       "owner": "RA실",
       "date": "2026-12-07",
-      "dateKind": "시행",
+      "dateKind": "공식 공지",
       "milestoneDate": "2027-04-01",
       "milestoneLabel": "FSCA 4.0 의무 사용",
       "linkType": "공식 원문",
@@ -980,12 +986,20 @@
       "to": "EU MDR/IVDR 개정안(COM(2025) 1023 final), trilogue 단계"
     },
     {
-      "from": "코로나19 검사 EUA 종료, 510(k) clearance 확보",
-      "to": "FDA TaiDoc XPER ProCheck 리콜, 510(k) clearance 없이 유통"
+      "from": "MFDS 체외진단 GMP 기준 개정안 행정예고, 공고 제2026-584호 (의견마감 12/22)",
+      "to": "MFDS 체외진단 GMP 기준 개정안 행정예고, 공고 제2026-584호"
     },
     {
-      "from": "코로나19 검사 EUA 종료, 510(k) 접수 마감",
-      "to": "FDA TaiDoc XPER ProCheck 리콜, 510(k) clearance 없이 유통"
+      "from": "ANVISA 카바페넴 내성 표현형 IVD Class III 재분류",
+      "to": "ANVISA 카바페넴 내성 표현형 IVD, Class III 재분류 신청 마감"
+    },
+    {
+      "from": "WHO PQ Ebola Virus Nucleic Acid Detection Kit Emergency Use Listing 등재",
+      "to": "WHO Ebola IVD Emergency Use Listing 신규 등재"
     }
+  ],
+  "deletes": [
+    "코로나19 검사 EUA 종료, 510(k) clearance 확보",
+    "코로나19 검사 EUA 종료, 510(k) 접수 마감"
   ]
 }
