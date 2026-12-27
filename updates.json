@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-28",
   "issues": [
     {
       "id": "s1",
@@ -974,6 +974,51 @@
         },
         {
           "text": "FDA Enforcement Report Z-0731-2027·Z-0732-2027 원문 보관",
+          "done": false
+        }
+      ],
+      "_status": "신규"
+    },
+    {
+      "id": "anvisa-samd-qa-v2-20261224",
+      "products": [
+        "혈당",
+        "CGM"
+      ],
+      "region": "ANVISA",
+      "impact": "낮음",
+      "owner": "RA실",
+      "date": "2026-12-24",
+      "dateKind": "공식 Q&A 게시",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-28",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-publica-nova-versao-de-perguntas-e-respostas-sobre-software-como-dispositivo-medico",
+      "linkLabel": "ANVISA 공식 공지 (2026-12-24)",
+      "title": "ANVISA SaMD Q&A 제2판 게시, RDC nº 657/2022 안내 갱신",
+      "desc": "ANVISA는 2026-12-24 'Perguntas e Respostas – Regularização de software como dispositivo médico (SaMD)' 제2판을 게시했습니다(공식 공지 확인일 2026-12-28). 2022년판을 대체하며 RDC nº 657/2022 안내를 제품 분류(enquadramento)부터 tecnovigilância까지 9개 섹션으로 재편했고, 폐지된 RDC nº 185/2001 인용을 RDC nº 751/2022로 교체했습니다. AI·LLM·RAG 소프트웨어 분류, 계산 투명성 원칙, 구성 가능 소프트웨어는 최고위험 구성 기준, wearables·PACS·telemedicina·in-house 개발 한계가 추가·심화됐습니다. 법적 구속력이 없는 안내 문서로 기술 요건을 확대·축소하지 않습니다. IVD 자체 등록(RDC nº 830/2023)이 아니라 의료기기 소프트웨어 안내이므로, 브라질 혈당·CGM 연계 소프트웨어가 있을 때만 적용 경계를 확인하세요. Q&A 원문 세부 답변은 공지 본문에서 미확인입니다.",
+      "checklist": [
+        {
+          "text": "공지 링크에서 Q&A 제2판 원문 확보·버전 확인",
+          "done": false
+        },
+        {
+          "text": "브라질 혈당·CGM 연계 소프트웨어 보유·등록 현황 확인",
+          "done": false
+        },
+        {
+          "text": "RDC nº 657/2022(SaMD)와 RDC nº 830/2023(IVD) 적용 경계 확인",
+          "done": false
+        },
+        {
+          "text": "AI·계산 기능이 있으면 분류·투명성 원칙 대조",
+          "done": false
+        },
+        {
+          "text": "현지 등록 보유자(BRH)와 적용 여부 조율",
           "done": false
         }
       ],
