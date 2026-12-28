@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "issues": [
     {
       "id": "s1",
@@ -416,7 +416,7 @@
           "done": false
         }
       ],
-      "_status": "신규"
+      "_status": "기존 유지"
     },
     {
       "id": "mfds-ivd-gmp-2026-584",
@@ -503,7 +503,7 @@
           "done": false
         }
       ],
-      "_status": "신규",
+      "_status": "기존 유지",
       "extraLinks": [
         {
           "label": "ANVISA 사용목적 작성 지침 Orientação Versão 1 (2026-12-08, PDF)",
@@ -748,7 +748,7 @@
           "done": false
         }
       ],
-      "_status": "신규"
+      "_status": "기존 유지"
     },
     {
       "id": "eu-mdcg-2026-8-eudamed-20261222",
@@ -788,7 +788,7 @@
           "done": false
         }
       ],
-      "_status": "신규",
+      "_status": "기존 유지",
       "extraLinks": [
         {
           "label": "European Commission MDCG guidance 목록 (MDCG 2026-8, December 2026)",
@@ -839,7 +839,7 @@
           "done": false
         }
       ],
-      "_status": "신규",
+      "_status": "기존 유지",
       "extraLinks": [
         {
           "label": "ANVISA Agenda Regulatória 2026-2027 공식 페이지 (Portaria nº 1.351/2026)",
@@ -886,7 +886,7 @@
           "done": false
         }
       ],
-      "_status": "신규",
+      "_status": "기존 유지",
       "extraLinks": [
         {
           "label": "EC MDCG guidance 목록 페이지",
@@ -937,7 +937,7 @@
           "done": false
         }
       ],
-      "_status": "신규"
+      "_status": "기존 유지"
     },
     {
       "id": "fda-taidoc-procheck-recall-20261222",
@@ -977,7 +977,7 @@
           "done": false
         }
       ],
-      "_status": "신규"
+      "_status": "기존 유지"
     },
     {
       "id": "anvisa-samd-qa-v2-20261224",
@@ -1019,6 +1019,93 @@
         },
         {
           "text": "현지 등록 보유자(BRH)와 적용 여부 조율",
+          "done": false
+        }
+      ],
+      "_status": "기존 유지"
+    },
+    {
+      "id": "mfds-high-risk-ivd-guideline-rev4-20261223",
+      "products": [
+        "감염병 RDT"
+      ],
+      "region": "MFDS",
+      "impact": "중간",
+      "owner": "RA실",
+      "date": "2026-12-23",
+      "dateKind": "가이드라인 개정 게시",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-29",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.nifds.go.kr/brd/m_15/view.do?seq=13372",
+      "linkLabel": "식품의약품안전평가원 공식 안내 (4차 개정)",
+      "title": "MFDS 고위험성감염체 체외진단시약 성능평가 가이드라인 4차 개정, 헌혈자 선별 매독·말라리아 요건 추가",
+      "desc": "MFDS 지침서·안내서 목록에 2026-12-23 등록됐고, 식품의약품안전평가원 공식 안내에서 4차 개정임을 확인했습니다(확인일 2026-12-29). 이번 개정에는 헌혈자 선별 매독, 말라리아 검사시약의 임상적 성능 요건 등이 추가됐습니다. 고위험성 감염체 진단시약 허가심사 시 요구되는 성능평가 자료 요건을 설명하는 민원인 안내서이므로, Syphilis·Malaria RDT와 HIV/HBsAg/HCV 등 감염병 RDT의 국내 허가·변경 자료가 새 임상적 성능 요건과 정합한지 원문 첨부파일로 대조해야 합니다. 등록번호·고시일 등 상세 메타데이터와 첨부 원문의 세부 기준은 확인 필요입니다.",
+      "checklist": [
+        {
+          "text": "가이드라인 4차 개정 첨부 원문(PDF) 확보·등록번호 확인",
+          "done": false
+        },
+        {
+          "text": "헌혈자 선별 매독·말라리아 임상적 성능 요건과 자사 Syphilis·Malaria 제품 자료 대조",
+          "done": false
+        },
+        {
+          "text": "HIV/HBsAg/HCV 등 고위험성감염체 제품 허가·변경 심사 자료 영향 확인",
+          "done": false
+        },
+        {
+          "text": "임상적 성능시험 계획·검체 수·판정 기준 갭 분석",
+          "done": false
+        }
+      ],
+      "_status": "신규",
+      "extraLinks": [
+        {
+          "label": "MFDS 지침서·안내서 목록 (2026-12-23 등록)",
+          "url": "https://www.mfds.go.kr/law/board/list.do?menuKey=29&brdId=data0011",
+          "type": "공식 원문"
+        }
+      ]
+    },
+    {
+      "id": "mfds-operator-recall-guideline-20261224",
+      "products": [
+        "전 제품군"
+      ],
+      "region": "MFDS",
+      "impact": "중간",
+      "owner": "QA/QC실",
+      "date": "2026-12-24",
+      "dateKind": "가이드라인 개정 게시",
+      "milestoneDate": "",
+      "milestoneLabel": "",
+      "linkType": "공식 원문",
+      "linkCheckedAt": "2026-12-29",
+      "done": false,
+      "needCheck": true,
+      "link": "https://www.mfds.go.kr/law/board/list.do?menuKey=29&brdId=data0011",
+      "linkLabel": "MFDS 지침서·안내서 목록 (2026-12-24 등록)",
+      "title": "MFDS 의료기기 영업자 회수 보고 가이드라인 개정 게시 (2026-12-24)",
+      "desc": "MFDS 지침서·안내서 목록에 '의료기기 영업자 회수 보고 가이드라인'이 2026-12-24 등록된 것을 공식 목록에서 확인했습니다(확인일 2026-12-29). 특정 제품 회수 공고가 아니라 영업자 회수 보고 절차 안내의 개정 게시로 보이며, 개정 차수·등록번호와 회수 대상·수량 판단 등 세부 변경 내용은 첨부 원문 확인이 필요합니다. 혈당 등 전 제품군의 국내 회수 SOP·보고 서식·단계별 점검표가 개정 안내서와 정합한지 대조하세요.",
+      "checklist": [
+        {
+          "text": "개정 가이드라인 첨부 원문 확보·등록번호·개정 차수 확인",
+          "done": false
+        },
+        {
+          "text": "회수 대상·회수 수량 판단 기준 변경 여부 확인",
+          "done": false
+        },
+        {
+          "text": "국내 회수 SOP·보고 서식·단계별 점검표와 대조",
+          "done": false
+        },
+        {
+          "text": "진행 중 회수 건이 있으면 개정 안내서 적용 여부 확인",
           "done": false
         }
       ],
