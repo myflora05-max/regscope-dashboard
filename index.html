@@ -71,6 +71,28 @@
     box-shadow:0 12px 32px rgba(99,102,241,.30);transition:transform .15s,background .15s,box-shadow .15s}
   .btn-report:hover{transform:translateY(-2px);background:rgba(99,102,241,.36);box-shadow:0 16px 38px rgba(99,102,241,.42)}
 
+
+  /* ---------- 마감 임박 스트립 ---------- */
+  .deadline-strip{display:flex;align-items:center;gap:10px;margin:2px 0 18px;padding:12px 14px;
+    border:1px solid rgba(251,191,36,.45);border-radius:16px;
+    background:linear-gradient(92deg,rgba(251,191,36,.13),rgba(244,63,94,.08));
+    backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:thin}
+  .deadline-strip[hidden]{display:none}
+  .deadline-strip .ds-label{flex:none;font-size:13px;font-weight:900;color:#fcd34d;white-space:nowrap}
+  .deadline-strip .ds-items{display:flex;gap:8px;align-items:center}
+  .deadline-strip .ds-item{flex:none;display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(7,11,29,.45);color:#e0e7ff;
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;
+    transition:transform .15s,border-color .15s,background .15s}
+  .deadline-strip .ds-item:hover{transform:translateY(-1px);border-color:rgba(251,191,36,.7)}
+  .deadline-strip .ds-dday{font-weight:900;color:#fcd34d}
+  .deadline-strip .ds-item.urgent{border-color:rgba(244,63,94,.75);
+    background:linear-gradient(92deg,rgba(244,63,94,.30),rgba(251,146,60,.22));color:#fff}
+  .deadline-strip .ds-item.urgent .ds-dday{color:#fff}
+  .deadline-strip .ds-date{color:var(--muted);font-weight:600}
+  .deadline-strip .ds-item.urgent .ds-date{color:#ffe4e6}
+  .card.flash{outline:3px solid rgba(251,191,36,.9);outline-offset:3px}
+
   /* ---------- stats ---------- */
   .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:8px 0 22px}
   .stat{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);
@@ -585,6 +607,8 @@
       </div>
     </div>
   </header>
+
+  <section class="deadline-strip" id="deadlineStrip" aria-label="30일 이내 마감 임박" hidden></section>
 
   <section class="stats" id="stats" aria-label="요약 통계"></section>
 
@@ -1147,6 +1171,47 @@
     };
   }
 
+
+  function renderDeadlineStrip(){
+    var el = document.getElementById("deadlineStrip");
+    if (!el) return;
+    var items = issues.filter(function(i){
+      if (!i || i.done || !i.milestoneDate) return false;
+      var d = dayDiff(i.milestoneDate);
+      return d >= 0 && d <= 30;
+    }).sort(function(a,b){
+      return a.milestoneDate.localeCompare(b.milestoneDate) ||
+        (IMPACT_RANK[a.impact] - IMPACT_RANK[b.impact]);
+    });
+    if (!items.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="ds-label">⏰ 마감 임박 ' + items.length + '건</span>' +
+      '<span class="ds-items">' + items.map(function(i){
+        var d = dayDiff(i.milestoneDate);
+        var label = i.milestoneLabel || i.title;
+        return '<button type="button" class="ds-item' + (d <= 7 ? " urgent" : "") +
+          '" data-deadline-id="' + esc(i.id) + '" title="' + esc(i.title) + '">' +
+          '<span class="ds-dday">' + (d === 0 ? "D-DAY" : "D-" + d) + '</span>' +
+          '<span>' + esc(label) + '</span>' +
+          '<span class="ds-date">' + esc(String(i.milestoneDate).replace(/-/g,".")) + '</span></button>';
+      }).join("") + '</span>';
+    Array.prototype.forEach.call(el.querySelectorAll("[data-deadline-id]"), function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-deadline-id");
+        filter = "ALL"; productFilter = "ALL"; query = ""; statFilter = null; viewMode = "card";
+        var search = document.getElementById("search");
+        if (search) search.value = "";
+        render();
+        var card = document.querySelector('.card[data-id="' + id.replace(/"/g,'\\"') + '"]');
+        if (card) {
+          card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          card.classList.add("flash");
+          setTimeout(function(){ card.classList.remove("flash"); }, 1800);
+        }
+      });
+    });
+  }
+
   function renderStats(){
     var total = issues.length;
     var active = issues.filter(function(i){ return !i.done; }).length;
@@ -1668,7 +1733,7 @@
     });
   }
 
-  function render(){ renderStats(); renderTimeline(); renderStatFilterBar(); renderChips(); renderProductChips(); renderGrid(); renderCalendar(); }
+  function render(){ renderDeadlineStrip(); renderStats(); renderTimeline(); renderStatFilterBar(); renderChips(); renderProductChips(); renderGrid(); renderCalendar(); }
 
   var toastTimer, toastUndoFn = null;
   function toast(msg, undoFn){
