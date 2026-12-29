@@ -570,6 +570,7 @@
       </div>
       <div class="hero-btns">
         <button class="btn-report" type="button" id="reportBtn">📋 주간 모니터링 리포트 생성</button>
+        <button class="btn-report" type="button" id="weeklyHtmlBtn">⬇ 주간 리포트 HTML 다운로드</button>
         <button class="btn-report" type="button" id="docBtn">🖨 기안 및 보고서 출력</button>
         <button class="btn-primary" type="button" id="addBtn">＋ 새 이슈 추가</button>
         <div class="data-menu-wrap">
@@ -758,10 +759,11 @@
 <div class="modal-back" id="reportModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
     <h2 id="reportTitle">주간 모니터링 리포트</h2>
-    <p class="hint">진행 중 이슈를 임박한 미래 → 지난 날짜 미완료 순으로 Fact / Interpretation / Recommendation 구조로 정리했어요. 복사해서 보고서나 메일에 붙여넣고 다듬으면 됩니다.</p>
+    <p class="hint">진행 중 이슈를 임박한 미래 → 지난 날짜 미완료 순으로 Fact / Interpretation / Recommendation 구조로 정리했어요. 복사해서 보고서나 메일에 붙여넣거나, 시각화 HTML 파일로 내려받아 차트·표로 읽으면 됩니다.</p>
     <textarea id="reportText" readonly aria-label="생성된 주간 모니터링 리포트"></textarea>
     <div class="modal-actions">
       <button class="btn-primary" type="button" id="copyReportBtn">📋 리포트 복사하기</button>
+      <button class="btn-primary" type="button" id="downloadHtmlReportBtn">⬇ 시각화 HTML 다운로드</button>
       <button class="btn-ghost" type="button" id="downloadReportBtn">.txt 다운로드</button>
       <button class="btn-ghost" type="button" id="closeReportBtn">닫기</button>
     </div>
@@ -2061,6 +2063,7 @@
       }).filter(function(t){ return t; });
     }
     return { title:String(raw.title).trim(), fields:fields, checklistTexts:checklistTexts,
+      status:["신규","갱신","기존 유지"].indexOf(raw._status) !== -1 ? raw._status : "",
       checklistRetired:Array.isArray(raw.checklistRetired) ? raw.checklistRetired : [] };
   }
 
@@ -2127,6 +2130,7 @@
             .map(function(t){ return { text:t, done:false }; })
         };
         Object.keys(item.fields).forEach(function(k){ card[k] = item.fields[k]; });
+        if (item.status) card._status = item.status;
         ensureMfds83Class1Item(card);
         issues.unshift(card);
         added++;
@@ -2144,6 +2148,7 @@
           changed = true;
         }
       });
+      if (item.status) existing._status = item.status;
       if (item.checklistTexts) {
         if (!Array.isArray(existing.checklist)) existing.checklist = [];
         /* 끝난 항목 정리: 사용자가 이미 체크한 항목은 기록으로 남긴다 */
@@ -2198,6 +2203,235 @@
       }).catch(function(){ tryNext(idx + 1); });
     }
     tryNext(0);
+  }
+
+  /* ---------- 주간 모니터링 리포트 HTML 다운로드 (시각화) ----------
+     현재 대시보드 카드 전체를 기준으로, 외부 파일 없이 열리는
+     단일 HTML 리포트를 만들어 내려받는다. 체크리스트 등 내부 대응
+     내용은 넣지 않고 공개 카드 정보만 사용한다. */
+  function reportDateAdd(dateStr, days){
+    var d = new Date(dateStr + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+      "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function buildWeeklyHtmlReport(){
+    var ref = todayStr;
+    var weekStart = reportDateAdd(ref, -6);
+    var all = issues.slice();
+    var active = all.filter(function(i){ return !i.done; });
+    function inWeek(v){ return !!v && v >= weekStart && v <= ref; }
+    function recentReason(i){
+      var r = [];
+      if (i._status === "신규") r.push("신규");
+      if (i._status === "갱신") r.push("갱신");
+      if (inWeek(i.date)) r.push("최근 날짜");
+      if (inWeek(i.linkCheckedAt)) r.push("최근 확인");
+      return r;
+    }
+    var recent = all.filter(function(i){ return recentReason(i).length; })
+      .sort(function(a, b){
+        return String(b.linkCheckedAt || b.date).localeCompare(String(a.linkCheckedAt || a.date));
+      });
+    var newCnt = all.filter(function(i){ return i._status === "신규"; }).length;
+    var updCnt = all.filter(function(i){ return i._status === "갱신"; }).length;
+    var highCnt = active.filter(function(i){ return i.impact === "높음"; }).length;
+    var upcoming = active.filter(function(i){ return dayDiff(effDate(i)) >= 0; })
+      .sort(function(a, b){ return dayDiff(effDate(a)) - dayDiff(effDate(b)); });
+    var due30 = upcoming.filter(function(i){ return dayDiff(effDate(i)) <= 30; });
+
+    function countBy(list, keyFn){
+      var m = {}, order = [];
+      list.forEach(function(i){
+        var ks = keyFn(i);
+        (Array.isArray(ks) ? ks : [ks]).forEach(function(k){
+          if (!k) return;
+          if (!(k in m)) { m[k] = 0; order.push(k); }
+          m[k]++;
+        });
+      });
+      return order.map(function(k){ return { label:k, count:m[k] }; })
+        .sort(function(a, b){ return b.count - a.count; });
+    }
+    function barChart(rows, colorFn, total){
+      var max = rows.reduce(function(m, r){ return Math.max(m, r.count); }, 0) || 1;
+      return '<div class="bars">' + rows.map(function(r){
+        var pct = total ? Math.round(r.count / total * 100) : 0;
+        return '<div class="bar-row"><span class="bar-label">' + esc(r.label) + '</span>' +
+          '<span class="bar-track"><span class="bar-fill" style="width:' +
+          Math.max(4, Math.round(r.count / max * 100)) + '%;background:' + colorFn(r.label) +
+          '"></span></span><span class="bar-val">' + r.count + '건 · ' + pct + '%</span></div>';
+      }).join("") + '</div>';
+    }
+    var regionRows = countBy(all, function(i){ return REGION_LABEL[i.region] || i.region; });
+    var impactRows = ["높음", "중간", "낮음"].map(function(k){
+      return { label:k, count:all.filter(function(i){ return i.impact === k; }).length };
+    });
+    var IMPACT_COLOR = { "높음":"#e11d48", "중간":"#d97706", "낮음":"#0284c7" };
+    /* 영향도 도넛 (SVG) */
+    var donut = (function(){
+      var total = all.length || 1, acc = 0, segs = "";
+      impactRows.forEach(function(r){
+        if (!r.count) return;
+        var frac = r.count / total, a0 = acc * 360 - 90, a1 = (acc + frac) * 360 - 90;
+        acc += frac;
+        function pt(a){ var rad = a * Math.PI / 180;
+          return (90 + 70 * Math.cos(rad)).toFixed(1) + "," + (90 + 70 * Math.sin(rad)).toFixed(1); }
+        segs += '<path d="M' + pt(a0) + ' A70,70 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + pt(a1) +
+          '" fill="none" stroke="' + IMPACT_COLOR[r.label] + '" stroke-width="30"><title>' +
+          esc(r.label) + ' ' + r.count + '건</title></path>';
+      });
+      var legend = impactRows.map(function(r){
+        return '<span class="legend"><i style="background:' + IMPACT_COLOR[r.label] + '"></i>' +
+          esc(r.label) + ' ' + r.count + '건 (' +
+          (all.length ? Math.round(r.count / all.length * 100) : 0) + '%)</span>';
+      }).join("");
+      return '<div class="donut-wrap"><svg viewBox="0 0 180 180" width="180" height="180" role="img" ' +
+        'aria-label="영향도 분포">' + segs +
+        '<text x="90" y="86" text-anchor="middle" class="donut-num">' + all.length + '건</text>' +
+        '<text x="90" y="106" text-anchor="middle" class="donut-sub">전체 카드</text></svg>' +
+        '<div class="legends">' + legend + '</div></div>';
+    })();
+    var productRows = countBy(all, function(i){
+      return Array.isArray(i.products) && i.products.length ? i.products : ["전 제품군"];
+    });
+    /* 최근 7일 일자별 (날짜 또는 확인일 기준) */
+    var dayRows = [];
+    for (var di = 0; di < 7; di++) {
+      var ds = reportDateAdd(weekStart, di);
+      dayRows.push({ label:ds.slice(5).replace("-", "/"),
+        count:all.filter(function(i){ return i.date === ds || i.linkCheckedAt === ds; }).length });
+    }
+    var dayMax = dayRows.reduce(function(m, r){ return Math.max(m, r.count); }, 0) || 1;
+    var dayChart = '<div class="cols">' + dayRows.map(function(r){
+      return '<div class="col"><span class="col-val">' + r.count + '</span>' +
+        '<span class="col-bar" style="height:' + Math.max(3, Math.round(r.count / dayMax * 110)) +
+        'px"></span><span class="col-label">' + esc(r.label) + '</span></div>';
+    }).join("") + '</div>';
+    /* 마감 타임라인: D-day 막대 (90일 상한) */
+    var timeline = upcoming.length ? '<div class="bars">' + upcoming.map(function(i){
+      var d = dayDiff(effDate(i));
+      var color = d <= 7 ? "#e11d48" : d <= 30 ? "#d97706" : "#0284c7";
+      return '<div class="bar-row tl"><span class="bar-label">' + esc(fmtDate(effDate(i)).replace(/ \(.\)$/, "")) +
+        '<br /><b>' + esc(ddayText(i)) + '</b></span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' +
+        Math.max(3, Math.round(Math.min(d, 90) / 90 * 100)) + '%;background:' + color + '"></span></span>' +
+        '<span class="tl-title">' + esc(i.title) +
+        (i.milestoneLabel ? ' <small>(' + esc(i.milestoneLabel) + ')</small>' : '') + '</span></div>';
+    }).join("") + '</div>' : '<p class="empty">다가오는 마감이 없습니다.</p>';
+
+    function badge(text, cls){ return '<span class="badge ' + cls + '">' + esc(text) + '</span>'; }
+    function impactBadge(i){
+      return badge("영향도 " + i.impact, i.impact === "높음" ? "b-high" : i.impact === "중간" ? "b-mid" : "b-low");
+    }
+    function cardHtml(i){
+      var link = safeLink(i);
+      var reasons = recentReason(i).map(function(r){
+        return badge(r, r === "신규" ? "b-new" : r === "갱신" ? "b-upd" : "b-soft");
+      }).join(" ");
+      return '<article class="card"><div class="card-head">' +
+        badge(REGION_LABEL[i.region] || i.region, "b-region") + impactBadge(i) + reasons +
+        (i.needCheck ? badge("확인 필요", "b-check") : "") + '</div>' +
+        '<h3>' + esc(i.title) + '</h3>' +
+        '<p class="meta">' + esc(dateKindLabel(i)) + ' ' + esc(fmtDate(i.date)) +
+        (i.milestoneDate ? ' · 다음 마일스톤' + (i.milestoneLabel ? '(' + esc(i.milestoneLabel) + ')' : '') +
+          ' ' + esc(fmtDate(i.milestoneDate)) : '') +
+        ' · ' + esc(ddayText(i)) + ' · 담당 ' + esc(i.owner || "-") + ' · 제품군 ' +
+        esc(Array.isArray(i.products) && i.products.length ? i.products.join("·") : "전 제품군") + '</p>' +
+        '<p class="desc">' + esc(i.desc || "") + '</p>' +
+        (link ? '<p class="src">근거: <a href="' + esc(link) + '" target="_blank" rel="noopener">' +
+          esc(i.linkLabel || link) + '</a>' +
+          (i.linkCheckedAt ? ' (확인일 ' + esc(String(i.linkCheckedAt).replace(/-/g, ".")) + ')' : '') + '</p>'
+          : '<p class="src">근거: 원문 확인 필요</p>') + '</article>';
+    }
+    var allRows = all.slice().sort(priorityCmp).map(function(i, idx){
+      var link = safeLink(i);
+      return '<tr><td>' + (idx + 1) + '</td><td>' + esc(REGION_LABEL[i.region] || i.region) +
+        '</td><td class="t-title">' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' +
+        esc(i.title) + '</a>' : esc(i.title)) + '</td><td>' + esc(i.impact) + '</td><td>' +
+        esc(fmtDate(i.date).replace(/ \(.\)$/, "")) + '<br /><small>' + esc(dateKindLabel(i)) + '</small></td><td>' +
+        esc(fmtDate(effDate(i)).replace(/ \(.\)$/, "")) + '<br /><small>' + esc(ddayText(i)) + '</small></td><td>' +
+        esc(i.owner || "-") + '</td></tr>';
+    }).join("");
+
+    var css = [
+      "*{box-sizing:border-box}body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:#f4f6fb;color:#17203a;line-height:1.55}",
+      ".wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}",
+      "header{background:linear-gradient(120deg,#0b1026,#1e2a5a);color:#fff;border-radius:20px;padding:30px 32px}",
+      "header .kicker{font-size:12px;letter-spacing:.18em;color:#9db4ff;font-weight:700}",
+      "header h1{margin:8px 0 6px;font-size:32px;line-height:1.2}header p{margin:0;color:#c7d2f5}",
+      ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}",
+      ".kpi{background:#fff;border:1px solid #e2e8f5;border-radius:16px;padding:18px}.kpi b{font-size:30px;display:block}.kpi span{color:#5b6b8c;font-size:13px;font-weight:600}",
+      "section{background:#fff;border:1px solid #e2e8f5;border-radius:18px;padding:24px 26px;margin:18px 0}",
+      "section h2{margin:0 0 4px;font-size:21px}section .sub{color:#5b6b8c;margin:0 0 18px;font-size:14px}",
+      ".grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}",
+      ".bars{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:12px;align-items:center;font-size:14px}",
+      ".bar-row.tl{grid-template-columns:118px 1fr 1.4fr}.bar-label{font-weight:700;color:#33415e}.bar-val{color:#5b6b8c;font-weight:600}",
+      ".bar-track{background:#e8edf7;border-radius:999px;height:16px;overflow:hidden}.bar-fill{display:block;height:100%;border-radius:999px}",
+      ".tl-title{font-size:14px}.tl-title small{color:#5b6b8c}",
+      ".donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.donut-num{font-size:26px;font-weight:800;fill:#17203a}.donut-sub{font-size:12px;fill:#5b6b8c}",
+      ".legends{display:grid;gap:8px}.legend{font-weight:600;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}",
+      ".cols{display:flex;align-items:flex-end;gap:14px;height:160px;padding-top:8px}.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}",
+      ".col-bar{width:70%;max-width:54px;background:linear-gradient(180deg,#38bdf8,#6366f1);border-radius:8px 8px 0 0;display:block}",
+      ".col-val{font-weight:800}.col-label{color:#5b6b8c;font-size:12px;font-weight:600}",
+      ".card{border:1px solid #e2e8f5;border-radius:14px;padding:18px 20px;margin:14px 0}.card h3{margin:10px 0 6px;font-size:17px}",
+      ".badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px;background:#eef2ff;color:#3730a3}",
+      ".b-high{background:#ffe4e6;color:#be123c}.b-mid{background:#fef3c7;color:#92400e}.b-low{background:#e0f2fe;color:#075985}",
+      ".b-new{background:#dcfce7;color:#166534}.b-upd{background:#fae8ff;color:#86198f}.b-soft{background:#f1f5f9;color:#475569}.b-check{background:#ffedd5;color:#9a3412}",
+      ".meta{color:#5b6b8c;font-size:13px;margin:0 0 8px}.desc{margin:0 0 10px}.src{margin:0;font-size:13px;color:#5b6b8c}a{color:#2563eb}",
+      "table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid #e2e8f5;padding:9px 8px;text-align:left;vertical-align:top}",
+      "th{background:#f4f6fb}.t-title{font-weight:600;min-width:260px}small{color:#5b6b8c}.empty{color:#5b6b8c}",
+      "footer{color:#5b6b8c;font-size:13px;text-align:center;margin-top:26px}",
+      "@media print{body{background:#fff}.wrap{padding:0}section,.kpi{break-inside:avoid}}"
+    ].join("\n");
+
+    return '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8" />' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
+      '<title>규제 모니터링 주간 리포트 ' + esc(ref) + '</title><style>' + css + '</style></head><body>' +
+      '<div class="wrap"><header><span class="kicker">REGULATORY INTELLIGENCE · IVD</span>' +
+      '<h1>규제 모니터링 주간 리포트</h1><p>' + esc(fmtDate(weekStart)) + ' ~ ' + esc(fmtDate(ref)) +
+      ' · 전체 카드 ' + all.length + '건 기준 · 대시보드에서 생성한 HTML 파일입니다.</p></header>' +
+      '<div class="kpis">' +
+      '<div class="kpi"><b>' + all.length + '건</b><span>전체 카드</span></div>' +
+      '<div class="kpi"><b>' + recent.length + '건</b><span>최근 1주 신규·갱신·확인</span></div>' +
+      '<div class="kpi"><b>' + newCnt + ' / ' + updCnt + '</b><span>신규 / 갱신</span></div>' +
+      '<div class="kpi"><b>' + highCnt + '건</b><span>영향도 높음 (진행 중)</span></div>' +
+      '<div class="kpi"><b>' + due30.length + '건</b><span>30일 내 마감·일정</span></div></div>' +
+      '<section><h2>한눈에 보기</h2><p class="sub">관할·영향도·제품군 분포와 최근 7일 흐름입니다.</p>' +
+      '<div class="grid2"><div><h3>관할별 분포</h3>' +
+      barChart(regionRows, function(label){
+        var key = Object.keys(REGION_LABEL).filter(function(k){ return REGION_LABEL[k] === label; })[0];
+        return REGION_COLOR[key] || "#6366f1";
+      }, all.length) + '</div>' +
+      '<div><h3>영향도 분포</h3>' + donut + '</div>' +
+      '<div><h3>제품군별 분포</h3>' +
+      barChart(productRows, function(label){ return PRODUCT_COLOR[label] || "#818cf8"; }, all.length) +
+      '<p class="sub">제품군은 한 카드에 여러 개 붙을 수 있어 합계가 전체 건수와 다를 수 있습니다.</p></div>' +
+      '<div><h3>최근 7일 일자별 건수</h3>' + dayChart +
+      '<p class="sub">카드 날짜 또는 원문 확인일이 해당 날짜인 건수입니다.</p></div></div></section>' +
+      '<section><h2>마감 임박 · 다가오는 일정</h2><p class="sub">오늘 이후 일정 ' + upcoming.length +
+      '건, 막대는 D-day(90일 상한)입니다. 빨강 7일 이내, 주황 30일 이내.</p>' + timeline + '</section>' +
+      '<section><h2>최근 1주 신규·갱신·확인 (' + recent.length + '건)</h2>' +
+      '<p class="sub">' + esc(fmtDate(weekStart)) + ' ~ ' + esc(fmtDate(ref)) +
+      ' 사이 날짜·확인일이 있거나 신규·갱신으로 표시된 카드입니다.</p>' +
+      (recent.length ? recent.map(cardHtml).join("") : '<p class="empty">최근 1주 해당 카드가 없습니다.</p>') +
+      '</section>' +
+      '<section><h2>전체 카드 목록 (' + all.length + '건)</h2>' +
+      '<p class="sub">임박한 일정 순입니다. 제목을 누르면 근거 원문이 열립니다.</p>' +
+      '<table><thead><tr><th>#</th><th>관할</th><th>제목</th><th>영향도</th><th>기준 날짜</th>' +
+      '<th>다음 일정</th><th>담당</th></tr></thead><tbody>' + allRows + '</tbody></table></section>' +
+      '<footer>규제 모니터링 대시보드 주간 리포트 · 만든 사람: 정현주 (Jung Hyun Joo) · ' +
+      '날짜와 요건은 확정 문안·공식 고시 기준으로 다시 확인하세요.</footer>' +
+      '</div></body></html>';
+  }
+  function downloadWeeklyHtmlReport(){
+    var blob = new Blob([buildWeeklyHtmlReport()], { type:"text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "규제-모니터링-주간리포트-" + todayStr + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("주간 리포트를 HTML 파일로 내려받았어요. 열면 차트와 표로 보입니다.");
   }
 
   /* ---------- 주간 모니터링 리포트 (Fact / Interpretation / Recommendation) ---------- */
@@ -2319,6 +2553,8 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
     toast("리포트를 .txt 파일로 내려받았어요.");
   });
+  document.getElementById("weeklyHtmlBtn").addEventListener("click", downloadWeeklyHtmlReport);
+  document.getElementById("downloadHtmlReportBtn").addEventListener("click", downloadWeeklyHtmlReport);
 
   /* ---------- 기안 및 보고서 출력 (GQP-401-F11) ---------- */
   var DOC_CATS = [
